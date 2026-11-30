@@ -1,18 +1,21 @@
-"""RunFinder: finds the runs in the folders given, lists them, and loads one when it is opened.
+"""RunFinder: finds the runs in the folder given, lists them, and loads one when it is opened.
 
 Decisions:
-  - A run is a kit trial folder (its own logs and grade read together) or a trace file outside any trial folder.
-  - Runs are read when first listed or opened and then kept in memory; the folders are scanned again on each
-    listing, so new runs appear without a restart. A run is read again when its file changes.
-  - Read-only: files are opened for reading only.
+  - A run is a kit trial folder (its own logs and grade read together) or a run log file outside any trial folder.
+  - Runs are read when first listed or opened and then kept in memory; the folder is scanned again on each listing,
+    so new runs appear without a restart. A run is read again when its file changes.
+  - A file that cannot be read is listed apart with its error; it never stops the listing.
+  - Read-only: files are opened for reading only. The folder can be changed from the page; that changes only what
+    is scanned, in memory.
 """
 
+import datetime
 import os
 
-from counts_reader import read_counts
-from entities import Run, RunHeader, RunRow
-from kit_reader import is_trial, read_trial
-from trace_reader import read_trace
+from entities import Run, RunList, RunRow, UnreadableFile
+from kit_reader import is_trial, read_dropped_file, read_trial
+from run_log_source import is_run_log, read_run_log, read_run_log_text
+from summary import wall_seconds
 
 SKIP = {".git", ".venv", "node_modules", "__pycache__"}
 
@@ -21,42 +24,59 @@ class RunFinder:
 
   def __init__(self, folders: list[str]):
     self.folders = folders
-    self.paths: dict[str, str] = {}          # run id -> its file or folder
+    self.paths: dict[str, str] = {}                  # run id -> its file or folder
     self.loaded: dict[str, tuple[float, Run]] = {}   # path -> (time read, run)
-    self.added: dict[str, Run] = {}          # runs opened from a single file sent by the page
+    self.added: dict[str, Run] = {}                  # runs opened from a single file sent by the page
 
-  def rows(self) -> list[RunRow]:
-    """Every run in the folders (and every file opened directly), newest first."""
-    # 1. Find the runs.
-    runs = [self.load(path) for path in self.scan()] + list(self.added.values())
+  def set_folder(self, folder: str) -> None:
+    """Scan this folder from now on (the page's "Change folder")."""
+    if not os.path.isdir(folder):
+      raise ValueError(f"not a folder: {folder}")
+    self.folders = [os.path.abspath(folder)]
+    self.paths = {}
+
+  def listing(self) -> RunList:
+    """Every run in the folders (and every file opened directly), newest first, and the files that failed."""
+    # 1. Find the runs and read each (from memory when unchanged); a run is found again by the path scanned (its
+    #    trial folder, or its file), so it is always read the same way.
+    runs, unreadable, paths = [], [], {}
+    for path in self.scan():
+      try:
+        run = self.load(path)
+      except Exception as exc:  # pylint: disable=broad-except
+        unreadable.append(UnreadableFile(path=path, error=f"{type(exc).__name__}: {exc}"))
+        continue
+      runs.append(run)
+      paths[run.header.run_id] = path
+    runs += list(self.added.values())
 
     # 2. One row each.
-    self.paths = {run.header.run_id: run.header.path for run in runs}
-    rows = [row_of(run) for run in runs]
-    return sorted(rows, key=lambda r: r.started, reverse=True)
+    self.paths = paths
+    rows = sorted((row_of(run) for run in runs), key=lambda r: r.started, reverse=True)
+    now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    return RunList(folders=self.folders, scanned_at=now, rows=rows, unreadable=unreadable)
 
   def run(self, run_id: str) -> Run | None:
     if run_id in self.added:
       return self.added[run_id]
     if run_id not in self.paths:
-      self.rows()
+      self.listing()
     path = self.paths.get(run_id)
     return self.load(path) if path else None
 
   def add_file(self, name: str, text: str) -> Run:
-    """A log file sent from the page: a trace, or else a counts log."""
+    """A log file sent from the page, kept in memory only: a run log (its records have "record"), else an older
+    log (a kit trajectory or a counts log)."""
     if '"record"' in text[:2000]:
-      run = read_trace(text, name)
+      run = read_run_log_text(name, text)
     else:
-      run = Run(RunHeader(run_id="file:" + name, source="counts log", path=name), calls=read_counts(text))
-      run.missing += ["requests and replies: not logged (counts log only)", "tool calls: not logged"]
-    run.header.run_id = run.header.run_id or "file:" + name
+      run = read_dropped_file(name, text)
     self.added[run.header.run_id] = run
     return run
 
   # ------------------------------------------------------------------------------------------ helpers
   def scan(self) -> list[str]:
-    """Trial folders, and trace files outside them."""
+    """Trial folders, and run log files outside them."""
     found = []
     for folder in self.folders:
       for top, dirs, files in os.walk(folder):
@@ -65,8 +85,8 @@ class RunFinder:
           found.append(top)
           dirs[:] = []
           continue
-        dirs[:] = [d for d in dirs if d not in SKIP]
-        found += [os.path.join(top, f) for f in files if f.endswith(".trace.jsonl")]
+        dirs[:] = sorted(d for d in dirs if d not in SKIP)
+        found += [os.path.join(top, f) for f in sorted(files) if is_run_log(f)]
     return found
 
   def load(self, path: str) -> Run:
@@ -74,25 +94,38 @@ class RunFinder:
     changed = os.path.getmtime(path)
     if path in self.loaded and self.loaded[path][0] == changed:
       return self.loaded[path][1]
-    if os.path.isdir(path):
-      run = read_trial(path)
-    else:
-      with open(path, encoding="utf8") as f:
-        run = read_trace(f.read(), path)
+    run = read_trial(path) if os.path.isdir(path) else read_run_log(path)
     self.loaded[path] = (changed, run)
     return run
 
 
 def row_of(run: Run) -> RunRow:
+  """A run's row in the list."""
+  # 1. The numbers, None where not logged.
   costs = [c.cost_usd for c in run.calls if c.cost_usd is not None]
-  # A trace ends with a run_end record; older logs never have one, so their status is whether they were graded.
-  if run.header.source == "trace":
-    status = run.header.outcome or "no run_end record"
+  tokens = sum(c.input_tokens for c in run.calls) if run.calls else None
+
+  # 2. Status: a run log without its last record was cut short; otherwise, whether it was graded.
+  if run.header.source.startswith("run log") and not run.has_run_end:
+    status = "cut short"
+  elif run.grade and run.grade.score is not None:
+    status = "graded"
   else:
-    status = "graded" if run.grade and run.grade.score is not None else "not graded"
-  if not run.calls:
-    status += ", no model calls logged"
+    status = "not graded"
+
   return RunRow(run_id=run.header.run_id, source=run.header.source, path=run.header.path,
                 started=run.header.started, task=run.header.task, harness=run.header.harness or "not logged",
                 score=run.grade.score if run.grade else None, cost_usd=round(sum(costs), 6) if costs else None,
-                calls=len(run.calls), status=status)
+                calls=len(run.calls), input_tokens=tokens, seconds=wall_seconds(run), status=status,
+                coverage=coverage_of(run))
+
+
+def coverage_of(run: Run) -> str:
+  """What the run's log holds, in a few words."""
+  if run.header.source.startswith("run log"):
+    return "full" if run.header.content_logged else "numbers only"
+  if run.calls and run.tools:
+    return "kit trajectory + call numbers"
+  if run.calls:
+    return "call numbers only"
+  return "kit trajectory"

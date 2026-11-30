@@ -1,4 +1,4 @@
-"""Messages as text, and their sizes."""
+"""Messages as text, their titles and sizes, and a call's request rebuilt from the stored messages."""
 
 import json
 from typing import Any
@@ -16,11 +16,41 @@ def message_text(message: dict[str, Any]) -> str:
   else:
     text = content or ""
 
-  # 2. The tool calls, one line each.
+  # 2. The tool calls, one line each (chat format keeps name and arguments under "function").
   for call in message.get("tool_calls") or []:
-    function = call.get("function") or {}
-    text += f"\n[tool call {function.get('name')}] {function.get('arguments')}"
-  return text
+    name, arguments = tool_call_name_and_arguments(call)
+    text += f"\n[tool call {name}] {arguments}"
+  return text.lstrip("\n")
+
+
+def tool_call_name_and_arguments(call: dict[str, Any]) -> tuple[str, str]:
+  """A requested tool call's name and arguments, from the chat format or the reply format."""
+  function = call.get("function") or call
+  arguments = function.get("arguments")
+  if not isinstance(arguments, str):
+    arguments = json.dumps(arguments)
+  return function.get("name", ""), arguments
+
+
+def message_titles(messages: list[dict[str, Any]]) -> list[str]:
+  """A short title per message: "Instructions", "user", "tool call: name", "tool result: name"."""
+  # The tool asked for by each tool call id, to name the results.
+  names = {}
+  titles = []
+  for message in messages:
+    role = message.get("role", "")
+    calls = message.get("tool_calls") or []
+    for call in calls:
+      names[call.get("id")] = tool_call_name_and_arguments(call)[0]
+    if role == "system":
+      titles.append("Instructions")
+    elif role == "tool":
+      titles.append(f"tool result: {names.get(message.get('tool_call_id'), message.get('name', ''))}".rstrip(": "))
+    elif calls:
+      titles.append("tool call: " + ", ".join(tool_call_name_and_arguments(c)[0] for c in calls))
+    else:
+      titles.append(role)
+  return titles
 
 
 def approx_tokens(chars: int) -> int:
@@ -35,5 +65,5 @@ def request_messages(run: Any, call: Any) -> list[dict[str, Any]] | None:
 
 
 def request_text(messages: list[dict[str, Any]]) -> str:
-  """The exact text of a request's messages, as hashed by the writer (FORMAT.md, request.sha256)."""
+  """The exact text of a request's messages, as hashed by the writer (request_sha256: json.dumps, Python defaults)."""
   return json.dumps(messages)

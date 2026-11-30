@@ -4,52 +4,68 @@ A small local web app that opens the logs of harness runs and shows, for every m
 came back, how many tokens it used and what it cost: to analyse and troubleshoot runs from the raw data.
 
 ```
-python3 viewer.py FOLDER [FOLDER ...]        # opens http://127.0.0.1:8765/ in the browser
+python3 viewer.py [FOLDER]        # opens http://127.0.0.1:8765/ in the browser
 ```
 
-Python 3.10 or later, nothing to install. It searches the folders for runs, so point it at the folders that hold
-run output (for example a harness's `runs/` folder and the kit's `runs/` folder).
+Python 3.10 or later, nothing to install. Without a folder, the page asks for one. The harness repo
+(`ple-harness`) must sit next to this folder: the viewer reads run logs with its reader.
 
 ## What it reads
 
-- **Trace files** (`<run_id>.trace.jsonl`): the full record of a run, defined in [FORMAT.md](FORMAT.md). Any
-  harness or app that writes this format can be viewed.
-- **Older runs**, in part: the competition kit's trial folders (tool calls and the grade) and per-call counts logs
-  (`models.jsonl`). What they do not hold is shown as missing, never filled in.
-- **A single file**, picked or dropped on the run list page.
+- **Run logs** (`<run_id>.runlog.jsonl`, and the earlier `<run_id>.trace.jsonl`): the run log contract (PRD-9). The
+  format and its reader live in the harness, in `ple-harness/v6/runlog/` (`FORMAT.md`, `reader.py`), beside the
+  writer; the viewer has no copy of the format and no parser of its own. `run_log_source.py` loads that reader and
+  turns what it reads into the viewer's `Run`.
+- **Older runs**, in part (`kit_reader.py`): the competition kit's trial folders (the kit's `trajectory.json` for tool
+  calls, the grade, `result.json` for times), and the harness's per-call counts log (`models.jsonl`) when there is
+  one. What they do not hold is labelled "not logged", never filled in.
+- **A single file**, picked or dropped on the page: a run log, a kit `trajectory.json` or a `models.jsonl`.
 
 ## Pages
 
-- **Runs:** every run found, with date, task, harness version, score, cost, calls and status; search, filter by task,
-  version and date, sort by any column; pick two to compare.
-- **Run:** totals by role (calls, tokens in and cached share, out and thinking, cost, time), the score and its parts,
-  cost by token type, charts over the run (conversation size, cumulative cost, cached share, with marks where the
-  conversation was cut or summarised and where files were written), flags, the call list, the tool calls and the
-  documents they read.
-- **Call:** exactly what was sent (rebuilt from the stored messages and checked against the hash of what was sent),
-  each message with its size, repeats of the previous call folded into one line, long content clipped until opened
-  (more in steps, or full with line numbers and search), the reply, and the tool calls with what each returned.
-- **Compare:** two runs side by side; two calls with their messages lined up and the changes highlighted, the shared
-  opening (the part a cache can reuse) and the numbers; free compare of any two pasted texts.
-- **Copy and export:** copy any message, result, request, reply or table; export a call or a whole run.
+The screens follow the Claude Design in `design/`.
+
+- **Runs:** every run in the folder with date, run id, task, harness, score, cost, calls, tokens in, time, status and
+  what its log holds; search, filter by version, task, date, score and cost; sort by any column; pick two to compare;
+  open a single file. **Setup** chooses the folder.
+- **Run · Overview:** score and its parts, calls, tokens (cached), out (thinking), cost (checked against the run's own
+  cost report to the cent), time; charts over the run (conversation size by role with folds marked, cumulative cost,
+  cached share); where the money went; the ten most expensive calls; folds; what the log holds; settings and limits.
+- **Run · Calls:** the call list (filter by purpose or message text, by role, by folds, cache drops, retries, size;
+  sort) beside one call's detail: numbers, what the request is made of, the request rebuilt from stored messages and
+  checked against the hash of what was sent, repeats of the previous call folded into one line, every message clipped
+  until opened (+20, +200 lines, full view), the reply, the tool calls with what each returned, the raw records.
+- **Run · Tool calls:** by tool, documents and pages read (and how often), every tool call with inputs and sizes.
+- **Run · Flags:** where the money went, big conversations, large tool results, repeated reads, no progress, cache
+  drops, folds, limits hit; each with its numbers and links to its calls; thresholds can be set.
+- **Run · Compare:** two calls (messages lined up, changes highlighted down to the words in a changed line, the shared
+  opening, the numbers); two runs side by side; free compare of any two pasted texts.
+- **Full view** (own tab): one message or result with line numbers, search, go to line, copy and save.
+- **Export:** a call or run as original records (`.jsonl`), the request in chat format (`.json`) or readable
+  Markdown (`.md`); the call list and flags as tables (`.tsv`). **Run header:** the log file and its first and last
+  records. **Settings:** theme, clip lines, fold repeats, flag thresholds (kept in the browser).
 
 ## Rules
 
 - **Local only:** it listens on 127.0.0.1 and reads files; nothing is uploaded or sent anywhere, and the page loads
-  nothing from the internet.
-- **Read-only:** it never changes a log file.
+  nothing from the internet (system fonts, no external scripts).
+- **Read-only:** it never changes a log file. A dropped file is read into memory (through a temporary copy, deleted at
+  once, because the harness reader reads from a path).
 - **Dev runs only:** never part of a competition entry.
-- **No guessing:** every flag states the numbers it rests on and links to the calls behind it.
+- **No guessing:** every flag states the numbers it rests on and links to the calls behind it; data a log does not
+  hold is labelled "not logged".
 
 ## Files
 
 | file | holds |
 |---|---|
 | `viewer.py` | the one command: starts the server and opens the page |
-| `server.py` | the local web server and its JSON API |
-| `run_finder.py` | finds runs in the folders, lists and loads them |
-| `trace_reader.py`, `counts_reader.py`, `kit_reader.py` | the readers, one per kind of log |
-| `summary.py`, `reads.py`, `flags.py`, `compare.py`, `messages.py` | totals and charts, documents read, flags, comparisons, message text |
+| `server.py` | the local web server: routes only |
+| `run_finder.py` | finds runs in the folder, lists them, loads one when opened |
+| `run_log_source.py` | loads the harness's run log reader; a run log as a `Run` |
+| `kit_reader.py` | older runs: kit trial folders, trajectories and counts logs |
+| `run_view.py`, `call_view.py`, `log_file.py`, `export.py` | what the run page, the call page, the run header panel and exports show |
+| `summary.py`, `folds.py`, `coverage.py`, `reads.py`, `flags.py`, `compare.py`, `messages.py` | totals and charts, folds, what a log holds, documents read, flags, comparisons, message text |
 | `entities/` | the data types, one per file |
-| `static/` | the page (plain HTML, CSS and JavaScript) |
-| `tests/` | offline tests on synthetic logs: `python3 -m unittest discover -s tests -t .` |
+| `static/` | the page: plain HTML, CSS and JavaScript modules, one per screen |
+| `tests/` | offline tests on synthetic logs, written with the harness's own writer: `python3 -m unittest discover -s tests -t .` |

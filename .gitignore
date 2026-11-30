@@ -1,5 +1,6 @@
 # Run logs hold task content: they are never committed here.
 *.trace.jsonl
+*.runlog.jsonl
 models.jsonl
 runs/
 __pycache__/

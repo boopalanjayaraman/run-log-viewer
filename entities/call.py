@@ -1,6 +1,6 @@
 """Call: one model call, as logged. Fields a log does not hold stay None and are shown as missing."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 
@@ -20,11 +20,10 @@ class Call:
   cost_usd: float | None = None
   retries: int | None = None
   outcome: str = ""
-  fold_before: str = ""                     # a note when the conversation was cut or summarised before this call
+  fold_before: str = ""                     # a note when parts of the conversation were cut before this call
   is_summary: bool = False                  # the call itself summarised older steps
   message_ids: list[str] | None = None      # the messages sent (None: the request was not logged)
   tools_id: str = ""
   request_sha256: str = ""
-  request_settings: dict[str, Any] = field(default_factory=dict)
   reply: dict[str, Any] | None = None       # text, tool_calls, finish_reason (None: not logged)
   raw_usage: dict[str, Any] | None = None

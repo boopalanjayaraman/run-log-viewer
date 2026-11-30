@@ -2,8 +2,10 @@
 
 from dataclasses import dataclass, field
 
+from .diff_line import DiffLine
+
 
 @dataclass
 class TextDiff:
-  shared_opening_chars: int                         # characters identical from the start
-  lines: list[list[str]] = field(default_factory=list)   # [op, left line, right line]; op: same, changed, added, removed
+  shared_opening_chars: int                              # characters identical from the start
+  lines: list[DiffLine] = field(default_factory=list)

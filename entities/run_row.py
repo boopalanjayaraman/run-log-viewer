@@ -12,6 +12,9 @@ class RunRow:
   task: str
   harness: str
   score: float | None
-  cost_usd: float | None
+  cost_usd: float | None          # None: no cost logged
   calls: int
-  status: str
+  input_tokens: int | None        # None: no model calls logged
+  seconds: float | None           # start to end (None: not logged)
+  status: str                     # "graded", "not graded" or "cut short"
+  coverage: str                   # what the log holds: "full", "numbers only", "kit trajectory + call numbers" ...
