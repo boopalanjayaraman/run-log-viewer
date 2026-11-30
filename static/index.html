@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run log viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a href="#/" class="brand">Run log viewer</a>
+    <nav><a href="#/">Runs</a><a href="#/free">Free compare</a></nav>
+  </header>
+  <main id="page"></main>
+  <div id="full" class="full" hidden>
+    <div class="full-bar">
+      <strong id="full-title"></strong>
+      <input id="full-search" type="search" placeholder="Search">
+      <span id="full-hits"></span>
+      <button id="full-copy">Copy</button>
+      <button id="full-close">Close</button>
+    </div>
+    <ol id="full-lines" class="lines"></ol>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

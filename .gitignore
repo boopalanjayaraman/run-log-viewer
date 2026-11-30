@@ -1,0 +1,7 @@
+# Run logs hold task content: they are never committed here.
+*.trace.jsonl
+models.jsonl
+runs/
+__pycache__/
+*.pyc
+.DS_Store
