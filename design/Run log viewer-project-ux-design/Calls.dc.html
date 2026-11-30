@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calls</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx);background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sk)}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.ib:disabled{opacity:.35;cursor:default}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 9px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.st{font:inherit;font-weight:500;color:var(--mu);background:transparent;border:0;border-bottom:2px solid transparent;height:36px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.st:hover{color:var(--tx)}
+.stOn{color:var(--tx);border-bottom-color:var(--tx)}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.crow{font:inherit;color:var(--tx);text-align:left;width:100%;border:0;border-bottom:1px solid var(--ln);background:transparent;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) 64px 46px 50px 58px 46px;gap:8px;align-items:center;padding:0 12px}
+.crow:hover{background:var(--sk)}
+.crowOn,.crowOn:hover{background:var(--acs)}
+.tl{flex:1 1 0;min-width:2px;border:0;padding:0;border-radius:1px 1px 0 0;cursor:pointer}
+.tl:hover{filter:brightness(.75)}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr);white-space:pre-wrap;word-break:break-word}
+.lnn{color:var(--fa);text-align:right;padding-right:12px;user-select:none}
+.hit{background:var(--hl);border-radius:2px}
+.hitOn{background:var(--or);color:#fff;border-radius:2px}
+.fold{font:inherit;width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px dashed var(--ln2);border-radius:8px;background:transparent;color:var(--mu)}
+.fold:hover{background:var(--sk);color:var(--tx)}
+input,select{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="height: 100vh; min-height: 640px; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="height: 48px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex; align-items: center">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    </a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a>
+      <span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a>
+      <span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--bg); width: 280px; color: var(--fa)">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+      <input aria-label="Jump to call" placeholder="Jump to call #, call id, run" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      <a href="Palette.dc.html" class="m" aria-label="Open jump to" style="font-size: 11px; border: 1px solid var(--ln2); border-radius: 4px; padding: 0 4px; color: var(--mu)">⌘K</a>
+    </label>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings" style="text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="RunOverview.dc.html" class="tab">Overview</a>
+    <a href="Calls.dc.html" class="tab tabOn" aria-current="page">Calls <span class="cnt">63</span></a>
+    <a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a>
+    <a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a>
+    <a href="Compare.dc.html" class="tab">Compare</a>
+  </nav>
+
+  <div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; overflow: auto">
+
+    <!-- LEFT: call list. Keeps its own scroll; selecting a call never re-renders or scrolls it. -->
+    <section aria-label="Call list" style="flex: 1 1 560px; max-width: 640px; min-width: 0; height: 100%; min-height: 480px; display: flex; flex-direction: column; background: var(--pn); border-right: 1px solid var(--ln)">
+      <div style="flex: none; padding: 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--ln)">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--bg); color: var(--fa)">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3h12l-4.5 5.5V13l-3-1.5v-3z"></path></svg>
+            <input aria-label="Filter calls" placeholder="Filter by purpose or text in messages" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+            <span class="m" style="font-size: 11px; border: 1px solid var(--ln2); border-radius: 4px; padding: 0 4px">/</span>
+          </label>
+          <label class="lbl" style="display: flex; align-items: center; gap: 6px">Sort
+            <select value="{{sortKey}}" onChange="{{onSort}}" style="height: 30px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); padding: 0 6px; font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 400">
+              <option value="seq">Sequence</option><option value="cost">Cost, high first</option><option value="size">Size, high first</option><option value="dur">Duration, long first</option><option value="drop">Cached share, low first</option>
+            </select>
+          </label>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <sc-for list="{{roleChips}}" as="r" hint-placeholder-count="5">
+            <button class="{{r.cls}}" onClick="{{r.pick}}" aria-pressed="{{r.on}}"><span style="width: 7px; height: 7px; border-radius: 2px; background: {{r.c}}"></span>{{r.label}} <span class="m">{{r.n}}</span></button>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+          <sc-for list="{{flagChips}}" as="f" hint-placeholder-count="5">
+            <button class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}} <span class="m">{{f.n}}</span></button>
+          </sc-for>
+          <sc-if value="{{anyFilter}}" hint-placeholder-val="{{ false }}"><button class="chip" style="border-style: dashed" onClick="{{clear}}">Clear</button></sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between"><span class="lbl">Conversation size per call</span><span class="m" style="font-size: 11px; color: var(--fa)">◆ fold · click a bar to select</span></div>
+          <div style="height: 40px; display: flex; align-items: flex-end; gap: 1px; border-bottom: 1px solid var(--ln2)">
+            <sc-for list="{{tl}}" as="b" hint-placeholder-count="63">
+              <button class="tl" aria-label="{{b.label}}" onClick="{{b.pick}}" style="height: {{b.h}}%; background: {{b.c}}; opacity: {{b.op}}; outline: {{b.ol}}; outline-offset: 1px"></button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div class="crow lbl" style="flex: none; height: 30px; cursor: default; background: var(--bg)">
+        <span>#</span><span>Purpose</span><span style="text-align: right">In</span><span style="text-align: right">Cache</span><span style="text-align: right">Out</span><span style="text-align: right">Cost</span><span style="text-align: right">Time</span>
+      </div>
+      <div role="listbox" aria-label="Calls" style="flex: 1; min-height: 0; overflow-y: auto">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="20">
+          <button class="{{r.cls}}" role="option" aria-selected="{{r.on}}" onClick="{{r.pick}}" style="height: {{rowH}}px">
+            <span class="m" style="color: var(--mu); font-size: 12px">{{r.i}}</span>
+            <span style="display: flex; align-items: center; gap: 7px; min-width: 0">
+              <span style="width: 7px; height: 7px; border-radius: 2px; flex: none; background: {{r.c}}"></span>
+              <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.purpose}}</span>
+              <sc-if value="{{r.fold}}" hint-placeholder-val="{{ false }}"><span class="m" style="flex: none; font-size: 10px; padding: 0 4px; border-radius: 3px; background: var(--ors); color: var(--or)">fold</span></sc-if>
+              <sc-if value="{{r.afterFold}}" hint-placeholder-val="{{ false }}"><span class="m" style="flex: none; font-size: 10px; padding: 0 4px; border-radius: 3px; background: var(--ors); color: var(--or)">after fold</span></sc-if>
+              <sc-if value="{{r.file}}" hint-placeholder-val="{{ false }}"><span class="m" style="flex: none; font-size: 10px; padding: 0 4px; border-radius: 3px; background: var(--grs); color: var(--gr)">file</span></sc-if>
+              <sc-if value="{{r.retry}}" hint-placeholder-val="{{ false }}"><span class="m" style="flex: none; font-size: 10px; padding: 0 4px; border-radius: 3px; background: var(--rds); color: var(--rd)">retry</span></sc-if>
+            </span>
+            <span class="m" style="text-align: right; font-size: 12px">{{r.size}}</span>
+            <span class="m" style="text-align: right; font-size: 12px; color: {{r.cpc}}">{{r.cp}}</span>
+            <span class="m" style="text-align: right; font-size: 12px">{{r.o}}</span>
+            <span class="m" style="text-align: right; font-size: 12px">{{r.cost}}</span>
+            <span class="m" style="text-align: right; font-size: 12px; color: var(--mu)">{{r.dur}}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 32px; text-align: center; color: var(--mu)">No calls match. <button class="chip" onClick="{{clear}}">Clear filters</button></div>
+        </sc-if>
+      </div>
+      <div style="flex: none; height: 32px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-top: 1px solid var(--ln); font-size: 12px; color: var(--mu); background: var(--bg)">
+        <span><span class="m">{{shown}}</span> of <span class="m">63</span> calls · Σ <span class="m">{{shownCost}}</span></span>
+        <div style="flex: 1"></div>
+        <span><span class="m">j</span> <span class="m">k</span> move · <span class="m">c</span> compare · <span class="m">f</span> full view</span>
+        <button class="btn" style="height: 22px; font-size: 11px">Copy table</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: call detail. Scroll position is remembered per call. -->
+    <section aria-label="Call detail" style="flex: 999 1 560px; min-width: 0; height: 100%; min-height: 480px; position: relative; display: flex; flex-direction: column">
+      <div style="flex: none; padding: 12px 20px 0; background: var(--pn); border-bottom: 1px solid var(--ln); display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <button class="ib" aria-label="Back in trail" onClick="{{back}}" disabled="{{noBack}}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg></button>
+          <button class="ib" aria-label="Previous call" onClick="{{prev}}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10l4-4 4 4"></path></svg></button>
+          <button class="ib" aria-label="Next call" onClick="{{next}}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button>
+          <h2 style="margin: 0 4px 0 2px; font-size: 18px; font-weight: 600">Call <span class="m">#{{d.i}}</span></h2>
+          <span style="color: var(--fa)">of 63</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: {{d.rbg}}; color: {{d.rc}}; font-size: 12px; font-weight: 500">{{d.role}}</span>
+          <div style="flex: 1"></div>
+          <span class="lbl">Recent</span>
+          <sc-for list="{{trail}}" as="t" hint-placeholder-count="3">
+            <button class="{{t.cls}}" onClick="{{t.pick}}" style="height: 22px; padding: 0 7px"><span class="m">#{{t.i}}</span></button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
+          <span style="font-size: 15px; font-weight: 500">{{d.purpose}}</span>
+          <span class="m" style="font-size: 12px; color: var(--mu)">call id 7f3a…c21e/{{d.cid}}</span>
+          <span class="m" style="font-size: 12px; color: var(--mu)">{{d.start}} → {{d.end}}</span>
+          <span style="font-size: 12px; color: {{d.outC}}">{{d.outcome}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border: 1px solid var(--ln); border-radius: 8px; overflow: hidden">
+          <div style="padding: 8px 12px; border-right: 1px solid var(--ln); display: flex; flex-direction: column; gap: 2px"><span class="lbl">Tokens in</span><span class="m" style="font-size: 15px">{{d.size}}</span></div>
+          <div style="padding: 8px 12px; border-right: 1px solid var(--ln); display: flex; flex-direction: column; gap: 2px"><span class="lbl">Cached</span><span class="m" style="font-size: 15px">{{d.cached}} <span style="font-size: 12px; color: {{d.cpc}}">{{d.cp}}</span></span></div>
+          <div style="padding: 8px 12px; border-right: 1px solid var(--ln); display: flex; flex-direction: column; gap: 2px"><span class="lbl">Out</span><span class="m" style="font-size: 15px">{{d.o}}</span></div>
+          <div style="padding: 8px 12px; border-right: 1px solid var(--ln); display: flex; flex-direction: column; gap: 2px"><span class="lbl">Thinking</span><span class="m" style="font-size: 15px">{{d.think}}</span></div>
+          <div style="padding: 8px 12px; border-right: 1px solid var(--ln); display: flex; flex-direction: column; gap: 2px"><span class="lbl">Cost</span><span class="m" style="font-size: 15px">{{d.cost}}</span></div>
+          <div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 2px"><span class="lbl">Time</span><span class="m" style="font-size: 15px">{{d.dur}}</span></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+          <button class="{{stReq}}" onClick="{{goReq}}">Request <span class="cnt">{{d.msgs}} msgs</span></button>
+          <button class="{{stRep}}" onClick="{{goRep}}">Reply</button>
+          <button class="{{stTool}}" onClick="{{goTool}}">Tool calls <span class="cnt">2</span></button>
+          <button class="{{stRaw}}" onClick="{{goRaw}}">Raw record</button>
+          <div style="flex: 1"></div>
+          <a href="Compare.dc.html" class="btn" style="text-decoration: none; color: var(--tx)">Compare with #{{d.prevI}}</a>
+          <button class="btn">Copy request</button>
+          <a href="Export.dc.html" class="btn" style="text-decoration: none; color: var(--tx)">Export call</a>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 10px">
+
+        <sc-if value="{{tabReq}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px">
+              <span class="lbl">What this request is made of</span>
+              <span style="font-size: 12px; color: var(--gr); display: inline-flex; align-items: center; gap: 4px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>message sizes add up to <span class="m">{{d.sumSizes}}</span> of <span class="m">{{d.size}}</span> logged ({{d.gap}})</span>
+            </div>
+            <div style="display: flex; height: 14px; gap: 2px; border-radius: 3px; overflow: hidden">
+              <span title="instructions" style="width: {{d.pInst}}%; background: var(--pu)"></span>
+              <span title="tools offered" style="width: {{d.pTools}}%; background: var(--te)"></span>
+              <span title="unchanged history" style="width: {{d.pOld}}%; background: var(--ln2)"></span>
+              <span title="new since previous call" style="width: {{d.pNew}}%; background: var(--ac)"></span>
+            </div>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--mu)">
+              <span><span style="color: var(--pu)">■</span> instructions <span class="m">6,120</span></span>
+              <span><span style="color: var(--te)">■</span> tools offered <span class="m">2,340</span></span>
+              <span><span style="color: var(--fa)">■</span> history unchanged from #{{d.prevI}} <span class="m">{{d.oldTok}}</span></span>
+              <span><span style="color: var(--ac)">■</span> new in this call <span class="m">{{d.newTok}}</span></span>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <button class="{{hideCls}}" onClick="{{toggleHide}}" aria-pressed="{{hideUnchanged}}">Fold repeats</button>
+            <button class="chip">Sizes: tokens</button>
+            <button class="chip">Clip: 4 lines</button>
+            <div style="flex: 1"></div>
+            <button class="chip" onClick="{{expandAll}}">Expand all</button>
+            <button class="chip" onClick="{{collapseAll}}">Collapse all</button>
+          </div>
+
+          <sc-if value="{{d.afterFold}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--ors); color: var(--or); font-size: 12px">
+              <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="currentColor"></path></svg>
+              <span>A fold ran before this call: <span class="m">{{d.foldMsgs}}</span> older messages (<span class="m">{{d.foldTok}}</span> tokens) were replaced by the summary written in call <a href="Calls.dc.html" class="m">#{{d.prevI}}</a>.</span>
+            </div>
+          </sc-if>
+
+          <article style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px">
+              <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--pus); color: var(--pu)">system</span>
+              <span style="font-weight: 500">Instructions</span>
+              <span style="color: var(--fa); font-size: 12px">same as call #{{d.prevI}}</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px; color: var(--mu)">24,480 ch · 6,120 tok</span>
+              <button class="ib" aria-label="Copy instructions"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+              <button class="ib" aria-label="Open instructions in full view" onClick="{{openFull}}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L8 8M6.5 3.5h-3v9h9v-3"></path></svg></button>
+            </div>
+          </article>
+
+          <article style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px">
+              <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--tes); color: var(--te)">tools</span>
+              <span style="font-weight: 500">9 tools offered</span>
+              <span style="color: var(--fa); font-size: 12px">same as call #{{d.prevI}}</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px; color: var(--mu)">9,360 ch · 2,340 tok</span>
+              <button class="ib" aria-label="Copy tool definitions"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+            </div>
+          </article>
+
+          <sc-if value="{{hideUnchanged}}" hint-placeholder-val="{{ true }}">
+            <button class="fold" onClick="{{toggleHide}}">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4-3 4 3M4 10l4 3 4-3"></path></svg>
+              <span><span class="m">{{d.oldMsgs}}</span> messages same as call #{{d.prevI}}</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px">{{d.oldTok}} tok</span>
+              <span style="font-size: 12px; color: var(--ac)">Show</span>
+            </button>
+          </sc-if>
+          <sc-if value="{{showUnchanged}}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn); overflow: hidden">
+              <sc-for list="{{oldList}}" as="o" hint-placeholder-count="8">
+                <div style="display: grid; grid-template-columns: 44px 84px minmax(0, 1fr) 96px; gap: 10px; align-items: center; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--ln); font-size: 12px">
+                  <span class="m" style="color: var(--fa)">{{o.n}}</span>
+                  <span class="m" style="color: {{o.c}}">{{o.role}}</span>
+                  <span class="m" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--mu)">{{o.text}}</span>
+                  <span class="m" style="text-align: right; color: var(--mu)">{{o.tok}} tok</span>
+                </div>
+              </sc-for>
+              <button class="fold" onClick="{{toggleHide}}" style="border: 0; border-radius: 0">Fold these again</button>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 6px"><span class="lbl">New since call #{{d.prevI}}</span><span style="flex: 1; height: 1px; background: var(--ln)"></span></div>
+
+          <article style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+              <span class="m" style="font-size: 11px; color: var(--fa)">msg {{d.m1}}</span>
+              <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--acs); color: var(--act)">assistant</span>
+              <span style="font-weight: 500">tool call: read_document</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px; color: var(--mu)">212 ch · 58 tok</span>
+              <button class="ib" aria-label="Copy message"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+            </div>
+            <div class="m" style="padding: 10px 12px; font-size: 12px; background: var(--code); border-radius: 0 0 8px 8px; white-space: pre-wrap">read_document({
+  "doc": "vendor_tables.pdf",
+  "pages": "12-14"
+})</div>
+          </article>
+
+          <article style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+              <span class="m" style="font-size: 11px; color: var(--fa)">msg {{d.m2}}</span>
+              <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--grs); color: var(--gr)">tool result</span>
+              <span style="font-weight: 500">read_document</span>
+              <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 4px; background: var(--ors); color: var(--or)">clipped before the model saw it</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px; color: var(--mu)">sent 12,000 ch · 3,020 tok <span style="color: var(--fa)">of full 48,310 ch</span></span>
+              <button class="ib" aria-label="Copy tool result"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+              <button class="ib" aria-label="Open tool result in full view" onClick="{{openFull}}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L8 8M6.5 3.5h-3v9h9v-3"></path></svg></button>
+            </div>
+            <div class="m" style="padding: 8px 0; font-size: 12px; background: var(--code)">
+              <sc-for list="{{preview}}" as="l" hint-placeholder-count="4">
+                <div class="ln"><span class="lnn">{{l.n}}</span><span>{{l.t}}</span></div>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-top: 1px solid var(--ln); font-size: 12px">
+              <span style="color: var(--fa)">showing {{previewN}} of 209 lines</span>
+              <sc-if value="{{canMore}}" hint-placeholder-val="{{ true }}"><button class="chip" onClick="{{more}}">+20 lines</button></sc-if>
+              <sc-if value="{{canLess}}" hint-placeholder-val="{{ false }}"><button class="chip" onClick="{{less}}">Clip again</button></sc-if>
+              <button class="chip" onClick="{{openFull}}">Full view <span class="m">f</span></button>
+            </div>
+          </article>
+        </sc-if>
+
+        <sc-if value="{{tabRep}}" hint-placeholder-val="{{ false }}">
+          <article style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+              <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--acs); color: var(--act)">assistant</span>
+              <span style="font-weight: 500">Text</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px; color: var(--mu)">1,140 ch · 285 tok</span>
+              <button class="btn">Copy reply</button>
+            </div>
+            <div style="padding: 12px; font-size: 13px; line-height: 1.6">Pages 12–14 list three alternatives for C03. Option C03-B meets spec 4.2.1 and has the shortest lead time; C03-C is cheaper but its rating is below the stated minimum. I will compute totals for A and B next and record both.</div>
+          </article>
+          <div style="display: flex; align-items: center; gap: 8px"><span class="lbl">Tool calls requested</span><span style="flex: 1; height: 1px; background: var(--ln)"></span></div>
+          <article style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn)">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+              <span class="m" style="font-weight: 500">compute_totals</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px; color: var(--mu)">164 ch · 46 tok</span>
+            </div>
+            <div class="m" style="padding: 10px 12px; font-size: 12px; background: var(--code); white-space: pre-wrap; border-radius: 0 0 8px 8px">compute_totals({
+  "items": ["C03-A", "C03-B"],
+  "qty": 2
+})</div>
+          </article>
+          <div style="font-size: 12px; color: var(--fa)">Thinking: <span class="m">{{d.think}}</span> tokens · the gateway returns only the count, so the text is not shown.</div>
+        </sc-if>
+
+        <sc-if value="{{tabTool}}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px solid var(--ln); border-radius: 8px; background: var(--pn); overflow: hidden">
+            <div class="lbl" style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 96px 96px 80px; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--ln)"><span>Tool</span><span>Inputs</span><span style="text-align: right">Full result</span><span style="text-align: right">Returned</span><span></span></div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 96px 96px 80px; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+              <span class="m">read_document</span><span class="m" style="font-size: 12px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">doc=vendor_tables.pdf pages=12-14</span><span class="m" style="text-align: right">48,310 ch</span><span class="m" style="text-align: right; color: var(--or)">12,000 ch</span><button class="chip" onClick="{{openFull}}">Open</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 96px 96px 80px; gap: 10px; align-items: center; padding: 8px 12px">
+              <span class="m">compute_totals</span><span class="m" style="font-size: 12px; color: var(--mu)">items=[C03-A, C03-B] qty=2</span><span class="m" style="text-align: right">640 ch</span><span class="m" style="text-align: right">640 ch</span><button class="chip">Open</button>
+            </div>
+          </div>
+          <a href="Tools.dc.html" style="font-size: 12px">All 148 tool calls in this run →</a>
+        </sc-if>
+
+        <sc-if value="{{tabRaw}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 8px"><button class="btn">Copy record</button><button class="btn">Copy rebuilt request (chat format)</button></div>
+          <div class="m" style="padding: 12px; font-size: 12px; background: var(--code); border: 1px solid var(--ln); border-radius: 8px; white-space: pre-wrap; line-height: 1.55">{
+  "type": "call",
+  "run_id": "7f3a91c2-4d0b-4e8a-9b61-2a0f5c8ec21e",
+  "call_id": "{{d.cid}}",
+  "seq": {{d.i}},
+  "purpose": { "role": "{{d.role}}", "label": "{{d.purpose}}" },
+  "start": "2026-11-30T{{d.start}}Z",
+  "request": {
+    "instructions_ref": "m-0001",
+    "tools_ref": "t-0001",
+    "message_refs": ["m-0002", "…", "m-{{d.m2}}"]
+  },
+  "gen_ai.usage.input_tokens": {{d.sizeRaw}},
+  "gen_ai.usage.cached_input_tokens": {{d.cachedRaw}},
+  "gen_ai.usage.output_tokens": {{d.oRaw}},
+  "cost_usd": {{d.costRaw}},
+  "outcome": "ok"
+}</div>
+        </sc-if>
+      </div>
+
+      <!-- FULL VIEW: opens over the detail only; the list and its scroll stay as they were. -->
+      <sc-if value="{{full}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="Full view" style="position: absolute; inset: 0; background: var(--pn); display: flex; flex-direction: column; border-left: 1px solid var(--ln); box-shadow: -8px 0 24px rgba(0,0,0,.08)">
+          <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+            <button class="btn" onClick="{{closeFull}}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>Back to call #{{d.i}} <span class="m" style="color: var(--fa)">Esc</span></button>
+            <span style="font-weight: 600">Tool result · read_document</span>
+            <span class="m" style="font-size: 12px; color: var(--mu)">call #{{d.i}} · msg {{d.m2}}</span>
+            <div style="flex: 1"></div>
+            <div role="group" aria-label="Which content" style="display: flex; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+              <button class="{{fmSent}}" onClick="{{showSent}}" style="border: 0; border-radius: 0">Sent to model · 12,000 ch</button>
+              <button class="{{fmFull}}" onClick="{{showFullRes}}" style="border: 0; border-radius: 0">Full result · 48,310 ch</button>
+            </div>
+          </div>
+          <div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--ln); background: var(--bg)">
+            <label style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); width: 260px; color: var(--fa)">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+              <input aria-label="Find in content" value="{{fq}}" onInput="{{onFq}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+            </label>
+            <span class="m" style="font-size: 12px; color: var(--mu)">{{hitText}}</span>
+            <button class="ib" aria-label="Previous match"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10l4-4 4 4"></path></svg></button>
+            <button class="ib" aria-label="Next match"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button>
+            <div style="flex: 1"></div>
+            <button class="chip">Wrap lines</button>
+            <a href="FullView.dc.html" class="btn" style="text-decoration: none; color: var(--tx)">Open in own tab</a>
+            <button class="btn">Copy as plain text</button>
+            <button class="btn">Copy original</button>
+          </div>
+          <div class="m" style="flex: 1; min-height: 0; overflow: auto; padding: 8px 0 24px; font-size: 12px; line-height: 1.6; background: var(--code)">
+            <sc-for list="{{fullLines}}" as="l" hint-placeholder-count="30">
+              <div class="ln" style="opacity: {{l.op}}"><span class="lnn">{{l.n}}</span><span><sc-for list="{{l.parts}}" as="p"><span class="{{p.cls}}">{{p.t}}</span></sc-for></span></div>
+              <sc-if value="{{l.cut}}" hint-placeholder-val="{{ false }}">
+                <div style="margin: 8px 16px 8px 56px; padding: 6px 12px; border: 1px dashed var(--or); border-radius: 6px; color: var(--or); font-family: Inter, sans-serif">The model saw everything above this line. Below: the rest of the full result (36,310 ch), cut by the harness.</div>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"density":{"editor":"enum","options":["compact","comfortable"],"default":"compact"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // Everything here would live in the URL so Back, reload and shared links restore it
+    this.state = { sel: 42, role: 'all', flag: null, q: '', sortKey: 'seq', trail: [18, 41, 42], tab: 'req', hide: true, lines: 4, full: false, fullMode: 'sent', fq: 'C03', dark: null };
+  }
+  calls() {
+    // Sample run: 63 calls with two folds (illustrative data for the mockup)
+    if (this._calls) return this._calls;
+    const W = ['price C03 alternatives', 'read spec section 4', 'compare vendor tables', 'compute totals', 'check units', 'search docs for rates', 'draft answer section', 'write results file'];
+    const folds = [24, 48], files = [14, 29, 44, 58];
+    const out = []; let size = 9600, cum = 0, t = 0;
+    for (let i = 1; i <= 63; i++) {
+      let role = 'work', purpose = 'work: ' + W[i % W.length];
+      if (i === 1) { role = 'plan'; purpose = 'plan: read task, list steps'; }
+      else if (folds.includes(i)) { role = 'summary'; purpose = 'summary of older steps'; }
+      else if (i % 10 === 0) { role = 'review'; purpose = 'review: check results so far'; }
+      const afterFold = folds.includes(i - 1);
+      if (i > 1) size = afterFold ? 28400 + i * 60 : size + 1500 + ((i * 37) % 9) * 380 + (i === 17 || i === 39 ? 26000 : 0);
+      const cp = (i === 1 || afterFold) ? 0.08 : (i === 18 || i === 40 ? 0.41 : 0.88 + ((i * 13) % 8) / 100);
+      const cached = Math.round(size * cp);
+      const o = role === 'summary' ? 3100 - i * 5 : 420 + ((i * 53) % 11) * 110;
+      const think = Math.round(o * (role === 'plan' ? 0.8 : 0.55));
+      const cost = (size - cached) * 5e-6 + cached * 0.5e-6 + o * 25e-6;
+      cum += cost;
+      const dur = 3.5 + ((i * 29) % 13) * 0.9 + size / 40000;
+      out.push({ i, role, purpose, size, cached, o, think, cost, cum, dur, fold: folds.includes(i), afterFold, file: files.includes(i), retry: i === 33, start: t });
+      t += dur + 8 + ((i * 17) % 7) * 4;
+    }
+    this._calls = out;
+    return out;
+  }
+  docLines() {
+    // Sample tool result text (illustrative)
+    if (this._lines) return this._lines;
+    const L = ['Page 12', 'Table 4.2  Alternatives for item C03', '', '| Option | Supplier   | Unit price | Lead time | Rating | Notes                 |', '|--------|------------|-----------:|----------:|-------:|-----------------------|'];
+    const opts = ['C03-A', 'C03-B', 'C03-C', 'C03-D'];
+    for (let p = 0; p < 12; p++) {
+      opts.forEach((o, k) => L.push('| ' + o + '  | Supplier ' + (k + 1) + ' | ' + (1180 + k * 65 + p * 3).toLocaleString('en-US') + '.00 | ' + (4 + k + (p % 3)) + ' wk | ' + (12 + k * 2) + ' | ' + (k === 2 ? 'below minimum rating' : 'meets 4.2.1') + ' |'));
+      L.push('');
+      L.push('Note ' + (p + 1) + ': prices exclude freight; see section 4.' + (p + 3) + ' for C03 installation terms.');
+    }
+    this._lines = L;
+    return L;
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const c = this.calls();
+    const fmt = n => Math.round(n).toLocaleString('en-US');
+    const kf = n => n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
+    const roleC = { plan: 'var(--pu)', work: 'var(--ac)', summary: 'var(--or)', review: 'var(--te)' };
+    const roleBg = { plan: 'var(--pus)', work: 'var(--acs)', summary: 'var(--ors)', review: 'var(--tes)' };
+    const clock = sec => { const d = new Date(Date.UTC(2026, 10, 30, 14, 22, 5) + sec * 1000); return d.toISOString().slice(11, 19); };
+    // Selecting a call also records it in the trail (latest last, max 6)
+    const select = i => this.setState({ sel: i, full: false, lines: 4, trail: s.trail.filter(x => x !== i).concat(i).slice(-6) });
+
+    // Filters: role, flag chips, text
+    const flagTests = {
+      fold: x => x.fold || x.afterFold,
+      drop: x => x.cached / x.size < 0.5,
+      file: x => x.file,
+      retry: x => x.retry,
+      big: x => x.size > 100000
+    };
+    const q = s.q.trim().toLowerCase();
+    let list = c.filter(x => (s.role === 'all' || x.role === s.role) && (!s.flag || flagTests[s.flag](x)) && (!q || x.purpose.toLowerCase().includes(q) || String(x.i) === q));
+    const sorters = { seq: (a, b) => a.i - b.i, cost: (a, b) => b.cost - a.cost, size: (a, b) => b.size - a.size, dur: (a, b) => b.dur - a.dur, drop: (a, b) => a.cached / a.size - b.cached / b.size };
+    list = list.slice().sort(sorters[s.sortKey]);
+
+    const rows = list.map(x => ({
+      i: x.i, purpose: x.purpose, c: roleC[x.role], fold: x.fold, afterFold: x.afterFold, file: x.file, retry: x.retry,
+      size: kf(x.size), cp: Math.round(x.cached / x.size * 100) + '%', cpc: x.cached / x.size < 0.5 ? 'var(--or)' : 'var(--mu)',
+      o: kf(x.o), cost: '$' + x.cost.toFixed(3), dur: x.dur.toFixed(1) + 's',
+      on: x.i === s.sel, cls: x.i === s.sel ? 'crow crowOn' : 'crow', pick: () => select(x.i)
+    }));
+    const inList = new Set(list.map(x => x.i));
+    const tl = c.map(x => ({
+      h: Math.round(x.size / 130000 * 100), c: roleC[x.role], op: inList.has(x.i) ? 1 : 0.25,
+      ol: x.i === s.sel ? '2px solid var(--tx)' : 'none',
+      label: 'Select call ' + x.i, pick: () => select(x.i)
+    }));
+    const roleChips = ['all', 'plan', 'work', 'summary', 'review'].map(r => ({
+      label: r === 'all' ? 'All' : r, n: r === 'all' ? c.length : c.filter(x => x.role === r).length,
+      c: r === 'all' ? 'var(--ln2)' : roleC[r], on: s.role === r, cls: s.role === r ? 'chip chipOn' : 'chip',
+      pick: () => this.setState({ role: r })
+    }));
+    const flagNames = { fold: 'Folds', drop: 'Cache drops', file: 'File written', retry: 'Retries', big: 'Over 100k' };
+    const flagChips = Object.keys(flagNames).map(k => ({
+      label: flagNames[k], n: c.filter(flagTests[k]).length, on: s.flag === k,
+      cls: s.flag === k ? 'chip chipOn' : 'chip', pick: () => this.setState({ flag: s.flag === k ? null : k })
+    }));
+
+    // Detail for the selected call
+    const x = c[s.sel - 1];
+    const p = c[s.sel - 2] || x;
+    const fixed = 6120 + 2340;
+    const newTok = x.afterFold ? 3200 : (x.i === 1 ? x.size - fixed : x.size - p.size);
+    const oldTok = Math.max(0, x.size - fixed - newTok);
+    const oldMsgs = Math.max(0, x.afterFold ? 3 : 2 * (x.i - (x.i > 48 ? 48 : x.i > 24 ? 24 : 0)) - 1);
+    const sumSizes = x.size - 28;
+    const pc = v => Math.max(1, Math.round(v / x.size * 100));
+    const d = {
+      i: x.i, prevI: Math.max(1, x.i - 1), role: x.role, rc: roleC[x.role], rbg: roleBg[x.role], purpose: x.purpose,
+      cid: 'c' + String(x.i).padStart(4, '0'), start: clock(x.start), end: clock(x.start + x.dur),
+      outcome: x.retry ? 'ok after 1 retry' : 'ok', outC: x.retry ? 'var(--rd)' : 'var(--gr)',
+      size: fmt(x.size), cached: fmt(x.cached), cp: Math.round(x.cached / x.size * 100) + '%', cpc: x.cached / x.size < 0.5 ? 'var(--or)' : 'var(--mu)',
+      o: fmt(x.o), think: fmt(x.think), cost: '$' + x.cost.toFixed(3), dur: x.dur.toFixed(1) + 's',
+      msgs: oldMsgs + 2, oldMsgs, oldTok: fmt(oldTok), newTok: fmt(newTok),
+      pInst: pc(6120), pTools: pc(2340), pOld: pc(oldTok), pNew: pc(newTok),
+      sumSizes: fmt(sumSizes), gap: '−0.03%',
+      m1: oldMsgs + 1, m2: oldMsgs + 2, afterFold: x.afterFold, foldMsgs: 2 * 23, foldTok: fmt(p.size - 6120 - 2340),
+      sizeRaw: x.size, cachedRaw: x.cached, oRaw: x.o, costRaw: x.cost.toFixed(6)
+    };
+    // Sample of the unchanged history (shown when repeats are unfolded)
+    const oldList = Array.from({ length: Math.min(8, oldMsgs) }, (_, k) => {
+      const asst = k % 2 === 1;
+      return { n: 'msg ' + (k + 1), role: k === 0 ? 'user' : asst ? 'assistant' : 'tool result', c: k === 0 ? 'var(--tx)' : asst ? 'var(--act)' : 'var(--gr)', text: k === 0 ? 'Task: price the alternatives listed for C03 and …' : asst ? 'read_document({"doc":"spec.pdf","pages":"' + (k * 2) + '-' + (k * 2 + 1) + '"})' : 'Section 4.' + k + ' Requirements for …', tok: fmt(asst ? 60 + k * 3 : 900 + k * 410) };
+    });
+
+    // Clipped preview, expanded in steps of 20 lines
+    const lines = this.docLines();
+    const preview = lines.slice(0, s.lines).map((t, k) => ({ n: k + 1, t }));
+    // Full view lines with search hits split out for highlighting
+    const fq = s.fq;
+    const cut = 34;
+    const shownFull = s.fullMode === 'sent' ? lines.slice(0, cut) : lines;
+    let hits = 0;
+    const fullLines = shownFull.map((t, k) => {
+      const op = s.fullMode === 'full' && k >= cut ? 0.6 : 1;
+      const cutHere = s.fullMode === 'full' && k === cut - 1;
+      if (!fq) return { n: k + 1, op, cut: cutHere, parts: [{ t, cls: '' }] };
+      const parts = []; let rest = t; let at;
+      while ((at = rest.indexOf(fq)) >= 0) {
+        if (at > 0) parts.push({ t: rest.slice(0, at), cls: '' });
+        hits++;
+        parts.push({ t: fq, cls: hits === 1 ? 'hitOn' : 'hit' });
+        rest = rest.slice(at + fq.length);
+      }
+      if (rest) parts.push({ t: rest, cls: '' });
+      return { n: k + 1, op, cut: cutHere, parts };
+    });
+    const tabs = (k) => s.tab === k ? 'st stOn' : 'st';
+    const idx = list.findIndex(y => y.i === s.sel);
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      rowH: this.props.density === 'comfortable' ? 38 : 30,
+      q: s.q, onQ: e => this.setState({ q: e.target.value }),
+      sortKey: s.sortKey, onSort: e => this.setState({ sortKey: e.target.value }),
+      roleChips, flagChips, anyFilter: s.role !== 'all' || !!s.flag || !!q,
+      clear: () => this.setState({ role: 'all', flag: null, q: '' }),
+      tl, rows, noRows: rows.length === 0, shown: rows.length,
+      shownCost: '$' + list.reduce((a, y) => a + y.cost, 0).toFixed(2),
+      d, oldList,
+      trail: s.trail.map(i => ({ i, cls: i === s.sel ? 'chip chipOn' : 'chip', pick: () => select(i) })),
+      noBack: s.trail.length < 2,
+      back: () => { const t = s.trail; if (t.length > 1) this.setState({ sel: t[t.length - 2], trail: t.slice(0, -1), full: false }); },
+      prev: () => { const y = list[Math.max(0, idx - 1)]; if (y) select(y.i); },
+      next: () => { const y = list[Math.min(list.length - 1, idx + 1)]; if (y) select(y.i); },
+      stReq: tabs('req'), stRep: tabs('rep'), stTool: tabs('tool'), stRaw: tabs('raw'),
+      goReq: () => this.setState({ tab: 'req' }), goRep: () => this.setState({ tab: 'rep' }), goTool: () => this.setState({ tab: 'tool' }), goRaw: () => this.setState({ tab: 'raw' }),
+      tabReq: s.tab === 'req', tabRep: s.tab === 'rep', tabTool: s.tab === 'tool', tabRaw: s.tab === 'raw',
+      hideUnchanged: s.hide, showUnchanged: !s.hide, hideCls: s.hide ? 'chip chipOn' : 'chip', toggleHide: () => this.setState({ hide: !s.hide }),
+      expandAll: () => this.setState({ hide: false, lines: 24 }), collapseAll: () => this.setState({ hide: true, lines: 4 }),
+      preview, previewN: preview.length, canMore: s.lines < 44, canLess: s.lines > 4,
+      more: () => this.setState({ lines: s.lines + 20 }), less: () => this.setState({ lines: 4 }),
+      full: s.full, openFull: () => this.setState({ full: true }), closeFull: () => this.setState({ full: false }),
+      fmSent: s.fullMode === 'sent' ? 'chip chipOn' : 'chip', fmFull: s.fullMode === 'full' ? 'chip chipOn' : 'chip',
+      showSent: () => this.setState({ fullMode: 'sent' }), showFullRes: () => this.setState({ fullMode: 'full' }),
+      fq, onFq: e => this.setState({ fq: e.target.value }),
+      hitText: fq ? (hits ? '1 of ' + hits : 'no matches') : '',
+      fullLines
+    };
+  }
+}
+</script>
+</body>
+</html>

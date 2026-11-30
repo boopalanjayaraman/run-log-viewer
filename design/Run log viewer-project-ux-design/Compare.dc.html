@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--add:#D5EFDF;--del:#F9D9D5}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--add:#173A26;--del:#45201D}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx);background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sk)}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.seg{font:inherit;font-weight:500;color:var(--mu);background:transparent;border:0;height:30px;padding:0 14px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.dadd{background:var(--add);border-radius:2px}
+.ddel{background:var(--del);text-decoration:line-through;border-radius:2px}
+select,textarea,input{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+
+  <header style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex; align-items: center">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    </a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a>
+      <span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a>
+      <span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">Compare</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings" style="text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="display: flex; gap: 20px; padding: 0 24px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="RunOverview.dc.html" class="tab">Overview</a>
+    <a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a>
+    <a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a>
+    <a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a>
+    <a href="Compare.dc.html" class="tab tabOn" aria-current="page">Compare</a>
+  </nav>
+
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+      <div role="group" aria-label="What to compare" style="display: flex; border: 1px solid var(--ln2); border-radius: 8px; overflow: hidden; background: var(--pn)">
+        <button class="{{segCalls}}" onClick="{{goCalls}}">Two calls</button>
+        <button class="{{segRuns}}" onClick="{{goRuns}}">Two runs</button>
+        <button class="{{segText}}" onClick="{{goText}}">Free text</button>
+      </div>
+      <span style="color: var(--mu); font-size: 12px">{{modeHint}}</span>
+    </div>
+
+    <!-- TWO CALLS -->
+    <sc-if value="{{isCalls}}" hint-placeholder-val="{{ true }}">
+      <section style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px">
+        <span class="lbl">Left</span>
+        <span class="m" style="font-size: 12px; padding: 4px 8px; border: 1px solid var(--ln2); border-radius: 6px">7f3a…c21e</span>
+        <a href="ComparePicker.dc.html" class="m" style="font-size: 12px; padding: 4px 8px; border: 1px solid var(--ln2); border-radius: 6px; font-weight: 500; color: var(--tx)">call #{{p.l}} ▾</a>
+        <button class="ib" aria-label="Swap left and right"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h10l-3-3M13 11H3l3 3"></path></svg></button>
+        <span class="lbl">Right</span>
+        <span class="m" style="font-size: 12px; padding: 4px 8px; border: 1px solid var(--ln2); border-radius: 6px">7f3a…c21e</span>
+        <a href="ComparePicker.dc.html" class="m" style="font-size: 12px; padding: 4px 8px; border: 1px solid var(--ln2); border-radius: 6px; font-weight: 500; color: var(--tx)">call #{{p.r}} ▾</a>
+        <div style="flex: 1"></div>
+        <span class="lbl">Try</span>
+        <sc-for list="{{presets}}" as="x" hint-placeholder-count="3">
+          <button class="{{x.cls}}" onClick="{{x.pick}}">{{x.label}}</button>
+        </sc-for>
+      </section>
+
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch">
+        <section aria-label="Shared opening" style="flex: 3 1 560px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+            <h2 style="margin: 0; font-size: 14px; font-weight: 600">Shared opening</h2>
+            <span style="color: var(--mu)">identical from the first character, the part that can be cached</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 110px; gap: 8px 10px; align-items: center">
+            <span class="m" style="font-size: 12px">#{{p.l}}</span>
+            <div style="height: 18px; display: flex; border-radius: 3px; overflow: hidden; background: var(--sk); width: {{p.lw}}%">
+              <span style="width: {{p.lShare}}%; background: var(--te)"></span><span style="flex: 1; background: var(--ln2)"></span>
+            </div>
+            <span class="m" style="font-size: 12px; text-align: right">{{p.lTok}}</span>
+            <span class="m" style="font-size: 12px">#{{p.r}}</span>
+            <div style="height: 18px; display: flex; border-radius: 3px; overflow: hidden; background: var(--sk); width: {{p.rw}}%">
+              <span style="width: {{p.rShare}}%; background: var(--te)"></span><span style="flex: 1; background: var(--ac)"></span>
+            </div>
+            <span class="m" style="font-size: 12px; text-align: right">{{p.rTok}}</span>
+          </div>
+          <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--mu)">
+            <span><span style="color: var(--te)">■</span> shared opening <span class="m" style="color: var(--tx); font-weight: 500">{{p.shared}}</span> tok · <span class="m" style="color: var(--tx)">{{p.sharedPct}}</span> of #{{p.r}}</span>
+            <span>first difference at <span class="m" style="color: var(--tx)">{{p.firstDiff}}</span></span>
+            <span>logged cached on #{{p.r}}: <span class="m" style="color: var(--tx)">{{p.loggedCached}}</span></span>
+          </div>
+        </section>
+
+        <section aria-label="Numbers compared" style="flex: 2 1 380px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 12px 16px">
+          <div class="lbl" style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px 96px; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--ln)"><span>Number</span><span style="text-align: right">#{{p.l}}</span><span style="text-align: right">#{{p.r}}</span><span style="text-align: right">Change</span></div>
+          <sc-for list="{{nums}}" as="n" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px 96px; gap: 8px; height: 28px; align-items: center; border-bottom: 1px solid var(--ln)">
+              <span style="color: var(--mu)">{{n.k}}</span><span class="m" style="text-align: right">{{n.a}}</span><span class="m" style="text-align: right">{{n.b}}</span><span class="m" style="text-align: right; color: {{n.dc}}">{{n.d}}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+
+      <section aria-label="Messages side by side" style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 600">Messages, lined up</h2>
+          <span style="font-size: 12px; color: var(--mu)">{{p.summary}}</span>
+          <div style="flex: 1"></div>
+          <button class="chip chipOn">Fold identical</button>
+          <button class="chip">Word diff</button>
+          <button class="btn">Copy diff</button>
+        </div>
+        <div class="lbl" style="display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--ln); background: var(--bg)">
+          <span style="padding: 6px 12px">Msg</span><span style="padding: 6px 12px; border-left: 1px solid var(--ln)">Call #{{p.l}}</span><span style="padding: 6px 12px; border-left: 1px solid var(--ln)">Call #{{p.r}}</span>
+        </div>
+        <sc-for list="{{rowsCmp}}" as="r" hint-placeholder-count="6">
+          <sc-if value="{{r.same}}" hint-placeholder-val="{{ true }}">
+            <button style="font: inherit; width: 100%; text-align: left; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--ln); background: var(--bg); color: var(--mu); cursor: pointer">
+              <span class="m" style="width: 60px; font-size: 12px">{{r.msg}}</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4-3 4 3M4 10l4 3 4-3"></path></svg>
+              <span>{{r.label}}</span>
+              <div style="flex: 1"></div>
+              <span class="m" style="font-size: 12px">{{r.tok}}</span>
+              <span style="font-size: 12px; color: var(--ac)">Show</span>
+            </button>
+          </sc-if>
+          <sc-if value="{{r.diff}}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--ln)">
+              <span class="m" style="padding: 10px 12px; font-size: 12px; color: var(--fa)">{{r.msg}}</span>
+              <div style="padding: 10px 12px; border-left: 1px solid var(--ln); background: {{r.lbg}}; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+                <span style="display: flex; gap: 8px; align-items: center; font-size: 12px"><span class="m" style="color: {{r.lc}}">{{r.lRole}}</span><span style="color: var(--fa)">{{r.lTok}}</span></span>
+                <div class="m" style="font-size: 12px; white-space: pre-wrap; word-break: break-word"><sc-for list="{{r.lParts}}" as="x"><span class="{{x.cls}}">{{x.t}}</span></sc-for></div>
+              </div>
+              <div style="padding: 10px 12px; border-left: 1px solid var(--ln); background: {{r.rbg}}; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+                <span style="display: flex; gap: 8px; align-items: center; font-size: 12px"><span class="m" style="color: {{r.rc}}">{{r.rRole}}</span><span style="color: var(--fa)">{{r.rTok}}</span></span>
+                <div class="m" style="font-size: 12px; white-space: pre-wrap; word-break: break-word"><sc-for list="{{r.rParts}}" as="x"><span class="{{x.cls}}">{{x.t}}</span></sc-for></div>
+              </div>
+            </div>
+          </sc-if>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <!-- TWO RUNS -->
+    <sc-if value="{{isRuns}}" hint-placeholder-val="{{ false }}">
+      <section style="display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 1fr) minmax(0, 1fr) 120px; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; overflow: hidden">
+        <span class="lbl" style="padding: 12px 16px; border-bottom: 1px solid var(--ln)">Run</span>
+        <div style="padding: 10px 16px; border-bottom: 1px solid var(--ln); border-left: 1px solid var(--ln); display: flex; flex-direction: column"><span class="m" style="font-size: 12px">7f3a…c21e</span><span style="font-size: 12px; color: var(--mu)">v6-dev · Nov 30 14:22</span></div>
+        <div style="padding: 10px 16px; border-bottom: 1px solid var(--ln); border-left: 1px solid var(--ln); display: flex; flex-direction: column"><span class="m" style="font-size: 12px">5b20…94d7</span><span style="font-size: 12px; color: var(--mu)">v5 · Nov 30 11:05</span></div>
+        <span class="lbl" style="padding: 12px 16px; border-bottom: 1px solid var(--ln); border-left: 1px solid var(--ln); text-align: right">Change</span>
+        <sc-for list="{{runRows}}" as="r" hint-placeholder-count="8">
+          <span style="padding: 9px 16px; border-bottom: 1px solid var(--ln); color: var(--mu)">{{r.k}}</span>
+          <span class="m" style="padding: 9px 16px; border-bottom: 1px solid var(--ln); border-left: 1px solid var(--ln)">{{r.a}}</span>
+          <span class="m" style="padding: 9px 16px; border-bottom: 1px solid var(--ln); border-left: 1px solid var(--ln)">{{r.b}}</span>
+          <span class="m" style="padding: 9px 16px; border-bottom: 1px solid var(--ln); border-left: 1px solid var(--ln); text-align: right; color: {{r.dc}}">{{r.d}}</span>
+        </sc-for>
+      </section>
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 16px">
+        <sc-for list="{{runCharts}}" as="ch" hint-placeholder-count="2">
+          <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">{{ch.title}}</span><span class="m" style="font-size: 12px; color: var(--mu)">{{ch.sub}}</span></div>
+            <span class="lbl">Conversation size per call · same scale</span>
+            <div style="height: 110px; display: flex; align-items: flex-end; gap: 1px; border-bottom: 1px solid var(--ln2)">
+              <sc-for list="{{ch.bars}}" as="b" hint-placeholder-count="60">
+                <span style="flex: 1 1 0; min-width: 1px; height: {{b.h}}%; background: {{b.c}}; border-radius: 1px 1px 0 0"></span>
+              </sc-for>
+            </div>
+            <span class="lbl">Cumulative cost</span>
+            <svg viewBox="0 0 1000 60" preserveAspectRatio="none" role="img" aria-label="Cumulative cost" style="width: 100%; height: 60px; border-bottom: 1px solid var(--ln2)"><polyline points="{{ch.pts}}" fill="none" stroke="var(--tx)" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <!-- FREE TEXT -->
+    <sc-if value="{{isText}}" hint-placeholder-val="{{ false }}">
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 16px">
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Left text</span>
+          <textarea value="{{ta}}" onInput="{{onA}}" rows="9" class="m" style="font-size: 12px; padding: 10px 12px; border: 1px solid var(--ln2); border-radius: 8px; background: var(--pn); resize: vertical"></textarea>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Right text</span>
+          <textarea value="{{tb}}" onInput="{{onB}}" rows="9" class="m" style="font-size: 12px; padding: 10px 12px; border: 1px solid var(--ln2); border-radius: 8px; background: var(--pn); resize: vertical"></textarea>
+        </label>
+      </section>
+      <section style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 600">Differences</h2>
+          <span style="font-size: 12px; color: var(--mu)">shared opening <span class="m" style="color: var(--tx)">{{tShared}}</span> chars · <span style="color: var(--gr)">+{{tAdd}}</span> words · <span style="color: var(--rd)">−{{tDel}}</span> words</span>
+          <div style="flex: 1"></div>
+          <button class="btn" onClick="{{clearText}}">Clear both</button>
+        </div>
+        <div class="m" style="font-size: 12px; line-height: 1.7; white-space: pre-wrap; padding: 12px; border-radius: 6px; background: var(--code); border: 1px solid var(--ln)"><sc-for list="{{tParts}}" as="x"><span class="{{x.cls}}">{{x.t}}</span></sc-for></div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      mode: 'calls', preset: 'next', dark: null,
+      ta: 'Pages 12-14 list three alternatives for C03. Option C03-B meets spec 4.2.1 and has the shortest lead time. I will compute totals for A and B next.',
+      tb: 'Pages 12-14 list four alternatives for C03. Option C03-B meets spec 4.2.1 and has the shortest lead time; C03-C is cheaper but below the minimum rating. I will compute totals for A, B and D next.'
+    };
+  }
+  wordDiff(a, b) {
+    // Small word-level diff (longest common subsequence) for the free-text pane
+    const A = a.split(/(\s+)/), B = b.split(/(\s+)/);
+    const n = Math.min(A.length, 600), m = Math.min(B.length, 600);
+    const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = []; let i = 0, j = 0, add = 0, del = 0;
+    const push = (t, cls) => { const last = out[out.length - 1]; if (last && last.cls === cls) last.t += t; else out.push({ t, cls }); };
+    while (i < n && j < m) {
+      if (A[i] === B[j]) { push(A[i], ''); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) { push(A[i], 'ddel'); if (A[i].trim()) del++; i++; }
+      else { push(B[j], 'dadd'); if (B[j].trim()) add++; j++; }
+    }
+    while (i < n) { push(A[i], 'ddel'); if (A[i].trim()) del++; i++; }
+    while (j < m) { push(B[j], 'dadd'); if (B[j].trim()) add++; j++; }
+    let k = 0; while (k < a.length && k < b.length && a[k] === b[k]) k++;
+    return { parts: out, add, del, shared: k };
+  }
+  presetData(id) {
+    // Three example pairs from the sample run (illustrative)
+    const same = (msg, label, tok) => ({ same: true, diff: false, msg, label, tok });
+    const row = (msg, l, r) => ({ same: false, diff: true, msg, ...l, ...r });
+    const none = { lRole: '', lTok: '', lc: 'var(--fa)', lbg: 'var(--bg)', lParts: [{ t: 'not in this call', cls: '' }] };
+    const noneR = { rRole: '', rTok: '', rc: 'var(--fa)', rbg: 'var(--bg)', rParts: [{ t: 'not in this call', cls: '' }] };
+    if (id === 'next') return {
+      l: 41, r: 42, lTok: '102,320', rTok: '106,100', lw: 96, rw: 100, shared: '95,490', sharedPct: '90%', lShare: 93, rShare: 90,
+      firstDiff: 'msg 36 (new tool call)', loggedCached: '95,490', summary: '35 messages identical · 2 added on the right',
+      rows: [
+        same('system', 'Instructions identical', '6,120 tok'), same('tools', '9 tools offered, identical', '2,340 tok'), same('1–35', '35 messages identical', '93,860 tok'),
+        row('36', none, { rRole: 'assistant · tool call', rTok: '58 tok', rc: 'var(--act)', rbg: 'var(--add)', rParts: [{ t: 'read_document({"doc": "vendor_tables.pdf", "pages": "12-14"})', cls: '' }] }),
+        row('37', none, { rRole: 'tool result · read_document', rTok: '3,020 tok · clipped', rc: 'var(--gr)', rbg: 'var(--add)', rParts: [{ t: 'Page 12\nTable 4.2  Alternatives for item C03\n| Option | Supplier | Unit price | Lead time | …', cls: '' }] })
+      ],
+      nums: [['Tokens in', '102,320', '106,100', '+3,780'], ['Cached', '95,158', '95,490', '+332'], ['Cached share', '93%', '90%', '−3 pts'], ['Out', '1,080', '860', '−220'], ['Cost', '$0.110', '$0.122', '+$0.012'], ['Time', '11.5s', '14.3s', '+2.8s']]
+    };
+    if (id === 'fold') return {
+      l: 47, r: 49, lTok: '120,440', rTok: '31,340', lw: 100, rw: 26, shared: '6,120', sharedPct: '20%', lShare: 5, rShare: 20,
+      firstDiff: 'msg 1 (history replaced by summary)', loggedCached: '2,507', summary: 'fold between: 46 messages removed, 1 summary added',
+      rows: [
+        same('system', 'Instructions identical', '6,120 tok'),
+        row('tools', { lRole: 'tools', lTok: '2,340 tok', lc: 'var(--te)', lbg: 'transparent', lParts: [{ t: '9 tools offered', cls: '' }] }, { rRole: 'tools', rTok: '2,340 tok', rc: 'var(--te)', rbg: 'transparent', rParts: [{ t: '9 tools offered (same content, ', cls: '' }, { t: 'placed after the summary', cls: 'dadd' }, { t: ')', cls: '' }] }),
+        row('1–46', { lRole: '46 messages', lTok: '111,980 tok', lc: 'var(--rd)', lbg: 'var(--del)', lParts: [{ t: 'user: Task: price the alternatives listed for C03 …\nassistant: read_document({"doc":"spec.pdf" …\n… 44 more', cls: '' }] }, noneR),
+        row('1', none, { rRole: 'user · summary from call #48', rTok: '2,860 tok', rc: 'var(--or)', rbg: 'var(--add)', rParts: [{ t: 'Summary of steps 1–47: read spec sections 4.1–4.6; priced C01, C02; C03 options A and B meet 4.2.1 …', cls: '' }] })
+      ],
+      nums: [['Tokens in', '120,440', '31,340', '−89,100'], ['Cached', '109,600', '2,507', '−107,093'], ['Cached share', '91%', '8%', '−83 pts'], ['Out', '970', '530', '−440'], ['Cost', '$0.133', '$0.159', '+$0.026'], ['Time', '16.4s', '7.9s', '−8.5s']]
+    };
+    return {
+      l: 17, r: 18, lTok: '86,580', rTok: '88,080', lw: 98, rw: 100, shared: '35,920', sharedPct: '41%', lShare: 41, rShare: 41,
+      firstDiff: 'msg 9, char 212', loggedCached: '36,113', summary: '1 message changed early in the history · 2 added',
+      rows: [
+        same('system', 'Instructions identical', '6,120 tok'), same('tools', '9 tools offered, identical', '2,340 tok'), same('1–8', '8 messages identical', '27,460 tok'),
+        row('9', { lRole: 'tool result · list_files', lTok: '410 tok', lc: 'var(--gr)', lbg: 'transparent', lParts: [{ t: 'outputs/: ', cls: '' }, { t: 'notes.md', cls: 'ddel' }, { t: ' plan.md', cls: '' }] }, { rRole: 'tool result · list_files', rTok: '428 tok', rc: 'var(--gr)', rbg: 'transparent', rParts: [{ t: 'outputs/: ', cls: '' }, { t: 'notes.md results.csv', cls: 'dadd' }, { t: ' plan.md', cls: '' }] }),
+        same('10–33', '24 messages identical', '50,060 tok'),
+        row('34', none, { rRole: 'assistant · tool call', rTok: '61 tok', rc: 'var(--act)', rbg: 'var(--add)', rParts: [{ t: 'compare_tables({"a": "4.2", "b": "4.3"})', cls: '' }] })
+      ],
+      nums: [['Tokens in', '86,580', '88,080', '+1,500'], ['Cached', '80,519', '36,113', '−44,406'], ['Cached share', '93%', '41%', '−52 pts'], ['Out', '1,520', '1,300', '−220'], ['Cost', '$0.109', '$0.310', '+$0.201'], ['Time', '16.5s', '7.5s', '−9.0s']]
+    };
+  }
+  series(n, folds, base, grow, seed) {
+    // Sample size and cost series for the run-vs-run charts (illustrative)
+    let size = base, cum = 0; const bars = [], cumv = [];
+    for (let i = 1; i <= n; i++) {
+      if (folds.includes(i - 1)) size = 30000; else if (i > 1) size += grow + ((i * seed) % 9) * 300;
+      const cp = folds.includes(i - 1) ? 0.08 : 0.9;
+      cum += size * (1 - cp) * 5e-6 + size * cp * 0.5e-6 + 900 * 25e-6;
+      bars.push({ h: Math.min(100, Math.round(size / 160000 * 100)), c: folds.includes(i) ? 'var(--or)' : 'var(--ac)' });
+      cumv.push(cum);
+    }
+    return { bars, cumv };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const p = this.presetData(s.preset);
+    const nums = p.nums.map(([k, a, b, d]) => ({ k, a, b, d, dc: d.startsWith('+$') || d.includes('pts') && d.startsWith('−') ? 'var(--or)' : 'var(--mu)' }));
+    const presets = [['next', 'Consecutive #41 → #42'], ['fold', 'Across a fold #47 → #49'], ['drop', 'Cache drop #17 → #18']].map(([id, label]) => ({ label, cls: s.preset === id ? 'chip chipOn' : 'chip', pick: () => this.setState({ preset: id }) }));
+    // Run vs run
+    const a = this.series(63, [24, 48], 9600, 1500, 37), b = this.series(88, [30, 60], 9600, 2100, 41);
+    const maxCum = Math.max(a.cumv[a.cumv.length - 1], b.cumv[b.cumv.length - 1]);
+    const pts = (v) => v.map((y, i) => ((i + 0.5) / v.length * 1000).toFixed(1) + ',' + (58 - y / maxCum * 54).toFixed(1)).join(' ');
+    const runRows = [
+      ['Score', '0.72', '0.64', '+0.08', 'var(--gr)'], ['Model calls', '63', '88', '−25', 'var(--mu)'], ['Tokens in', '3.87M', '7.92M', '−4.05M', 'var(--mu)'],
+      ['Cached share', '88%', '84%', '+4 pts', 'var(--mu)'], ['Tokens out', '66.0k', '91.3k', '−25.3k', 'var(--mu)'], ['Folds', '2', '2', '0', 'var(--mu)'],
+      ['Cost', '$5.75', '$14.37', '−$8.62', 'var(--gr)'], ['Time', '31m 51s', '58m 40s', '−26m 49s', 'var(--mu)']
+    ].map(([k, x, y, d, dc]) => ({ k, a: x, b: y, d, dc }));
+    const runCharts = [
+      { title: '7f3a…c21e · v6-dev', sub: '63 calls · $5.75', bars: a.bars, pts: pts(a.cumv) },
+      { title: '5b20…94d7 · v5', sub: '88 calls · $14.37', bars: b.bars, pts: pts(b.cumv) }
+    ];
+    const t = this.wordDiff(s.ta, s.tb);
+    const seg = k => s.mode === k ? 'seg segOn' : 'seg';
+    const hints = { calls: 'Pick any two calls, from this run or another. Identical stretches fold to one line.', runs: 'Same summary and charts for both runs, on the same scale.', text: 'Paste any two texts. Differences are highlighted word by word.' };
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      segCalls: seg('calls'), segRuns: seg('runs'), segText: seg('text'),
+      goCalls: () => this.setState({ mode: 'calls' }), goRuns: () => this.setState({ mode: 'runs' }), goText: () => this.setState({ mode: 'text' }),
+      isCalls: s.mode === 'calls', isRuns: s.mode === 'runs', isText: s.mode === 'text', modeHint: hints[s.mode],
+      p, nums, presets, rowsCmp: p.rows, runRows, runCharts,
+      ta: s.ta, tb: s.tb, onA: e => this.setState({ ta: e.target.value }), onB: e => this.setState({ tb: e.target.value }),
+      clearText: () => this.setState({ ta: '', tb: '' }),
+      tParts: t.parts, tAdd: t.add, tDel: t.del, tShared: t.shared
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Run overview</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sk)}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.bar{display:block;flex:1 1 0;min-width:2px;border-radius:2px 2px 0 0}
+.bar:hover{filter:brightness(.8)}
+.row:hover{background:var(--sk)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+
+  <header style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex; align-items: center">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    </a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a>
+      <span style="color: var(--fa)">/</span>
+      <span class="m" style="font-size: 12px">7f3a91c2-4d0b-4e8a-9b61-2a0f5c8ec21e</span>
+      <button class="ib" aria-label="Copy run id" style="width: 24px; height: 24px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+    </nav>
+    <div style="flex: 1"></div>
+    <label style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--bg); width: 300px; color: var(--fa)">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+      <input aria-label="Jump to call, id or seq" placeholder="Jump to call #, call id, text" style="font: inherit; color: var(--tx); border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      <a href="Palette.dc.html" class="m" aria-label="Open jump to" style="font-size: 11px; border: 1px solid var(--ln2); border-radius: 4px; padding: 0 4px; color: var(--mu)">⌘K</a>
+    </label>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings" style="text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+
+  <div style="background: var(--pn); border-bottom: 1px solid var(--ln); padding: 12px 24px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600">task-03 · price alternatives</h1>
+      <span class="m" style="font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--gr)"></span>Graded</span>
+      <span class="m" style="font-size: 12px; color: var(--mu)">Nov 30 · 14:22:05 → 14:53:56</span>
+      <div style="flex: 1"></div>
+      <a href="Main.dc.html" class="btn" style="text-decoration: none; color: var(--tx)" aria-label="Previous run">‹ Prev run</a>
+      <a href="Main.dc.html" class="btn" style="text-decoration: none; color: var(--tx)" aria-label="Next run">Next run ›</a>
+      <a href="RunHeader.dc.html" class="btn" style="text-decoration: none; color: var(--tx)">Run header</a>
+      <a href="Export.dc.html" class="btn" style="text-decoration: none; color: var(--tx)">Export run</a>
+    </div>
+    <nav aria-label="Run sections" style="display: flex; gap: 20px">
+      <a href="RunOverview.dc.html" class="tab tabOn" aria-current="page">Overview</a>
+      <a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a>
+      <a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a>
+      <a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a>
+      <a href="Compare.dc.html" class="tab">Compare</a>
+    </nav>
+  </div>
+
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+
+    <section aria-label="Run totals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px">
+      <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Score</span>
+        <span class="m" style="font-size: 24px; font-weight: 500">0.72</span>
+        <span style="font-size: 12px; color: var(--mu); display: flex; gap: 10px; flex-wrap: wrap"><span>part 1 <span class="m">0.80</span></span><span>part 2 <span class="m">0.65</span></span><span>part 3 <span class="m">0.70</span></span></span>
+      </div>
+      <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Model calls</span>
+        <span class="m" style="font-size: 24px; font-weight: 500">{{k.calls}}</span>
+        <span style="font-size: 12px; color: var(--mu)">2 folds · 1 retry · 0 refused</span>
+      </div>
+      <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Tokens in</span>
+        <span class="m" style="font-size: 24px; font-weight: 500">{{k.inp}}</span>
+        <span style="font-size: 12px; color: var(--mu)">cached <span class="m">{{k.cached}}</span> · <span class="m">{{k.cachedPct}}</span></span>
+      </div>
+      <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Tokens out</span>
+        <span class="m" style="font-size: 24px; font-weight: 500">{{k.out}}</span>
+        <span style="font-size: 12px; color: var(--mu)">thinking <span class="m">{{k.think}}</span> (count only)</span>
+      </div>
+      <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Cost</span>
+        <span class="m" style="font-size: 24px; font-weight: 500">{{k.cost}}</span>
+        <span style="font-size: 12px; color: var(--gr); display: flex; align-items: center; gap: 4px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>matches run cost report</span>
+      </div>
+      <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Time</span>
+        <span class="m" style="font-size: 24px; font-weight: 500">{{k.time}}</span>
+        <span style="font-size: 12px; color: var(--mu)">in model calls <span class="m">{{k.modelTime}}</span></span>
+      </div>
+    </section>
+
+    <section aria-label="Charts over the run" style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">Over the run</h2>
+        <div style="display: flex; gap: 12px; font-size: 12px; color: var(--mu); flex-wrap: wrap">
+          <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--pu)"></span>plan</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--ac)"></span>work</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--or)"></span>summary (fold)</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--te)"></span>review</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L10 5 5 10 0 5z" fill="var(--or)"></path></svg>fold</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="var(--tx)" stroke-width="1.6"></rect></svg>file written</span>
+        </div>
+        <div style="flex: 1"></div>
+        <span class="m" style="font-size: 12px; color: {{hoverColor}}; padding: 4px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--ln)">{{hoverText}}</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 12px; align-items: stretch">
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0">
+          <span style="font-weight: 500">Conversation size</span>
+          <span style="font-size: 12px; color: var(--mu)">tokens in per call</span>
+          <span class="m" style="font-size: 11px; color: var(--fa)">peak 123k · call 48</span>
+        </div>
+        <div style="position: relative; height: 140px; border-bottom: 1px solid var(--ln2); background: linear-gradient(var(--ln) 1px, transparent 1px) 0 0 / 100% 35px">
+          <span class="m" style="position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--fa)">140k</span>
+          <span class="m" style="position: absolute; left: 4px; top: 72px; font-size: 10px; color: var(--fa)">70k</span>
+          <div style="position: absolute; inset: 0 0 0 36px; display: flex; align-items: flex-end; gap: 2px">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="63">
+              <a href="Calls.dc.html" class="bar" aria-label="{{b.label}}" onMouseEnter="{{b.hover}}" style="height: {{b.h}}%; background: {{b.c}}"></a>
+            </sc-for>
+          </div>
+        </div>
+
+        <div></div>
+        <div style="position: relative; height: 16px; margin-top: -4px">
+          <div style="position: absolute; inset: 0 0 0 36px; display: flex; gap: 2px">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="63">
+              <span style="flex: 1 1 0; min-width: 2px; display: flex; justify-content: center">
+                <sc-if value="{{b.fold}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-label="fold" role="img"><path d="M5 0L10 5 5 10 0 5z" fill="var(--or)"></path></svg></sc-if>
+                <sc-if value="{{b.file}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-label="file written" role="img"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="var(--tx)" stroke-width="1.6"></rect></svg></sc-if>
+              </span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0">
+          <span style="font-weight: 500">Cumulative cost</span>
+          <span class="m" style="font-size: 11px; color: var(--fa)">{{k.cost}} at end</span>
+        </div>
+        <div style="position: relative; height: 72px; border-bottom: 1px solid var(--ln2); background: linear-gradient(var(--ln) 1px, transparent 1px) 0 0 / 100% 36px">
+          <span class="m" style="position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--fa)">{{k.costMax}}</span>
+          <svg viewBox="0 0 1000 72" preserveAspectRatio="none" role="img" aria-label="Cumulative cost line" style="position: absolute; left: 36px; right: 0; top: 0; width: calc(100% - 36px); height: 72px">
+            <polyline points="{{costPts}}" fill="none" stroke="var(--tx)" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding: 2px 0">
+          <span style="font-weight: 500">Cached share</span>
+          <span style="font-size: 12px; color: var(--mu)">of tokens in</span>
+        </div>
+        <div style="position: relative; height: 56px; border-bottom: 1px solid var(--ln2); background: linear-gradient(var(--ln) 1px, transparent 1px) 0 0 / 100% 28px">
+          <span class="m" style="position: absolute; left: 4px; top: 2px; font-size: 10px; color: var(--fa)">100%</span>
+          <div style="position: absolute; inset: 0 0 0 36px; display: flex; align-items: flex-end; gap: 2px">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="63">
+              <a href="Calls.dc.html" class="bar" aria-label="{{b.cacheLabel}}" onMouseEnter="{{b.hover}}" style="height: {{b.cp}}%; background: {{b.cc}}"></a>
+            </sc-for>
+          </div>
+        </div>
+
+        <div></div>
+        <div style="display: flex; justify-content: space-between; padding-left: 36px; font-size: 11px; color: var(--fa)" class="m"><span>call 1</span><span>16</span><span>32</span><span>48</span><span>63</span></div>
+      </div>
+    </section>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+      <section aria-label="Where the money went" style="flex: 3 1 560px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 600">Where the money went</h2>
+          <button class="btn" style="height: 26px; font-size: 12px">Copy table</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="lbl">By token type</span>
+          <div style="display: flex; height: 20px; border-radius: 4px; overflow: hidden; gap: 2px">
+            <span style="width: {{tt.uncPct}}%; background: var(--ac)"></span>
+            <span style="width: {{tt.cacPct}}%; background: var(--te)"></span>
+            <span style="width: {{tt.outPct}}%; background: var(--or)"></span>
+          </div>
+          <div style="display: flex; gap: 20px; font-size: 12px; color: var(--mu); flex-wrap: wrap">
+            <span><span style="color: var(--ac)">■</span> uncached input <span class="m" style="color: var(--tx)">{{tt.unc}}</span> · {{tt.uncPct}}%</span>
+            <span><span style="color: var(--te)">■</span> cached input <span class="m" style="color: var(--tx)">{{tt.cac}}</span> · {{tt.cacPct}}%</span>
+            <span><span style="color: var(--or)">■</span> output incl. thinking <span class="m" style="color: var(--tx)">{{tt.out}}</span> · {{tt.outPct}}%</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <div style="display: grid; grid-template-columns: minmax(110px, 1fr) 56px 88px 72px 72px 80px 120px; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--ln)" class="lbl">
+            <span>Role</span><span style="text-align: right">Calls</span><span style="text-align: right">Tokens in</span><span style="text-align: right">Cached</span><span style="text-align: right">Out</span><span style="text-align: right">Cost</span><span>Share of cost</span>
+          </div>
+          <sc-for list="{{roles}}" as="r" hint-placeholder-count="4">
+            <a href="Calls.dc.html" class="row" style="display: grid; grid-template-columns: minmax(110px, 1fr) 56px 88px 72px 72px 80px 120px; gap: 10px; align-items: center; height: 34px; border-bottom: 1px solid var(--ln); color: var(--tx); text-decoration: none">
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{r.c}}"></span>{{r.name}}</span>
+              <span class="m" style="text-align: right">{{r.n}}</span>
+              <span class="m" style="text-align: right">{{r.inp}}</span>
+              <span class="m" style="text-align: right">{{r.cp}}</span>
+              <span class="m" style="text-align: right">{{r.out}}</span>
+              <span class="m" style="text-align: right">{{r.cost}}</span>
+              <span style="display: flex; align-items: center; gap: 6px"><span style="flex: 1; height: 6px; border-radius: 3px; background: var(--sk); overflow: hidden"><span style="display: block; height: 6px; width: {{r.share}}%; background: {{r.c}}"></span></span><span class="m" style="font-size: 11px; color: var(--mu); width: 32px; text-align: right">{{r.share}}%</span></span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-label="Most expensive calls" style="flex: 2 1 380px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 600">10 most expensive calls</h2>
+          <a href="Calls.dc.html" style="font-size: 12px">Open sorted by cost →</a>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{top}}" as="t" hint-placeholder-count="10">
+            <a href="Calls.dc.html" class="row" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px 64px; gap: 10px; align-items: center; height: 32px; padding: 0 4px; border-radius: 4px; color: var(--tx); text-decoration: none">
+              <span class="m" style="color: var(--ac)">#{{t.i}}</span>
+              <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.purpose}}</span>
+              <span class="m" style="text-align: right; color: var(--mu); font-size: 12px">{{t.size}}</span>
+              <span class="m" style="text-align: right">{{t.cost}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+      <section aria-label="Folds" style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">Folds</h2>
+        <div style="display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px 14px; font-size: 12px; align-items: center">
+          <span class="lbl">Call</span><span class="lbl" style="text-align: right">Before</span><span class="lbl" style="text-align: right">After</span><span class="lbl" style="text-align: right">Summary</span>
+          <a href="Calls.dc.html" class="m">#24</a><span class="m" style="text-align: right">105,060</span><span class="m" style="text-align: right">29,900</span><span class="m" style="text-align: right">2,980 out</span>
+          <a href="Calls.dc.html" class="m">#48</a><span class="m" style="text-align: right">123,080</span><span class="m" style="text-align: right">31,340</span><span class="m" style="text-align: right">2,860 out</span>
+        </div>
+        <span style="font-size: 12px; color: var(--mu)">Cached share after each fold: <span class="m" style="color: var(--tx)">8%</span>, back to <span class="m" style="color: var(--tx)">≥ 88%</span> within 1 call.</span>
+      </section>
+      <section aria-label="Log completeness" style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">What this log holds</h2>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+          <span style="display: flex; justify-content: space-between"><span>Requests (messages, tools offered)</span><span style="color: var(--gr)">all 63 calls</span></span>
+          <span style="display: flex; justify-content: space-between"><span>Replies and tool calls requested</span><span style="color: var(--gr)">all 63 calls</span></span>
+          <span style="display: flex; justify-content: space-between"><span>Tool results, full size and returned</span><span style="color: var(--gr)">148 of 148</span></span>
+          <span style="display: flex; justify-content: space-between"><span>Thinking text</span><span style="color: var(--fa)">count only, text not logged</span></span>
+          <span style="display: flex; justify-content: space-between"><span>Run footer, score</span><span style="color: var(--gr)">present</span></span>
+        </div>
+      </section>
+      <section aria-label="Settings and limits" style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 14px; font-weight: 600">Settings and limits</h2><span style="font-size: 12px; color: var(--fa)">from run header</span></div>
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 12px">
+          <span style="color: var(--mu)">Model</span><span class="m">[model id]</span>
+          <span style="color: var(--mu)">Cost limit</span><span class="m">[limit] · used {{k.cost}}</span>
+          <span style="color: var(--mu)">Time limit</span><span class="m">[limit] · used {{k.time}}</span>
+          <span style="color: var(--mu)">Fold at</span><span class="m">[threshold]</span>
+          <span style="color: var(--mu)">Harness</span><span class="m">v6-dev · [commit]</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { hover: null, dark: null };
+  }
+  calls() {
+    // Sample run: 63 calls with two folds (illustrative data for the mockup)
+    if (this._calls) return this._calls;
+    const W = ['price C03 alternatives', 'read spec section 4', 'compare vendor tables', 'compute totals', 'check units', 'search docs for rates', 'draft answer section', 'write results file'];
+    const folds = [24, 48], files = [14, 29, 44, 58];
+    const out = []; let size = 9600, cum = 0, t = 0;
+    for (let i = 1; i <= 63; i++) {
+      let role = 'work', purpose = 'work: ' + W[i % W.length];
+      if (i === 1) { role = 'plan'; purpose = 'plan: read task, list steps'; }
+      else if (folds.includes(i)) { role = 'summary'; purpose = 'summary of older steps'; }
+      else if (i % 10 === 0) { role = 'review'; purpose = 'review: check results so far'; }
+      const afterFold = folds.includes(i - 1);
+      if (i > 1) size = afterFold ? 28400 + i * 60 : size + 1500 + ((i * 37) % 9) * 380 + (i === 17 || i === 39 ? 26000 : 0);
+      const cp = (i === 1 || afterFold) ? 0.08 : (i === 18 || i === 40 ? 0.41 : 0.88 + ((i * 13) % 8) / 100);
+      const cached = Math.round(size * cp);
+      const o = role === 'summary' ? 3100 - i * 5 : 420 + ((i * 53) % 11) * 110;
+      const think = Math.round(o * (role === 'plan' ? 0.8 : 0.55));
+      const cost = (size - cached) * 5e-6 + cached * 0.5e-6 + o * 25e-6;
+      cum += cost;
+      const dur = 3.5 + ((i * 29) % 13) * 0.9 + size / 40000;
+      out.push({ i, role, purpose, size, cached, o, think, cost, cum, dur, fold: folds.includes(i), file: files.includes(i), start: t });
+      t += dur + 8 + ((i * 17) % 7) * 4;
+    }
+    this._calls = out;
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const c = this.calls();
+    const sum = k => c.reduce((a, x) => a + x[k], 0);
+    const fmt = n => Math.round(n).toLocaleString('en-US');
+    const kfmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : (n / 1e3).toFixed(1) + 'k';
+    const mmss = sec => Math.floor(sec / 60) + 'm ' + String(Math.round(sec % 60)).padStart(2, '0') + 's';
+    const roleColor = { plan: 'var(--pu)', work: 'var(--ac)', summary: 'var(--or)', review: 'var(--te)' };
+    const totIn = sum('size'), totCached = sum('cached'), totCost = sum('cost');
+    const last = c[c.length - 1];
+    // Bars for the three aligned charts; hovering one shows its numbers in the readout
+    const bars = c.map(x => ({
+      h: Math.round(x.size / 140000 * 1000) / 10,
+      c: roleColor[x.role],
+      cp: Math.round(x.cached / x.size * 100),
+      cc: x.cached / x.size < 0.5 ? 'var(--or)' : 'var(--te)',
+      fold: x.fold, file: x.file,
+      label: 'Call ' + x.i + ', ' + fmt(x.size) + ' tokens in, open call',
+      cacheLabel: 'Call ' + x.i + ', ' + Math.round(x.cached / x.size * 100) + '% cached',
+      hover: () => this.setState({ hover: x.i })
+    }));
+    const maxCum = Math.ceil(last.cum);
+    const costPts = c.map(x => ((x.i - 0.5) / c.length * 1000).toFixed(1) + ',' + (70 - x.cum / maxCum * 66).toFixed(1)).join(' ');
+    const h = s.hover ? c[s.hover - 1] : null;
+    // Cost by token type
+    const unc = c.reduce((a, x) => a + (x.size - x.cached) * 5e-6, 0), cac = c.reduce((a, x) => a + x.cached * 0.5e-6, 0), outc = c.reduce((a, x) => a + x.o * 25e-6, 0);
+    const pct = v => Math.round(v / totCost * 100);
+    // Split by role
+    const roles = ['plan', 'work', 'summary', 'review'].map(r => {
+      const xs = c.filter(x => x.role === r);
+      const inp = xs.reduce((a, x) => a + x.size, 0), ca = xs.reduce((a, x) => a + x.cached, 0), co = xs.reduce((a, x) => a + x.cost, 0);
+      return { name: r, c: roleColor[r], n: xs.length, inp: kfmt(inp), cp: Math.round(ca / inp * 100) + '%', out: kfmt(xs.reduce((a, x) => a + x.o, 0)), cost: '$' + co.toFixed(2), share: pct(co) };
+    });
+    const top = c.slice().sort((a, b) => b.cost - a.cost).slice(0, 10).map(x => ({ i: x.i, purpose: x.purpose, size: kfmt(x.size), cost: '$' + x.cost.toFixed(3) }));
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      k: {
+        calls: c.length, inp: kfmt(totIn), cached: kfmt(totCached), cachedPct: Math.round(totCached / totIn * 100) + '%',
+        out: kfmt(sum('o')), think: kfmt(sum('think')), cost: '$' + totCost.toFixed(2), costMax: '$' + maxCum,
+        time: mmss(last.start + last.dur), modelTime: mmss(sum('dur'))
+      },
+      bars, costPts,
+      hoverText: h ? ('#' + h.i + ' · ' + h.purpose + ' · ' + fmt(h.size) + ' in · ' + Math.round(h.cached / h.size * 100) + '% cached · $' + h.cost.toFixed(3) + ' · total $' + h.cum.toFixed(2)) : 'Hover a bar for its numbers · click to open the call',
+      hoverColor: h ? 'var(--tx)' : 'var(--fa)',
+      tt: { unc: '$' + unc.toFixed(2), cac: '$' + cac.toFixed(2), out: '$' + outc.toFixed(2), uncPct: pct(unc), cacPct: pct(cac), outPct: pct(outc) },
+      roles, top
+    };
+  }
+}
+</script>
+</body>
+</html>

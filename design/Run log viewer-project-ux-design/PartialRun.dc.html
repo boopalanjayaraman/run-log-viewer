@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Run overview, partial log</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.na{color:var(--fa);font-style:italic}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a>
+      <span style="color: var(--fa)">/</span>
+      <span class="m" style="font-size: 12px">a6f1…2c08</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <div style="background: var(--pn); border-bottom: 1px solid var(--ln); padding: 12px 24px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600">task-11</h1>
+      <span class="m" style="font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">control</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--gr)"></span>Graded</span>
+      <span style="font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--ors); color: var(--or)">partial log · kit trajectory</span>
+      <span class="m" style="font-size: 12px; color: var(--mu)">Nov 28 · 20:44:10 → 21:23:37</span>
+      <div style="flex: 1"></div>
+      <a href="RunHeader.dc.html" class="btn">Log file details</a>
+      <a href="Export.dc.html" class="btn">Export run</a>
+    </div>
+    <nav aria-label="Run sections" style="display: flex; gap: 20px">
+      <a href="PartialRun.dc.html" class="tab tabOn" aria-current="page">Overview</a>
+      <span class="tab tabOff" aria-disabled="true" title="This log has no model-call records">Calls <span class="cnt">not logged</span></span>
+      <a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">96</span></a>
+      <a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">3</span></a>
+      <a href="Compare.dc.html" class="tab">Compare</a>
+    </nav>
+  </div>
+
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+    <div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 8px; background: var(--acs); color: var(--tx)">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="var(--ac)" stroke-width="1.5" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 7.2v4M8 4.8v.2"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-weight: 500">Opened from a competition-kit trajectory file</span>
+        <span style="font-size: 12px; color: var(--mu)">It holds the tool calls and their results. Model requests, replies, tokens and cost per call were not logged, so those fields say "not logged" below. Nothing is estimated.</span>
+      </div>
+    </div>
+
+    <section aria-label="Run totals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+        <div style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+          <span class="lbl">{{t.k}}</span>
+          <span class="{{t.vc}}" style="font-size: {{t.fs}}px; font-weight: 500">{{t.v}}</span>
+          <span style="font-size: 12px; color: var(--mu)">{{t.sub}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+      <section aria-label="Tool calls over time" style="flex: 3 1 600px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 14px; font-weight: 600">Tool calls per minute</h2>
+          <sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
+            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--mu)"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{l.c}}"></span>{{l.name}}</span>
+          </sc-for>
+        </div>
+        <div style="height: 150px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid var(--ln2)">
+          <sc-for list="{{mins}}" as="b" hint-placeholder-count="40">
+            <a href="Tools.dc.html" aria-label="{{b.label}}" style="flex: 1 1 0; min-width: 3px; display: flex; flex-direction: column-reverse; gap: 1px; height: 100%; justify-content: flex-start">
+              <sc-for list="{{b.parts}}" as="p"><span style="display: block; height: {{p.h}}%; background: {{p.c}}; border-radius: 1px"></span></sc-for>
+            </a>
+          </sc-for>
+        </div>
+        <div class="m" style="display: flex; justify-content: space-between; font-size: 11px; color: var(--fa)"><span>20:44</span><span>20:54</span><span>21:04</span><span>21:14</span><span>21:23</span></div>
+        <span style="font-size: 12px; color: var(--fa)">Model calls, conversation size and cost charts need model-call records, which this log doesn't have.</span>
+      </section>
+
+      <section aria-label="What this log holds" style="flex: 2 1 380px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">What this log holds</h2>
+        <sc-for list="{{holds}}" as="h" hint-placeholder-count="10">
+          <div style="display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12px; padding: 3px 0">
+            <sc-if value="{{h.ok}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--gr)" stroke-width="2.2" role="img" aria-label="present"><path d="M3 8.5l3 3 7-7"></path></svg></sc-if>
+            <sc-if value="{{h.no}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--fa)" stroke-width="2" role="img" aria-label="not logged"><path d="M4 8h8"></path></svg></sc-if>
+            <span>{{h.k}}</span>
+            <span style="color: {{h.c}}">{{h.v}}</span>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+      <section aria-label="By tool" style="flex: 3 1 600px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px"><h2 style="margin: 0; font-size: 14px; font-weight: 600">By tool</h2><a href="Tools.dc.html" style="font-size: 12px">All 96 tool calls →</a></div>
+        <div class="lbl" style="display: grid; grid-template-columns: minmax(140px, 1fr) 70px 120px 120px 80px; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--ln)"><span>Tool</span><span style="text-align: right">Calls</span><span style="text-align: right">Full results</span><span style="text-align: right">Returned</span><span style="text-align: right">Clipped</span></div>
+        <sc-for list="{{byTool}}" as="t" hint-placeholder-count="5">
+          <a href="Tools.dc.html" class="row" style="display: grid; grid-template-columns: minmax(140px, 1fr) 70px 120px 120px 80px; gap: 10px; align-items: center; height: 34px; border-bottom: 1px solid var(--ln); color: var(--tx); text-decoration: none">
+            <span class="m" style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{t.c}}"></span>{{t.name}}</span>
+            <span class="m" style="text-align: right">{{t.n}}</span><span class="m" style="text-align: right">{{t.full}}</span><span class="m" style="text-align: right">{{t.ret}}</span><span class="m" style="text-align: right; color: {{t.cc}}">{{t.clip}}</span>
+          </a>
+        </sc-for>
+      </section>
+      <section aria-label="Flags available" style="flex: 2 1 380px; min-width: 0; background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">Flags</h2>
+        <a href="Flags.dc.html" class="row" style="display: flex; justify-content: space-between; padding: 6px 0; color: var(--tx); text-decoration: none"><span>Large tool results</span><span class="m" style="color: var(--or)">2</span></a>
+        <a href="Flags.dc.html" class="row" style="display: flex; justify-content: space-between; padding: 6px 0; color: var(--tx); text-decoration: none"><span>Repeated reads</span><span class="m" style="color: var(--or)">1</span></a>
+        <div style="border-top: 1px solid var(--ln); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--fa)">
+          <span>Need model-call records, not available here:</span>
+          <span>Where the money went · Big conversations · Cache drops · Folds · No progress · Limits hit</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    // Tiles: missing values are labelled, never zero
+    const NL = 'not logged';
+    const tiles = [
+      { k: 'Score', v: '0.58', sub: 'parts not in this log' },
+      { k: 'Model calls', v: NL, sub: 'trajectory has tool calls only' },
+      { k: 'Tokens in / out', v: NL, sub: '' },
+      { k: 'Cost', v: NL, sub: 'no per-call cost in this log' },
+      { k: 'Time', v: '39m 27s', sub: 'first to last tool call' },
+      { k: 'Tool calls', v: '96', sub: '5 tools · 4 clipped results' }
+    ].map(t => ({ ...t, vc: t.v === NL ? 'na' : 'm', fs: t.v === NL ? 16 : 24 }));
+    // Sample tool calls per minute, stacked by tool (illustrative)
+    const tools = [['read_document', 'var(--ac)'], ['search_docs', 'var(--te)'], ['compute_totals', 'var(--pu)'], ['list_files', 'var(--fa)'], ['write_file', 'var(--or)']];
+    const mins = Array.from({ length: 40 }, (_, m) => {
+      const counts = [(m * 7) % 3, (m * 5) % 3 === 0 ? 1 : 0, m % 6 === 0 ? 1 : 0, m % 9 === 0 ? 1 : 0, (m === 12 || m === 27 || m === 38) ? 1 : 0];
+      const total = counts.reduce((a, b) => a + b, 0);
+      return { label: 'Minute ' + (m + 1) + ', ' + total + ' tool calls', parts: counts.map((n, k) => ({ h: n * 15, c: tools[k][1] })).filter(p => p.h > 0) };
+    });
+    const holds = [
+      ['Tool calls with inputs', '96', true], ['Tool results, full text', '96', true], ['Result sizes, full and returned', '96', true],
+      ['Score', 'from grading file', true], ['Model requests and replies', NL, false], ['Tokens and cached share', NL, false],
+      ['Cost per call', NL, false], ['Role or purpose of each call', NL, false], ['Folds', NL, false], ['Run footer', NL, false]
+    ].map(([k, v, ok]) => ({ k, v, ok, no: !ok, c: ok ? 'var(--mu)' : 'var(--fa)' }));
+    const byTool = [
+      ['read_document', 'var(--ac)', 41, '412.6k ch', '371.0k ch', 4], ['search_docs', 'var(--te)', 27, '148.2k ch', '148.2k ch', 0],
+      ['compute_totals', 'var(--pu)', 14, '9.0k ch', '9.0k ch', 0], ['list_files', 'var(--fa)', 11, '4.6k ch', '4.6k ch', 0], ['write_file', 'var(--or)', 3, '0.4k ch', '0.4k ch', 0]
+    ].map(([name, c, n, full, ret, clip]) => ({ name, c, n, full, ret, clip, cc: clip ? 'var(--or)' : 'var(--mu)' }));
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      tiles, mins, legend: tools.map(([name, c]) => ({ name, c })), holds, byTool
+    };
+  }
+}
+</script>
+</body>
+</html>

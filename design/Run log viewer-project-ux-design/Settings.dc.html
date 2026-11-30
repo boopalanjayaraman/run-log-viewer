@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sr{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.nv{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6px;color:var(--mu)!important;text-decoration:none!important}
+.nv:hover{background:var(--sk);color:var(--tx)!important}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px"><a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span><span style="font-weight: 500">Settings</span></nav>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+
+  <div style="width: 100%; max-width: 1100px; margin: 0 auto; box-sizing: border-box; padding: 28px 24px 48px; display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start">
+    <nav aria-label="Settings sections" style="flex: 1 1 180px; max-width: 200px; display: flex; flex-direction: column; gap: 2px">
+      <a href="#folder" class="nv">Runs folder</a><a href="#display" class="nv">Display</a><a href="#flags" class="nv">Flag thresholds</a><a href="#keys" class="nv">Keyboard</a><a href="#about" class="nv">About</a>
+    </nav>
+
+    <main style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; align-items: baseline; gap: 12px"><h1 style="margin: 0; font-size: 22px; font-weight: 600">Settings</h1><span style="font-size: 12px; color: var(--mu)">Saved on this machine as you change them</span></div>
+
+      <section id="folder" aria-label="Runs folder">
+        <h2 style="margin: 0 0 4px; font-size: 14px; font-weight: 600">Runs folder</h2>
+        <div class="sr"><span>Folder</span><span style="display: flex; gap: 8px"><input class="fld m" value="~/ple/runs" aria-label="Runs folder" style="flex: 1; min-width: 0"><a href="Setup.dc.html" class="btn">Change…</a></span></div>
+        <div class="sr"><span>Also scan sub-folders</span><span><input type="checkbox" checked="{{true}}" aria-label="Also scan sub-folders" style="width: 16px; height: 16px; accent-color: var(--ac)"></span></div>
+        <div class="sr"><span>Rescan when the viewer opens</span><span><input type="checkbox" checked="{{true}}" aria-label="Rescan when the viewer opens" style="width: 16px; height: 16px; accent-color: var(--ac)"></span></div>
+      </section>
+
+      <section id="display" aria-label="Display">
+        <h2 style="margin: 0 0 4px; font-size: 14px; font-weight: 600">Display</h2>
+        <div class="sr"><span>Theme</span>
+          <div role="group" aria-label="Theme" style="display: flex; width: fit-content; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+            <sc-for list="{{themes}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+          </div>
+        </div>
+        <div class="sr"><span>Row density</span>
+          <div role="group" aria-label="Row density" style="display: flex; width: fit-content; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+            <sc-for list="{{densities}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+          </div>
+        </div>
+        <div class="sr"><span>Show sizes as</span>
+          <div role="group" aria-label="Show sizes as" style="display: flex; width: fit-content; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+            <sc-for list="{{units}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+          </div>
+        </div>
+        <div class="sr"><span style="display: flex; flex-direction: column"><span>Clip messages to</span><span style="font-size: 12px; color: var(--fa)">before you expand them</span></span>
+          <select class="fld" style="width: 140px" aria-label="Clip messages to"><option>4 lines</option><option>8 lines</option><option>20 lines</option></select>
+        </div>
+        <div class="sr"><span>Fold repeated messages</span><span><input type="checkbox" checked="{{true}}" aria-label="Fold repeated messages" style="width: 16px; height: 16px; accent-color: var(--ac)"></span></div>
+        <div class="sr"><span>Preview</span>
+          <div style="display: flex; align-items: center; gap: 8px; height: {{rowH}}px; padding: 0 10px; border: 1px solid var(--ln); border-radius: 6px; background: var(--pn); font-size: 12px">
+            <span class="m" style="color: var(--mu)">42</span><span style="width: 7px; height: 7px; border-radius: 2px; background: var(--ac)"></span><span style="flex: 1">work: compare vendor tables</span><span class="m">{{sizeSample}}</span><span class="m" style="color: var(--mu)">90%</span><span class="m">$0.122</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="flags" aria-label="Flag thresholds">
+        <h2 style="margin: 0 0 4px; font-size: 14px; font-weight: 600">Flag thresholds</h2>
+        <div class="sr"><span>Big conversation, tokens in ≥</span><input class="fld m" value="100,000" aria-label="Big conversation threshold" style="width: 140px"></div>
+        <div class="sr"><span>Large tool result, chars ≥</span><input class="fld m" value="20,000" aria-label="Large tool result threshold" style="width: 140px"></div>
+        <div class="sr"><span>Cache drop, points ≥</span><input class="fld m" value="30" aria-label="Cache drop threshold" style="width: 140px"></div>
+        <div class="sr"><span>No progress, calls in a row ≥</span><input class="fld m" value="6" aria-label="No progress threshold" style="width: 140px"></div>
+        <div style="padding-top: 10px"><button class="btn">Reset to defaults</button></div>
+      </section>
+
+      <section id="keys" aria-label="Keyboard">
+        <h2 style="margin: 0 0 10px; font-size: 14px; font-weight: 600">Keyboard</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 6px 24px">
+          <sc-for list="{{keys}}" as="k" hint-placeholder-count="10">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 30px; border-bottom: 1px solid var(--ln)"><span style="color: var(--mu)">{{k.what}}</span><span class="kbd">{{k.key}}</span></div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="about" aria-label="About">
+        <h2 style="margin: 0 0 4px; font-size: 14px; font-weight: 600">About</h2>
+        <div class="sr"><span>Viewer version</span><span class="m">[version]</span></div>
+        <div class="sr"><span>Reads</span><span>Run log format v1 (<span class="m">.jsonl</span>) and competition-kit trajectory files</span></div>
+        <div class="sr"><span>Log format contract</span><a href="FullView.dc.html">Open the format description</a></div>
+        <div class="sr"><span>Data</span><span style="color: var(--mu)">Local only, read-only. Nothing is uploaded; log files are never changed.</span></div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, density: 'compact', unit: 'tokens' };
+  }
+  renderVals() {
+    const s = this.state;
+    const theme = s.theme || (this.props.dark ? 'dark' : 'light');
+    const dark = theme === 'dark';
+    const seg = (list, cur, key) => list.map(([id, label]) => ({ label, cls: cur === id ? 'seg segOn' : 'seg', pick: () => this.setState({ [key]: id }) }));
+    const keys = [
+      ['Next / previous call', 'j / k'], ['Open selected call', 'Enter'], ['Back / forward in trail', '[ / ]'], ['Full view of focused message', 'f'],
+      ['Compare with previous call', 'c'], ['Focus the filter', '/'], ['Jump to run, call or action', '⌘K'], ['Close full view or dialog', 'Esc'],
+      ['Copy focused message', '⌘⇧C'], ['Switch tabs: Overview … Compare', '1 – 5']
+    ].map(([what, key]) => ({ what, key }));
+    const sizes = { tokens: '106,100 tok', chars: '424,400 ch', both: '106,100 tok · 424,400 ch' };
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      themes: seg([['light', 'Light'], ['dark', 'Dark'], ['system', 'Match system']], s.theme || theme, 'theme'),
+      densities: seg([['compact', 'Compact'], ['comfortable', 'Comfortable']], s.density, 'density'),
+      units: seg([['tokens', 'Tokens'], ['chars', 'Characters'], ['both', 'Both']], s.unit, 'unit'),
+      rowH: s.density === 'compact' ? 30 : 38,
+      sizeSample: sizes[s.unit],
+      keys
+    };
+  }
+}
+</script>
+</body>
+</html>

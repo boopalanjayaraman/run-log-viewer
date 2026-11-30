@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open a log file</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sk{background:var(--sk);border-radius:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; position: relative; display: flex; flex-direction: column">
+  <header style="height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--ln); background: var(--pn)">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    <span style="font-weight: 600; font-size: 14px">Run log viewer</span>
+    <span class="m" style="font-size: 12px; color: var(--mu)">~/ple/runs</span>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <div aria-hidden="true" style="flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+    <div class="sk" style="width: 120px; height: 26px"></div>
+    <div class="sk" style="height: 48px"></div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div class="sk" style="height: 40px"></div><div class="sk" style="height: 40px"></div><div class="sk" style="height: 40px"></div><div class="sk" style="height: 40px"></div><div class="sk" style="height: 40px"></div><div class="sk" style="height: 40px"></div>
+    </div>
+  </div>
+
+  <sc-if value="{{isDrag}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: var(--scrim); display: flex; padding: 20px; box-sizing: border-box">
+      <div style="flex: 1; border: 2px dashed var(--ac); border-radius: 14px; background: color-mix(in srgb, var(--pn) 92%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+        <svg width="44" height="44" viewBox="0 0 16 16" fill="none" stroke="var(--ac)" stroke-width="1.1" aria-hidden="true"><path d="M8 11V3M4.5 6.5L8 3l3.5 3.5M2.5 10.5v3h11v-3"></path></svg>
+        <span style="font-size: 22px; font-weight: 600">Drop to open</span>
+        <span class="m" style="font-size: 13px; color: var(--mu)">run_7f3a91c2.jsonl · 412 MB</span>
+        <span style="font-size: 12px; color: var(--fa)">Drop a folder instead to add it as a runs folder</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isOpening}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: var(--scrim); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <section role="dialog" aria-label="Opening file" style="width: 560px; max-width: 100%; background: var(--pn); border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.18); padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 17px; font-weight: 600">Opening run_7f3a91c2.jsonl</h1>
+          <span style="font-size: 12px; color: var(--mu)"><span class="m">412 MB</span> · run log format v1 · task-03 · v6-dev</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="height: 6px; border-radius: 3px; background: var(--sk); overflow: hidden"><div style="width: 72%; height: 6px; background: var(--ac)"></div></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--mu)"><span>Indexing stored messages</span><span class="m">1.8 s</span></div>
+        </div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+            <li style="display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center">
+              <sc-if value="{{st.done}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--gr)" stroke-width="2" role="img" aria-label="done"><path d="M3 8.5l3 3 7-7"></path></svg></sc-if>
+              <sc-if value="{{st.now}}" hint-placeholder-val="{{ false }}"><svg class="spin" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--ac)" stroke-width="2" role="img" aria-label="in progress"><path d="M8 2a6 6 0 1 1-6 6"></path></svg></sc-if>
+              <sc-if value="{{st.wait}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--ln2)" stroke-width="2" role="img" aria-label="waiting"><circle cx="8" cy="8" r="5"></circle></svg></sc-if>
+              <span style="color: {{st.c}}">{{st.label}}</span>
+              <span class="m" style="font-size: 12px; color: var(--mu)">{{st.detail}}</span>
+            </li>
+          </sc-for>
+        </ol>
+        <div style="font-size: 12px; color: var(--mu); padding: 10px 12px; border-radius: 8px; background: var(--bg)">Message and tool-result text is read only when you open it, so large runs open quickly.</div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <a href="Main.dc.html" class="btn">Cancel</a>
+          <a href="RunOverview.dc.html" class="btn btnp">Open overview now</a>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isBad}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: var(--scrim); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <section role="dialog" aria-label="Files that could not be read" style="width: 680px; max-width: 100%; background: var(--pn); border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.18); display: flex; flex-direction: column">
+        <div style="padding: 18px 22px 12px; display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-size: 17px; font-weight: 600">1 file can’t be read · 1 run log is incomplete</h1>
+          <span style="font-size: 12px; color: var(--mu)">What the viewer found, line by line. Nothing in these files was changed.</span>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <article style="padding: 14px 22px; border-top: 1px solid var(--ln); display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: center; gap: 8px"><span class="m" style="font-weight: 500">run_c81e0a3f.jsonl</span><span style="font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--ors); color: var(--or)">last record incomplete</span><div style="flex: 1"></div><span class="m" style="font-size: 12px; color: var(--mu)">88 MB · 1,204 lines</span></div>
+            <span style="font-size: 13px">Line <span class="m">1,204</span> ends at character <span class="m">3,812</span> before its record closes. Lines 1–1,203 are complete: run header and 21 call records. No run footer.</span>
+            <div class="m" style="font-size: 12px; padding: 8px 10px; border-radius: 6px; background: var(--code); border: 1px solid var(--ln); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--mu)">1204 │ {"type":"call","seq":22,"purpose":{"role":"work","label":"compute totals"},"request":{"message_refs":["m-0041","m-00</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button class="btn btnp" onClick="{{openPartial}}">Open the 21 complete calls</button>
+              <button class="btn">Show line 1,204</button>
+              <button class="btn">Copy details</button>
+            </div>
+          </article>
+          <article style="padding: 14px 22px; border-top: 1px solid var(--ln); display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: center; gap: 8px"><span class="m" style="font-weight: 500">notes_old.json</span><span style="font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--rds); color: var(--rd)">format not recognised</span><div style="flex: 1"></div><span class="m" style="font-size: 12px; color: var(--mu)">14 KB</span></div>
+            <span style="font-size: 13px">Line 1 is not a run header, and the file does not match the competition-kit trajectory format.</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn">Show first 20 lines</button><button class="btn">Hide from run list</button></div>
+          </article>
+        </div>
+        <div style="padding: 12px 22px; border-top: 1px solid var(--ln); display: flex; justify-content: flex-end"><a href="Main.dc.html" class="btn">Back to runs</a></div>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"stage":{"editor":"enum","options":["drag","opening","unreadable"],"default":"opening"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stage: null, dark: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    // Which state to show: the Tweaks "stage" picks it; actions inside the dialogs can move on
+    const stage = s.stage || this.props.stage || 'opening';
+    const mk = (label, detail, st) => ({ label, detail, done: st === 'done', now: st === 'now', wait: st === 'wait', c: st === 'wait' ? 'var(--fa)' : 'var(--tx)' });
+    const steps = [
+      mk('Read run header', 'task, version, settings', 'done'),
+      mk('Index call records', '63 of 63', 'done'),
+      mk('Index stored messages', '1,340 of 1,862', 'now'),
+      mk('Work out totals and flags', '', 'wait'),
+      mk('Check totals against the run cost report', '', 'wait')
+    ];
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      isDrag: stage === 'drag', isOpening: stage === 'opening', isBad: stage === 'unreadable',
+      steps,
+      openPartial: () => this.setState({ stage: 'opening' })
+    };
+  }
+}
+</script>
+</body>
+</html>

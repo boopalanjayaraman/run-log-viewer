@@ -1,0 +1,222 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "1 · Runs (start page)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RunOverview.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "2 · Run overview",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Calls.dc.html",
+      "x": 0,
+      "y": 1620,
+      "w": 1440,
+      "h": 960,
+      "title": "3 · Calls: list + detail + full view",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Compare.dc.html",
+      "x": 1520,
+      "y": 1620,
+      "w": 1440,
+      "h": 1200,
+      "title": "4 · Compare: calls, runs, free text",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Flags.dc.html",
+      "x": 0,
+      "y": 2940,
+      "w": 1440,
+      "h": 1200,
+      "title": "5 · Flags and insights",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Tools.dc.html",
+      "x": 1520,
+      "y": 2940,
+      "w": 1440,
+      "h": 1100,
+      "title": "6 · Tool calls and documents read",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Setup.dc.html",
+      "x": 0,
+      "y": 4560,
+      "w": 1440,
+      "h": 900,
+      "title": "7 · Choose runs folder (first launch)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "OpenFile.dc.html",
+      "x": 1520,
+      "y": 4560,
+      "w": 1440,
+      "h": 900,
+      "title": "8 · Open a file: drag, opening, can’t read",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "PartialRun.dc.html",
+      "x": 0,
+      "y": 5580,
+      "w": 1440,
+      "h": 1200,
+      "title": "9 · Older run: kit trajectory, partial data",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "FullView.dc.html",
+      "x": 1520,
+      "y": 5580,
+      "w": 1440,
+      "h": 960,
+      "title": "10 · Full view (own tab)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Palette.dc.html",
+      "x": 0,
+      "y": 6900,
+      "w": 1440,
+      "h": 900,
+      "title": "11 · Jump to (⌘K)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Export.dc.html",
+      "x": 1520,
+      "y": 6900,
+      "w": 1440,
+      "h": 900,
+      "title": "12 · Export and copy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RunHeader.dc.html",
+      "x": 0,
+      "y": 7920,
+      "w": 1440,
+      "h": 900,
+      "title": "13 · Run header and log file",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ComparePicker.dc.html",
+      "x": 1520,
+      "y": 7920,
+      "w": 1440,
+      "h": 900,
+      "title": "14 · Pick two calls to compare",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 0,
+      "y": 8940,
+      "w": 1440,
+      "h": 1100,
+      "title": "15 · Settings",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "title",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Run log viewer",
+      "kind": "title1"
+    },
+    {
+      "id": "nState",
+      "x": 3060,
+      "y": 0,
+      "w": 400,
+      "text": "Never lose your place\n\n• The URL holds run, tab, selected call, filters, sort and open sections. Back, reload and a copied link land in the same spot.\n• Each tab keeps its own list scroll and detail scroll. Leave Calls for Flags and come back: same row, same line.\n• Detail scroll is remembered per call, so going back to call 41 returns to where you were reading.\n• Split-pane widths and clip levels are remembered per user.",
+      "size": 24,
+      "fill": "blue"
+    },
+    {
+      "id": "nCalls",
+      "x": 3060,
+      "y": 620,
+      "w": 400,
+      "text": "Calls page rules\n\n• List and detail sit side by side. Selecting a call never re-renders or scrolls the list.\n• Full view opens over the detail. Esc closes it and returns focus to the same row.\n• 'Recent' trail lets you hop between the calls you are comparing in your head.\n• Every link from Flags, Overview charts or Tools opens Calls with that call selected and scrolled into view.",
+      "size": 24,
+      "fill": "teal"
+    },
+    {
+      "id": "nKeys",
+      "x": 3060,
+      "y": 1620,
+      "w": 400,
+      "text": "Keyboard\n\nj / k  next / previous call\nEnter  open selected call\n[ / ]  back / forward in trail\nf  full view of focused message\nc  compare with previous call\n/  focus filter\n⌘K  jump to run, call id or seq\nEsc  close full view or overlay",
+      "size": 24,
+      "fill": "purple"
+    },
+    {
+      "id": "nData",
+      "x": 3060,
+      "y": 2240,
+      "w": 400,
+      "text": "Large and missing data\n\n• Everything clipped to 4 lines by default, size always shown (chars and ~tokens).\n• Expand in steps (+20 lines, +200), then Full view with line numbers and search.\n• Content loads only when opened.\n• Repeats fold into one line: 'same as call 41 · 61,880 tok'.\n• Missing fields say 'not logged', never 0 or blank.",
+      "size": 24,
+      "fill": "orange"
+    },
+    {
+      "id": "title2",
+      "x": 0,
+      "y": 4260,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Supporting pages and dialogs",
+      "kind": "title1"
+    },
+    {
+      "id": "nPaths",
+      "x": 3060,
+      "y": 4560,
+      "w": 400,
+      "text": "Where each page opens from\n\n7 Setup: first launch, or Change folder on Runs\n8 Open file: Open log file, a dropped file, or 'show' for unreadable files\n9 Older run: any run whose log is a kit trajectory\n10 Full view: 'Open in own tab' from a message\n11 Jump to: ⌘K anywhere\n12 Export: Export run / Export call\n13 Run header: Run header on Overview\n14 Pick calls: call ▾ on Compare\n15 Settings: gear in the top bar",
+      "size": 24,
+      "fill": "gray"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

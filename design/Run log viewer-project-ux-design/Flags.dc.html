@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flags</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx);background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sk)}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.nav{font:inherit;width:100%;text-align:left;display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--mu);cursor:pointer}
+.nav:hover{background:var(--sk);color:var(--tx)}
+.navOn,.navOn:hover{background:var(--acs);color:var(--act)}
+.cl{font-family:"JetBrains Mono",monospace;font-size:12px;display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;border:1px solid var(--ln2);color:var(--ac)!important;background:var(--pn)}
+.cl:hover{background:var(--acs);text-decoration:none!important}
+input{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+
+  <header style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex; align-items: center">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    </a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a>
+      <span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a>
+      <span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="display: flex; gap: 20px; padding: 0 24px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="RunOverview.dc.html" class="tab">Overview</a>
+    <a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a>
+    <a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a>
+    <a href="Flags.dc.html" class="tab tabOn" aria-current="page">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a>
+    <a href="Compare.dc.html" class="tab">Compare</a>
+  </nav>
+
+  <div style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px 40px; display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+
+    <aside aria-label="Flag types" style="flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 2px">
+      <span class="lbl" style="padding: 0 10px 6px">Show</span>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+        <button class="{{n.cls}}" onClick="{{n.pick}}" aria-pressed="{{n.on}}">
+          <span style="flex: 1">{{n.label}}</span>
+          <span class="m" style="font-size: 12px; color: {{n.cc}}">{{n.count}}</span>
+        </button>
+      </sc-for>
+      <div style="margin-top: 16px; padding: 12px 10px; border-top: 1px solid var(--ln); display: flex; flex-direction: column; gap: 10px">
+        <span class="lbl">Thresholds</span>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mu)">Big conversation, tokens ≥
+          <input class="m" value="100,000" style="height: 28px; padding: 0 8px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); font-size: 12px">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mu)">Large tool result, chars ≥
+          <input class="m" value="20,000" style="height: 28px; padding: 0 8px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); font-size: 12px">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mu)">Cache drop, points ≥
+          <input class="m" value="30" style="height: 28px; padding: 0 8px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); font-size: 12px">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mu)">No progress, calls in a row ≥
+          <input class="m" value="6" style="height: 28px; padding: 0 8px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); font-size: 12px">
+        </label>
+        <span style="font-size: 11px; color: var(--fa)">Saved for all runs.</span>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 600">Flags</h1>
+        <span style="color: var(--mu)">From the logged data only. Each flag shows the numbers behind it and links to the calls.</span>
+        <div style="flex: 1"></div>
+        <span style="font-size: 12px; color: var(--mu)"><span class="m">{{reviewedN}}</span> of <span class="m">9</span> reviewed</span>
+        <button class="btn">Copy as table</button>
+      </div>
+
+      <sc-if value="{{showMoney}}" hint-placeholder-val="{{ true }}">
+        <section style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 10px"><h2 style="margin: 0; font-size: 14px; font-weight: 600">Where the money went</h2><div style="flex: 1"></div><a href="RunOverview.dc.html" style="font-size: 12px">Full breakdown →</a></div>
+          <div style="display: flex; height: 16px; gap: 2px; border-radius: 3px; overflow: hidden"><span style="width: 42%; background: var(--ac)"></span><span style="width: 29%; background: var(--te)"></span><span style="width: 29%; background: var(--or)"></span></div>
+          <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--mu)">
+            <span><span style="color: var(--ac)">■</span> uncached input <span class="m" style="color: var(--tx)">$2.41</span> · 42%</span>
+            <span><span style="color: var(--te)">■</span> cached input <span class="m" style="color: var(--tx)">$1.69</span> · 29%</span>
+            <span><span style="color: var(--or)">■</span> output <span class="m" style="color: var(--tx)">$1.65</span> · 29%</span>
+            <span>work role <span class="m" style="color: var(--tx)">80%</span> of cost</span>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--mu)">Top calls by cost:
+            <a href="Calls.dc.html" class="cl">#40 $0.345</a><a href="Calls.dc.html" class="cl">#18 $0.310</a><a href="Calls.dc.html" class="cl">#48 $0.200</a><a href="Calls.dc.html" class="cl">#24 $0.184</a>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+        <section style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px">
+            <h2 style="margin: 0; font-size: 14px; font-weight: 600">{{g.title}}</h2>
+            <span style="font-size: 12px; color: var(--fa)">{{g.rule}}</span>
+          </div>
+          <sc-for list="{{g.items}}" as="f" hint-placeholder-count="2">
+            <article style="background: var(--pn); border: 1px solid var(--ln); border-radius: 8px; padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; opacity: {{f.op}}">
+              <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+                <span style="font-weight: 500">{{f.title}}</span>
+                <span class="m" style="font-size: 12px; color: var(--mu)">{{f.nums}}</span>
+                <sc-if value="{{f.hasLines}}" hint-placeholder-val="{{ false }}">
+                  <div class="m" style="font-size: 12px; padding: 8px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--ln); display: flex; flex-direction: column; gap: 2px">
+                    <sc-for list="{{f.lines}}" as="l"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l}}</span></sc-for>
+                  </div>
+                </sc-if>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
+                  <span style="font-size: 12px; color: var(--fa)">Calls</span>
+                  <sc-for list="{{f.calls}}" as="c"><a href="Calls.dc.html" class="cl">#{{c}}</a></sc-for>
+                  <sc-if value="{{f.cmp}}" hint-placeholder-val="{{ false }}"><a href="Compare.dc.html" style="font-size: 12px; margin-left: 6px">Compare the pair →</a></sc-if>
+                </div>
+              </div>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu); align-self: start; cursor: pointer">
+                <input type="checkbox" checked="{{f.done}}" onChange="{{f.toggle}}" style="width: 15px; height: 15px; accent-color: var(--ac)">Reviewed
+              </label>
+            </article>
+          </sc-for>
+          <sc-if value="{{g.empty}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 12px 16px; border: 1px dashed var(--ln2); border-radius: 8px; color: var(--mu); font-size: 12px">{{g.emptyText}}</div>
+          </sc-if>
+        </section>
+      </sc-for>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: 'all', done: ['fold-1'], dark: null };
+  }
+  data() {
+    // Flags for the sample run (illustrative numbers that match the other screens)
+    return [
+      { id: 'big', title: 'Big conversations', rule: 'calls with tokens in ≥ 100,000', items: [
+        { id: 'big-1', title: '10 calls above 100,000 tokens in', nums: 'largest #48 123,080 · median of the 10: 112,530 · their cost $1.35 (24% of run)', calls: [23, 24, 41, 42, 43, 44, 45, 46, 47, 48],
+          lines: ['what makes #48 big:  history 114,620 (93%) · instructions 6,120 · tools 2,340', 'largest single messages in #48:  msg 31 tool result 26,050 · msg 9 tool result 25,980 · msg 17 tool result 7,410'] } ] },
+      { id: 'tool', title: 'Large tool results', rule: 'full result ≥ 20,000 chars', items: [
+        { id: 'tool-1', title: 'read_document returned 104,200 chars in full', nums: 'tool read_document · doc=spec.pdf pages=1-40 · full 104,200 ch · returned 104,200 ch (26,050 tok) · added in call #17', calls: [16, 17] },
+        { id: 'tool-2', title: 'search_docs returned 103,900 chars in full', nums: 'tool search_docs · query="rates" · full 103,900 ch · returned 103,900 ch (25,980 tok) · added in call #39', calls: [38, 39] },
+        { id: 'tool-3', title: 'read_document clipped from 48,310 to 12,000 chars', nums: 'tool read_document · doc=vendor_tables.pdf pages=12-14 · full 48,310 ch · returned 12,000 ch (3,020 tok)', calls: [41, 42] } ] },
+      { id: 'reads', title: 'Repeated reads', rule: 'same document and pages read more than once', items: [
+        { id: 'reads-1', title: 'vendor_tables.pdf pages 12–14 read 3 times', nums: '3 reads · 12,000 ch returned each time · 9,060 tok in total', calls: [9, 26, 41] },
+        { id: 'reads-2', title: 'spec.pdf pages 1–40 read 2 times', nums: '2 reads · 104,200 ch each · second read after fold at #24', calls: [16, 50] } ] },
+      { id: 'prog', title: 'No progress', rule: '≥ 6 calls in a row with no file written and nothing recorded', items: [
+        { id: 'prog-1', title: '8 calls in a row with no file written', nums: 'calls #30–#37 · 8 calls · $0.57 · 3m 44s · tools used: read_document ×5, search_docs ×3', calls: [30, 31, 32, 33, 34, 35, 36, 37] } ] },
+      { id: 'cache', title: 'Cache drops', rule: 'cached share falls ≥ 30 points from the previous call', items: [
+        { id: 'cache-1', title: 'Cached share 93% → 41% at call #18', nums: 'cached 80,519 → 36,113 · first difference vs #17 at msg 9, char 212 · cost $0.109 → $0.310', calls: [17, 18], cmp: true },
+        { id: 'cache-2', title: 'Cached share 91% → 41% at call #40', nums: 'cached 87,269 → 40,557 · first difference vs #39 at msg 9, char 212 · cost $0.125 → $0.345', calls: [39, 40], cmp: true } ],
+        note: 'Drops right after a fold (#25, #49) are listed under Folds.' },
+      { id: 'fold', title: 'Folds', rule: 'summary replaced older steps', items: [
+        { id: 'fold-1', title: '2 folds, at calls #24 and #48', nums: 'removed 96,600 and 114,620 tok · summaries 2,980 and 2,860 tok out · cached share after: 8% and 8%, back to ≥ 88% one call later', calls: [24, 25, 48, 49], cmp: true } ] },
+      { id: 'limit', title: 'Limits hit', rule: 'calls refused for cost or time', items: [], emptyText: 'No call in this run was refused for cost or time.' }
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const all = this.data();
+    // Left nav filters which groups show; "Reviewed" ticks are kept per run
+    const nav = [{ id: 'all', title: 'All flags', count: 9 }, { id: 'money', title: 'Where the money went', count: '' }].concat(all.map(g => ({ id: g.id, title: g.title, count: g.items.length })))
+      .map(n => ({ label: n.title, count: n.count, on: s.cat === n.id, cls: s.cat === n.id ? 'nav navOn' : 'nav', cc: n.count === 0 ? 'var(--fa)' : 'var(--tx)', pick: () => this.setState({ cat: n.id }) }));
+    const groups = all.filter(g => s.cat === 'all' || s.cat === g.id).map(g => ({
+      title: g.title, rule: g.rule + (g.note ? ' · ' + g.note : ''), empty: g.items.length === 0, emptyText: g.emptyText || '',
+      items: g.items.map(f => {
+        const done = s.done.includes(f.id);
+        return { ...f, lines: f.lines || [], hasLines: !!f.lines, cmp: !!f.cmp, done, op: done ? 0.6 : 1,
+          toggle: () => this.setState({ done: done ? s.done.filter(x => x !== f.id) : s.done.concat(f.id) }) };
+      })
+    }));
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      nav, groups: s.cat === 'money' ? [] : groups,
+      showMoney: s.cat === 'all' || s.cat === 'money',
+      reviewedN: s.done.length
+    };
+  }
+}
+</script>
+</body>
+</html>

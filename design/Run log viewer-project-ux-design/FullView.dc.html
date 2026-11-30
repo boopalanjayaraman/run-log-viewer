@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full view</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.ln{display:grid;grid-template-columns:56px minmax(0,1fr)}
+.lnn{color:var(--fa);text-align:right;padding-right:14px;user-select:none}
+.hit{background:var(--hl);border-radius:2px}
+.hitOn{background:var(--or);color:#fff;border-radius:2px}
+.tg{font:inherit;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mu);background:transparent;border:1px solid transparent;border-radius:4px;height:24px;min-width:26px;padding:0 5px;cursor:pointer}
+.tg:hover{background:var(--sk)}
+.tgOn{border-color:var(--ac);background:var(--acs);color:var(--act)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="height: 100vh; min-height: 600px; display: flex; flex-direction: column; overflow: hidden">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Calls.dc.html" class="btn"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>Call #42</a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 12px; color: var(--mu)">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span>/</span>
+      <a href="RunOverview.dc.html" class="m" style="color: var(--mu)">7f3a…c21e</a><span>/</span>
+      <a href="Calls.dc.html" style="color: var(--mu)">call #42</a><span>/</span>
+      <span style="color: var(--tx); font-weight: 500; font-size: 13px">Tool result · read_document · msg 37</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+
+  <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <div role="group" aria-label="Which content" style="display: flex; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+      <button class="{{sSent}}" onClick="{{goSent}}">Sent to model · 12,000 ch</button>
+      <button class="{{sFull}}" onClick="{{goFull}}">Full result · 48,310 ch</button>
+    </div>
+    <div role="group" aria-label="Show as" style="display: flex; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+      <button class="seg segOn">Text</button><button class="seg">Original record</button>
+    </div>
+    <span style="width: 1px; height: 22px; background: var(--ln2)"></span>
+    <label style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--bg); width: 300px; color: var(--fa)">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+      <input aria-label="Find in content" value="{{fq}}" onInput="{{onFq}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      <button class="{{caseCls}}" onClick="{{toggleCase}}" aria-label="Match case" aria-pressed="{{matchCase}}">Aa</button>
+      <button class="tg" aria-label="Regular expression">.*</button>
+    </label>
+    <span class="m" style="font-size: 12px; color: var(--mu); min-width: 64px">{{hitText}}</span>
+    <button class="ib" aria-label="Previous match" onClick="{{prevHit}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10l4-4 4 4"></path></svg></button>
+    <button class="ib" aria-label="Next match" onClick="{{nextHit}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button>
+    <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)">Go to line <input class="fld m" placeholder="1" style="width: 64px; height: 28px; font-size: 12px"></label>
+    <div style="flex: 1"></div>
+    <button class="{{wrapCls}}" onClick="{{toggleWrap}}">Wrap</button>
+    <button class="btn">Copy as plain text</button>
+    <button class="btn">Copy original</button>
+    <a href="Export.dc.html" class="btn">Save as file</a>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+    <div class="m" style="flex: 1; min-width: 0; overflow: auto; background: var(--code); font-size: 12.5px; line-height: 1.65; padding: 10px 0 40px">
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="40">
+        <div class="ln" style="opacity: {{l.op}}; white-space: {{ws}}; background: {{l.bg}}"><span class="lnn">{{l.n}}</span><span><sc-for list="{{l.parts}}" as="p"><span class="{{p.cls}}">{{p.t}}</span></sc-for></span></div>
+        <sc-if value="{{l.cut}}" hint-placeholder-val="{{ false }}">
+          <div style="margin: 8px 16px 8px 56px; padding: 6px 12px; border: 1px dashed var(--or); border-radius: 6px; color: var(--or); font-family: Inter, sans-serif; font-size: 12px">The model was sent everything above this line (12,000 ch). Below: the rest of the full result, 36,310 ch, cut by the harness.</div>
+        </sc-if>
+      </sc-for>
+    </div>
+    <div aria-label="Overview of matches" style="flex: none; width: 14px; position: relative; background: var(--pn); border-left: 1px solid var(--ln)">
+      <sc-for list="{{marks}}" as="k"><span style="position: absolute; left: 2px; right: 2px; height: 3px; top: {{k.top}}%; background: {{k.c}}; border-radius: 1px"></span></sc-for>
+    </div>
+  </div>
+
+  <footer class="m" style="flex: none; height: 26px; display: flex; align-items: center; gap: 16px; padding: 0 16px; font-size: 11px; color: var(--mu); background: var(--pn); border-top: 1px solid var(--ln)">
+    <span>{{lineCount}} lines</span><span>{{chars}}</span><span>~{{tok}} tok</span><span>UTF-8</span><span>read-only</span>
+    <div style="flex: 1"></div>
+    <span>Esc or ⌫ back to call #42 at the same scroll</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'full', fq: 'C03-C', cs: false, at: 0, wrap: false, dark: null };
+  }
+  docLines() {
+    // Sample tool result text (illustrative)
+    if (this._l) return this._l;
+    const L = ['Page 12', 'Table 4.2  Alternatives for item C03', '', '| Option | Supplier   | Unit price | Lead time | Rating | Notes                 |', '|--------|------------|-----------:|----------:|-------:|-----------------------|'];
+    const opts = ['C03-A', 'C03-B', 'C03-C', 'C03-D'];
+    for (let p = 0; p < 34; p++) {
+      opts.forEach((o, k) => L.push('| ' + o + '  | Supplier ' + (k + 1) + ' | ' + (1180 + k * 65 + p * 3).toLocaleString('en-US') + '.00 | ' + (4 + k + (p % 3)) + ' wk | ' + (12 + k * 2) + ' | ' + (k === 2 ? 'below minimum rating' : 'meets 4.2.1') + ' |'));
+      L.push('');
+      L.push('Note ' + (p + 1) + ': prices exclude freight; see section 4.' + (p + 3) + ' for C03 installation terms.');
+    }
+    this._l = L;
+    return L;
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const all = this.docLines();
+    const cut = 52;
+    const shown = s.mode === 'sent' ? all.slice(0, cut) : all;
+    // Split each line around search hits; the current hit gets its own colour
+    const needle = s.cs ? s.fq : s.fq.toLowerCase();
+    let hits = 0; const hitLines = [];
+    const lines = shown.map((t, k) => {
+      const parts = [];
+      if (needle) {
+        const hay = s.cs ? t : t.toLowerCase();
+        let from = 0, at;
+        while ((at = hay.indexOf(needle, from)) >= 0) {
+          if (at > from) parts.push({ t: t.slice(from, at), cls: '' });
+          parts.push({ t: t.slice(at, at + needle.length), cls: hits === s.at ? 'hitOn' : 'hit' });
+          if (hitLines[hitLines.length - 1] !== k) hitLines.push(k);
+          hits++; from = at + needle.length;
+        }
+        if (from < t.length) parts.push({ t: t.slice(from), cls: '' });
+      } else parts.push({ t, cls: '' });
+      return { n: k + 1, parts, op: s.mode === 'full' && k >= cut ? 0.6 : 1, cut: s.mode === 'full' && k === cut - 1, bg: 'transparent' };
+    });
+    const marks = hitLines.map(k => ({ top: (k / shown.length * 100).toFixed(2), c: 'var(--hl)' }));
+    if (s.mode === 'full') marks.push({ top: (cut / shown.length * 100).toFixed(2), c: 'var(--or)' });
+    const seg = k => s.mode === k ? 'seg segOn' : 'seg';
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      sSent: seg('sent'), sFull: seg('full'),
+      goSent: () => this.setState({ mode: 'sent', at: 0 }), goFull: () => this.setState({ mode: 'full', at: 0 }),
+      fq: s.fq, onFq: e => this.setState({ fq: e.target.value, at: 0 }),
+      matchCase: s.cs, caseCls: s.cs ? 'tg tgOn' : 'tg', toggleCase: () => this.setState({ cs: !s.cs, at: 0 }),
+      hitText: needle ? (hits ? (s.at + 1) + ' of ' + hits : 'no matches') : '',
+      nextHit: () => hits && this.setState({ at: (s.at + 1) % hits }),
+      prevHit: () => hits && this.setState({ at: (s.at - 1 + hits) % hits }),
+      wrapCls: s.wrap ? 'chip chipOn' : 'chip', toggleWrap: () => this.setState({ wrap: !s.wrap }),
+      ws: s.wrap ? 'pre-wrap' : 'pre',
+      lines, marks, lineCount: shown.length, chars: s.mode === 'sent' ? '12,000 ch' : '48,310 ch', tok: s.mode === 'sent' ? '3,020' : '12,080'
+    };
+  }
+}
+</script>
+</body>
+</html>

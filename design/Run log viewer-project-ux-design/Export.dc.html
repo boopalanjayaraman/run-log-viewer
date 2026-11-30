@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Export</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sk{background:var(--sk);border-radius:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ln2);flex:none;margin-top:2px;box-sizing:border-box}
+.dotOn{border:4.5px solid var(--ac)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; position: relative; display: flex; flex-direction: column">
+  <header style="height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--ln); background: var(--pn)">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    <span class="m" style="font-size: 12px; color: var(--mu)">Runs / 7f3a…c21e / Calls / #42</span>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <div aria-hidden="true" style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px"><div class="sk" style="height: 120px"></div><div class="sk" style="height: 300px"></div><div class="sk" style="height: 200px"></div></div>
+
+  <div style="position: absolute; inset: 0; background: var(--scrim); display: flex; justify-content: center; align-items: center; padding: 24px">
+    <section role="dialog" aria-label="Export" style="width: 960px; max-width: 100%; max-height: calc(100vh - 48px); background: var(--pn); border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.22); display: flex; flex-direction: column; overflow: hidden">
+      <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--ln)">
+        <h1 style="margin: 0; font-size: 17px; font-weight: 600">Export</h1>
+        <div style="flex: 1"></div>
+        <a href="Calls.dc.html" class="ib" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></a>
+      </div>
+      <div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; overflow: auto">
+        <div style="flex: 1 1 400px; padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; border-right: 1px solid var(--ln)">
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+            <legend class="lbl" style="padding: 0 0 6px">What</legend>
+            <sc-for list="{{scopes}}" as="o" hint-placeholder-count="4">
+              <button class="{{o.cls}}" onClick="{{o.pick}}" aria-pressed="{{o.on}}"><span class="{{o.dot}}"></span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 500">{{o.label}}</span><span style="font-size: 12px; color: var(--mu)">{{o.sub}}</span></span></button>
+            </sc-for>
+          </fieldset>
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+            <legend class="lbl" style="padding: 0 0 6px">Format</legend>
+            <sc-for list="{{formats}}" as="o" hint-placeholder-count="3">
+              <button class="{{o.cls}}" onClick="{{o.pick}}" aria-pressed="{{o.on}}"><span class="{{o.dot}}"></span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 500">{{o.label}} <span class="m" style="font-size: 11px; color: var(--fa); font-weight: 400">{{o.ext}}</span></span><span style="font-size: 12px; color: var(--mu)">{{o.sub}}</span></span></button>
+            </sc-for>
+          </fieldset>
+          <sc-if value="{{hasContent}}" hint-placeholder-val="{{ true }}">
+            <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <legend class="lbl" style="padding: 0 0 6px">Tool results</legend>
+              <div role="group" style="display: flex; width: fit-content; border: 1px solid var(--ln2); border-radius: 6px; overflow: hidden">
+                <button class="{{trSent}}" onClick="{{goSent}}">As sent to the model</button>
+                <button class="{{trFull}}" onClick="{{goFull}}">Full results</button>
+              </div>
+              <span style="font-size: 12px; color: var(--fa)">{{trNote}}</span>
+            </fieldset>
+          </sc-if>
+        </div>
+
+        <div style="flex: 1 1 400px; min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: var(--bg)">
+          <span class="lbl">Preview</span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <span class="m" style="font-size: 13px; font-weight: 500">{{file}}</span>
+            <span class="m" style="font-size: 12px; color: var(--mu)">{{size}}</span>
+          </div>
+          <div class="m" style="flex: 1; min-height: 220px; font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; padding: 12px; border-radius: 8px; border: 1px solid var(--ln); background: var(--code); color: var(--tx); overflow: auto">{{preview}}</div>
+          <span style="font-size: 12px; color: var(--mu); display: flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="var(--gr)" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>{{promise}}</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--ln)">
+        <span style="font-size: 12px; color: var(--fa)">Saved to your Downloads folder. Log files are not touched.</span>
+        <div style="flex: 1"></div>
+        <a href="Calls.dc.html" class="btn">Cancel</a>
+        <button class="btn">Copy to clipboard</button>
+        <button class="btn btnp">Save file</button>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scope: 'call', fmt: { call: 'chat', run: 'orig', list: 'tsv', flags: 'tsv' }, tr: 'sent', dark: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const opt = (on, pick, rest) => ({ ...rest, on, cls: on ? 'opt optOn' : 'opt', dot: on ? 'dot dotOn' : 'dot', pick });
+    const S = [
+      ['call', 'This call · #42', 'request, reply and numbers'],
+      ['run', 'Whole run · 7f3a…c21e', '63 calls, header and footer'],
+      ['list', 'Call list as a table', '63 rows with the columns shown'],
+      ['flags', 'Flags as a table', '9 flags with their numbers and calls']
+    ];
+    const scopes = S.map(([id, label, sub]) => opt(s.scope === id, () => this.setState({ scope: id }), { label, sub }));
+    // Formats depend on what is being exported
+    const F = {
+      call: [['orig', 'Original records', '.jsonl', 'the call record plus the stored messages it points to, exactly as logged'], ['chat', 'Request in chat format', '.json', 'full request rebuilt, ready to paste back and replay'], ['md', 'Readable', '.md', 'messages, sizes and numbers as plain text']],
+      run: [['orig', 'Original log file', '.jsonl', 'byte-for-byte copy of the run log'], ['rebuilt', 'Calls with requests rebuilt', '.jsonl', 'one line per call holding its full request'], ['md', 'Readable report', '.md', 'summary, flags and every call']],
+      list: [['tsv', 'Tab-separated', '.tsv', 'pastes straight into a spreadsheet'], ['csv', 'Comma-separated', '.csv', '']],
+      flags: [['tsv', 'Tab-separated', '.tsv', 'pastes straight into a spreadsheet'], ['csv', 'Comma-separated', '.csv', '']]
+    };
+    const cur = s.fmt[s.scope];
+    const formats = F[s.scope].map(([id, label, ext, sub]) => opt(cur === id, () => this.setState({ fmt: { ...s.fmt, [s.scope]: id } }), { label, ext, sub }));
+    const f = F[s.scope].find(x => x[0] === cur);
+    // Preview text per choice (sample)
+    const P = {
+      'call|chat': '{\n  "messages": [\n    { "role": "system", "content": "You are … (24,480 ch)" },\n    { "role": "user", "content": "Task: price the alternatives listed for C03 …" },\n    …\n    { "role": "assistant", "tool_calls": [{ "name": "read_document", "arguments": "{\\"doc\\":\\"vendor_tables.pdf\\",\\"pages\\":\\"12-14\\"}" }] },\n    { "role": "tool", "name": "read_document", "content": "Page 12\\nTable 4.2  Alternatives for item C03 …" }\n  ],\n  "tools": [ … 9 tools … ]\n}',
+      'call|orig': '{"type":"call","run_id":"7f3a91c2-…","call_id":"c0042","seq":42,"request":{"message_refs":["m-0001",…,"m-0037"]},…}\n{"type":"message","id":"m-0036","role":"assistant",…}\n{"type":"message","id":"m-0037","role":"tool",…}',
+      'call|md': '# Call 42 · work: compare vendor tables\n\nTokens in 106,100 (cached 90%) · out 860 · $0.122 · 14.3s\n\n## Request\n### system · 6,120 tok\nYou are …\n\n### msg 37 · tool result · read_document · 3,020 tok (clipped from 48,310 ch)\nPage 12 …',
+      'run|orig': '{"type":"run_header","run_id":"7f3a91c2-4d0b-4e8a-9b61-2a0f5c8ec21e","task":"task-03","harness":"v6-dev",…}\n{"type":"message","id":"m-0001","role":"system",…}\n{"type":"call","seq":1,…}\n…',
+      'run|rebuilt': '{"seq":1,"call_id":"c0001","request":{"messages":[…]},"reply":{…},"usage":{…}}\n{"seq":2,…}\n…',
+      'run|md': '# Run 7f3a…c21e · task-03 · v6-dev\n\nScore 0.72 · 63 calls · 3.87M in (88% cached) · $5.75 · 31m 51s\n\n## Flags\n- 10 calls above 100,000 tokens in …',
+      'list|tsv': 'seq\tcall_id\tpurpose\trole\ttokens_in\tcached\tout\tcost\tsecs\n1\tc0001\tplan: read task, list steps\tplan\t9600\t768\t…\n2\tc0002\twork: compare vendor tables\twork\t…',
+      'list|csv': 'seq,call_id,purpose,role,tokens_in,cached,out,cost,secs\n1,c0001,"plan: read task, list steps",plan,9600,768,…',
+      'flags|tsv': 'type\ttitle\tnumbers\tcalls\nbig\t10 calls above 100,000 tokens in\tlargest #48 123,080 …\t23 24 41 …',
+      'flags|csv': 'type,title,numbers,calls\nbig,"10 calls above 100,000 tokens in","largest #48 123,080 …","23 24 41 …"'
+    };
+    const sizes = { 'call|chat': '0.42 MB', 'call|orig': '0.03 MB', 'call|md': '0.41 MB', 'run|orig': '412 MB', 'run|rebuilt': '1.9 GB', 'run|md': '3.1 MB', 'list|tsv': '7 KB', 'list|csv': '7 KB', 'flags|tsv': '2 KB', 'flags|csv': '2 KB' };
+    const key = s.scope + '|' + cur;
+    const hasContent = (s.scope === 'call' || s.scope === 'run') && cur !== 'orig';
+    const names = { call: 'call-0042', run: 'run-7f3a91c2', list: 'calls-7f3a91c2', flags: 'flags-7f3a91c2' };
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      scopes, formats, hasContent,
+      trSent: s.tr === 'sent' ? 'seg segOn' : 'seg', trFull: s.tr === 'full' ? 'seg segOn' : 'seg',
+      goSent: () => this.setState({ tr: 'sent' }), goFull: () => this.setState({ tr: 'full' }),
+      trNote: s.tr === 'sent' ? 'Exactly what the model received, including clipping.' : 'Full results, marked where the model’s copy was cut.',
+      file: names[s.scope] + (key === 'call|chat' ? '-request' : '') + f[2],
+      size: 'about ' + sizes[key],
+      preview: P[key],
+      promise: cur === 'orig' ? 'Content is copied as logged, unchanged.' : (s.scope === 'list' || s.scope === 'flags') ? 'Numbers exported in full precision, not rounded.' : 'Rebuilt from stored messages; matches what was sent character for character.'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick two calls</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sk{background:var(--sk);border-radius:6px}
+.slot{font:inherit;text-align:left;flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1.5px solid var(--ln2);border-radius:10px;background:var(--pn);color:var(--tx);cursor:pointer}
+.slot:hover{background:var(--sk)}
+.slotOn,.slotOn:hover{border-color:var(--ac);background:var(--acs)}
+.pr{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) 120px 64px 56px;gap:10px;align-items:center;height:32px;padding:0 12px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer}
+.pr:hover{background:var(--sk)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; position: relative; display: flex; flex-direction: column">
+  <header style="height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--ln); background: var(--pn)">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg>
+    <span class="m" style="font-size: 12px; color: var(--mu)">Runs / 7f3a…c21e / Compare</span>
+    <div style="flex: 1"></div>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <div aria-hidden="true" style="flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px"><div class="sk" style="height: 54px"></div><div class="sk" style="height: 160px"></div><div class="sk" style="height: 380px"></div></div>
+
+  <div style="position: absolute; inset: 0; background: var(--scrim); display: flex; justify-content: center; align-items: center; padding: 24px">
+    <section role="dialog" aria-label="Pick two calls to compare" style="width: 920px; max-width: 100%; height: 780px; max-height: calc(100vh - 48px); background: var(--pn); border: 1px solid var(--ln); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.22); display: flex; flex-direction: column; overflow: hidden">
+      <div style="flex: none; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--ln)">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <h1 style="margin: 0; font-size: 17px; font-weight: 600">Pick two calls to compare</h1>
+          <span style="font-size: 12px; color: var(--mu)">Click a side, then a call. From this run or another.</span>
+          <div style="flex: 1"></div>
+          <a href="Compare.dc.html" class="ib" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></a>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap">
+          <button class="{{lCls}}" onClick="{{pickLeft}}" aria-pressed="{{lOn}}">
+            <span class="lbl">Left</span>
+            <span style="display: flex; align-items: baseline; gap: 8px"><span class="m" style="font-size: 16px; font-weight: 500">#{{L.i}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{L.purpose}}</span></span>
+            <span class="m" style="font-size: 12px; color: var(--mu)">{{L.run}} · {{L.size}} tok in</span>
+          </button>
+          <button class="ib" aria-label="Swap sides" onClick="{{swap}}" style="align-self: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h10l-3-3M13 11H3l3 3"></path></svg></button>
+          <button class="{{rCls}}" onClick="{{pickRight}}" aria-pressed="{{rOn}}">
+            <span class="lbl">Right</span>
+            <span style="display: flex; align-items: baseline; gap: 8px"><span class="m" style="font-size: 16px; font-weight: 500">#{{R.i}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{R.purpose}}</span></span>
+            <span class="m" style="font-size: 12px; color: var(--mu)">{{R.run}} · {{R.size}} tok in</span>
+          </button>
+        </div>
+        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+          <span class="lbl">Quick picks for right</span>
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button class="chip" onClick="{{q.pick}}">{{q.label}}</button></sc-for>
+        </div>
+      </div>
+
+      <div style="flex: none; display: flex; gap: 8px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--ln); background: var(--bg)">
+        <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)">Run
+          <select class="fld m" value="{{run}}" onChange="{{onRun}}" style="font-size: 12px; height: 30px">
+            <option value="7f3a…c21e">7f3a…c21e · v6-dev · this run</option>
+            <option value="5b20…94d7">5b20…94d7 · v5 · Nov 30 11:05</option>
+            <option value="88b3…d6e4">88b3…d6e4 · v5 · Nov 28 16:12</option>
+          </select>
+        </label>
+        <label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); color: var(--fa)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+          <input aria-label="Filter calls" placeholder="Filter by # or purpose" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+        </label>
+        <span style="font-size: 12px; color: var(--mu)">filling <span style="font-weight: 600; color: var(--act)">{{activeName}}</span></span>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow-y: auto">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="16">
+          <button class="pr" onClick="{{r.pick}}" style="background: {{r.bg}}">
+            <span class="m" style="font-size: 12px; color: var(--mu)">#{{r.i}}</span>
+            <span style="display: flex; align-items: center; gap: 7px; min-width: 0"><span style="width: 7px; height: 7px; border-radius: 2px; flex: none; background: {{r.c}}"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.purpose}}</span><sc-if value="{{r.tag}}" hint-placeholder-val="{{ false }}"><span class="m" style="font-size: 10px; padding: 0 5px; border-radius: 3px; background: var(--acs); color: var(--act)">{{r.tagText}}</span></sc-if></span>
+            <span style="height: 6px; border-radius: 3px; background: var(--sk); overflow: hidden"><span style="display: block; height: 6px; width: {{r.w}}%; background: {{r.c}}"></span></span>
+            <span class="m" style="font-size: 12px; text-align: right">{{r.size}}</span>
+            <span class="m" style="font-size: 12px; text-align: right; color: var(--mu)">{{r.cp}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--ln)">
+        <span style="font-size: 12px; color: var(--mu)">{{summary}}</span>
+        <div style="flex: 1"></div>
+        <a href="Compare.dc.html" class="btn">Cancel</a>
+        <a href="Compare.dc.html" class="btn btnp">Compare #{{L.i}} and #{{R.i}}</a>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { left: { i: 41, run: '7f3a…c21e' }, right: { i: 42, run: '7f3a…c21e' }, active: 'right', run: '7f3a…c21e', q: '', dark: null };
+  }
+  calls(run) {
+    // Sample calls; other runs reuse the pattern with different sizes (illustrative)
+    const W = ['price C03 alternatives', 'read spec section 4', 'compare vendor tables', 'compute totals', 'check units', 'search docs for rates', 'draft answer section', 'write results file'];
+    const other = run !== '7f3a…c21e';
+    const n = other ? 88 : 63, folds = other ? [30, 60] : [24, 48];
+    const out = []; let size = 9600;
+    for (let i = 1; i <= n; i++) {
+      let role = 'work', purpose = 'work: ' + W[i % W.length];
+      if (i === 1) { role = 'plan'; purpose = 'plan: read task, list steps'; }
+      else if (folds.includes(i)) { role = 'summary'; purpose = 'summary of older steps'; }
+      else if (i % 10 === 0) { role = 'review'; purpose = 'review: check results so far'; }
+      const after = folds.includes(i - 1);
+      if (i > 1) size = after ? 28400 + i * 60 : size + (other ? 2100 : 1500) + ((i * 37) % 9) * 380 + (!other && (i === 17 || i === 39) ? 26000 : 0);
+      const cp = (i === 1 || after) ? 8 : (!other && (i === 18 || i === 40) ? 41 : 88 + (i * 13) % 8);
+      out.push({ i, role, purpose, size, cp, fold: folds.includes(i) });
+    }
+    return out;
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const roleC = { plan: 'var(--pu)', work: 'var(--ac)', summary: 'var(--or)', review: 'var(--te)' };
+    const fmt = n => n.toLocaleString('en-US');
+    const find = sl => this.calls(sl.run)[sl.i - 1];
+    const card = sl => { const c = find(sl); return { i: c.i, purpose: c.purpose, run: sl.run, size: fmt(c.size) }; };
+    const list = this.calls(s.run);
+    const q = s.q.trim().toLowerCase().replace(/^#/, '');
+    // Picking a call fills the active side, then moves to the other side
+    const fill = i => {
+      const slot = { i, run: s.run };
+      if (s.active === 'left') this.setState({ left: slot, active: 'right' });
+      else this.setState({ right: slot, active: 'left' });
+    };
+    const rows = list.filter(c => !q || String(c.i).startsWith(q) || c.purpose.toLowerCase().includes(q)).map(c => {
+      const isL = s.left.run === s.run && s.left.i === c.i, isR = s.right.run === s.run && s.right.i === c.i;
+      return { i: c.i, purpose: c.purpose, c: roleC[c.role], w: Math.round(c.size / 130000 * 100), size: fmt(c.size), cp: c.cp + '%',
+        tag: isL || isR, tagText: isL && isR ? 'L R' : isL ? 'left' : 'right', bg: isL || isR ? 'var(--acs)' : 'transparent', pick: () => fill(c.i) };
+    });
+    const R = s.right;
+    const quick = [
+      { label: 'Previous call', pick: () => this.setState({ left: { i: Math.max(1, R.i - 1), run: R.run } }) },
+      { label: 'Last call before the fold', pick: () => this.setState({ left: { i: 47, run: '7f3a…c21e' }, right: { i: 49, run: '7f3a…c21e' } }) },
+      { label: 'Same # in run 5b20…94d7', pick: () => this.setState({ left: { i: R.i, run: '7f3a…c21e' }, right: { i: R.i, run: '5b20…94d7' } }) }
+    ];
+    const lc = find(s.left), rc = find(s.right);
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      L: card(s.left), R: card(s.right),
+      lOn: s.active === 'left', rOn: s.active === 'right',
+      lCls: s.active === 'left' ? 'slot slotOn' : 'slot', rCls: s.active === 'right' ? 'slot slotOn' : 'slot',
+      pickLeft: () => this.setState({ active: 'left' }), pickRight: () => this.setState({ active: 'right' }),
+      swap: () => this.setState({ left: s.right, right: s.left }),
+      activeName: s.active, quick,
+      run: s.run, onRun: e => this.setState({ run: e.target.value }),
+      q: s.q, onQ: e => this.setState({ q: e.target.value }),
+      rows,
+      summary: (s.left.run === s.right.run ? 'Same run' : 'Different runs') + ' · sizes ' + fmt(lc.size) + ' → ' + fmt(rc.size) + ' tok in'
+    };
+  }
+}
+</script>
+</body>
+</html>
