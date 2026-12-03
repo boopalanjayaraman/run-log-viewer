@@ -8,17 +8,32 @@ Anything left out is listed below.
 - `Calls.dc.html`
 - `Compare.dc.html`
 - `ComparePicker.dc.html`
+- `DocumentDetail.dc.html`
+- `DocumentGeometry.dc.html`
 - `Export.dc.html`
+- `Files.dc.html`
 - `Flags.dc.html`
 - `FullView.dc.html`
 - `Main.dc.html`
+- `MemoryActivity.dc.html`
+- `MemoryDocuments.dc.html`
+- `MemoryRecords.dc.html`
+- `MemoryTables.dc.html`
+- `MissingData.dc.html`
 - `OpenFile.dc.html`
 - `Palette.dc.html`
 - `PartialRun.dc.html`
+- `Plan.dc.html`
+- `PlanDiff.dc.html`
+- `RecordDetail.dc.html`
+- `RecordDetailQuoteFailed.dc.html`
 - `RunHeader.dc.html`
+- `RunNav.dc.html`
 - `RunOverview.dc.html`
 - `Settings.dc.html`
 - `Setup.dc.html`
+- `TableBrowser.dc.html`
+- `TableBrowserRefused.dc.html`
 - `Tools.dc.html`
 - `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
 - `_runtime/` — what runs the pages in a browser; not part of the design

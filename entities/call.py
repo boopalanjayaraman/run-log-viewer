@@ -20,6 +20,9 @@ class Call:
   cost_usd: float | None = None
   retries: int | None = None
   outcome: str = ""
+  step_kind: str = ""                       # the stretch: plan, work, review or fix ("" before format 3)
+  plan_item: str = ""                       # the plan item the stretch works on ("" when none, or before format 3)
+  round: int | None = None                  # the fix round (None before format 3)
   fold_before: str = ""                     # a note when parts of the conversation were cut before this call
   is_summary: bool = False                  # the call itself summarised older steps
   message_ids: list[str] | None = None      # the messages sent (None: the request was not logged)

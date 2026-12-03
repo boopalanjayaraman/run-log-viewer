@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory: documents</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.dr{display:grid;grid-template-columns:44px minmax(220px,1.3fr) 56px 76px 64px minmax(160px,1fr) minmax(170px,.9fr) 132px 100px;gap:10px;align-items:center;min-height:36px;padding:4px 14px;border-bottom:1px solid var(--ln);color:var(--tx)!important;text-decoration:none!important;font-size:12px}
+a.dr:hover{background:var(--sk)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2 tab2On" aria-current="page">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <h1 style="margin: 0; font-size: 16px; font-weight: 600">Input documents</h1>
+      <span style="font-size: 12px; color: var(--mu)"><span class="m">66</span> files · <span class="m">2,400</span> pages read · <span class="m">{{notRead}}</span> not read</span>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); width: 280px; color: var(--fa)">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+        <input aria-label="Search path or title" placeholder="Search path or title" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      </label>
+      <a href="TableBrowser.dc.html" class="btn">Open as table</a>
+    </div>
+
+    <section aria-label="Filters" class="panel" style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><span class="lbl" style="width: 92px">Type</span><sc-for list="{{typeChips}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for></div>
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><span class="lbl" style="width: 92px">Extraction</span><sc-for list="{{exChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for></div>
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><span class="lbl" style="width: 92px">Precedence</span><sc-for list="{{prChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for>
+        <div style="flex: 1"></div><sc-if value="{{anyF}}" hint-placeholder-val="{{ false }}"><button class="chip" style="border-style: dashed" onClick="{{clear}}">Clear filters</button></sc-if></div>
+    </section>
+
+    <section aria-label="Documents" class="panel" style="overflow: hidden">
+      <div style="overflow-x: auto"><div style="min-width: 1180px">
+        <div class="dr" style="min-height: 32px; background: var(--bg)">
+          <button class="th" onClick="{{sRank}}">Rank {{aRank}}</button><button class="th" onClick="{{sPath}}">Path {{aPath}}</button><span class="lbl">Type</span><button class="th" onClick="{{sSize}}" style="justify-content: flex-end">Size {{aSize}}</button><button class="th" onClick="{{sPages}}" style="justify-content: flex-end">Pages {{aPages}}</button><span class="lbl">Title</span><span class="lbl">Extraction</span><span class="lbl">Version</span><span class="lbl">Precedence</span>
+        </div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="20">
+          <a href="{{r.href}}" class="dr">
+            <span class="m" style="color: var(--mu)">{{r.rank}}</span>
+            <span class="m" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.path}}</span>
+            <span class="m" style="color: var(--mu)">{{r.type}}</span>
+            <span class="m" style="text-align: right">{{r.size}}</span>
+            <span class="m" style="text-align: right; color: {{r.pc}}">{{r.pages}}</span>
+            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+            <span style="color: {{r.exC}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.ex}}</span>
+            <span><sc-if value="{{r.sup}}" hint-placeholder-val="{{ false }}"><span class="bdg b-or">named superseded</span></sc-if><sc-if value="{{r.noSup}}" hint-placeholder-val="{{ true }}"><span style="color: var(--fa)">—</span></sc-if></span>
+            <span class="{{r.prCls}}">{{r.pr}}</span>
+          </a>
+        </sc-for>
+        <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: var(--mu)">No documents match. <button class="chip" onClick="{{clear}}">Clear filters</button></div></sc-if>
+      </div></div>
+      <div style="display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--ln); background: var(--bg); font-size: 12px; color: var(--mu)">
+        <span>showing <span class="m">{{shown}}</span> of <span class="m">66</span></span><span>pages in view <span class="m">{{pagesShown}}</span></span>
+        <div style="flex: 1"></div><button class="btn" style="height: 24px">Copy table</button>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', type: 'all', ex: 'all', pr: 'all', sort: 'rank', dir: 1, dark: null };
+  }
+  docs() {
+    // 66 placeholder input documents; page counts add up to 2,400
+    if (this._d) return this._d;
+    const D = [
+      ['standards/Design Standard Rev 3.pdf', 'pdf', 48.2, 1712, 'Design Standard Rev 3', 'read', false, 'governing'],
+      ['specs/Spec Section 33 05 00.pdf', 'pdf', 3.1, 48, 'Common Work Results for Utilities', 'read', false, 'governing'],
+      ['addenda/Addendum 2.pdf', 'pdf', 0.6, 6, 'Addendum 2', 'read', false, 'governing'],
+      ['drawings/Site Plan C-101.dxf', 'dxf', 9.8, 1, 'Site Plan C-101 (DXF)', 'read', false, 'current'],
+      ['cost/Cost Data 2026.xlsx', 'xlsx', 1.4, 6, 'Cost Data 2026', 'read', false, 'current'],
+      ['reports/Geotech Report GT-04.pdf', 'pdf', 22.7, 112, 'Geotechnical Report GT-04', 'read', false, 'current'],
+      ['standards/Design Standard Rev 2.pdf', 'pdf', 45.9, null, 'Design Standard Rev 2', 'not read: superseded, skipped', true, 'superseded'],
+      ['cost/Cost Data 2025.xlsx', 'xlsx', 1.3, null, 'Cost Data 2025', 'not read: superseded, skipped', true, 'superseded'],
+      ['models/Model B-200.ifc', 'ifc', 84.0, null, 'Model B-200', 'not read: no converter for .ifc', false, 'unknown']
+    ];
+    let rest = 2400 - 1712 - 48 - 6 - 1 - 6 - 112;
+    for (let k = 0; k < 57; k++) {
+      const kind = k % 6;
+      let row;
+      if (kind === 0 || kind === 1) row = ['drawings/C-' + (102 + k) + '.pdf', 'pdf', 1.2 + (k % 5) * 0.4, 1 + (k % 3), 'Drawing C-' + (102 + k), 'read', false, 'current'];
+      else if (kind === 2) row = ['specs/Spec Section 33 ' + String(10 + k).padStart(2, '0') + ' 00.pdf', 'pdf', 0.8 + (k % 4) * 0.3, 14 + (k % 9), 'Spec Section 33 ' + String(10 + k).padStart(2, '0') + ' 00', 'read', false, 'governing'];
+      else if (kind === 3) row = ['rfi/RFI-' + String(k + 1).padStart(3, '0') + '.docx', 'docx', 0.1, 2 + (k % 3), 'RFI ' + (k + 1) + ' response', 'read', false, k % 4 === 3 ? 'unknown' : 'current'];
+      else if (kind === 4) row = ['photos/site-' + (k + 1) + '.jpg', 'jpg', 3.4, null, 'Site photo ' + (k + 1), 'not read: no converter for .jpg', false, 'unknown'];
+      else row = ['data/survey-points-' + (k + 1) + '.csv', 'csv', 0.2, 1, 'Survey points ' + (k + 1), 'read', false, 'current'];
+      D.push(row);
+    }
+    // Make the read page counts total exactly 2,400 by adjusting the last spec section
+    const sum = D.reduce((a, r) => a + (r[3] || 0), 0);
+    const lastSpec = D.map(r => r[1]).lastIndexOf('pdf');
+    D[lastSpec][3] += 2400 - sum;
+    this._d = D.map((r, k) => ({ rank: k + 1, path: r[0], type: r[1], size: r[2], pages: r[3], title: r[4], ex: r[5], sup: r[6], pr: r[7] }));
+    // Superseded and unknown sort after governing/current in rank
+    const order = { governing: 0, current: 1, unknown: 2, superseded: 3 };
+    this._d.sort((a, b) => order[a.pr] - order[b.pr] || a.rank - b.rank).forEach((d, k) => { d.rank = k + 1; });
+    return this._d;
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const all = this.docs();
+    const q = s.q.trim().toLowerCase();
+    const exOf = d => d.ex === 'read' ? 'read' : 'not read';
+    const pass = (d, skip) => (skip === 'type' || s.type === 'all' || d.type === s.type) && (skip === 'ex' || s.ex === 'all' || exOf(d) === s.ex) && (skip === 'pr' || s.pr === 'all' || d.pr === s.pr) && (!q || (d.path + ' ' + d.title).toLowerCase().includes(q));
+    let list = all.filter(d => pass(d));
+    const key = { rank: 'rank', path: 'path', size: 'size', pages: 'pages' }[s.sort];
+    list = list.slice().sort((a, b) => { const x = a[key], y = b[key]; if (x === null) return 1; if (y === null) return -1; return (typeof x === 'number' ? x - y : x.localeCompare(y)) * s.dir; });
+    // Chip counts reflect the other active filters
+    const chips = (field, vals, getter) => ['all'].concat(vals).map(v => ({ label: v === 'all' ? 'All' : v, n: all.filter(d => pass(d, field) && (v === 'all' || getter(d) === v)).length, cls: s[field] === v ? 'chip chipOn' : 'chip', pick: () => this.setState({ [field]: v }) }));
+    const prCls = { governing: 'bdg b-ac', current: 'bdg b-gr', superseded: 'bdg b-or', unknown: 'bdg b-mu' };
+    const rows = list.map(d => ({
+      rank: d.rank, path: d.path, type: d.type, size: d.size.toFixed(1) + ' MB', pages: d.pages === null ? '—' : d.pages.toLocaleString('en-US'), pc: d.pages === null ? 'var(--fa)' : 'var(--tx)',
+      title: d.title, ex: d.ex, exC: d.ex === 'read' ? 'var(--gr)' : 'var(--or)', sup: d.sup, noSup: !d.sup, pr: d.pr, prCls: prCls[d.pr],
+      href: d.type === 'dxf' ? 'DocumentGeometry.dc.html' : 'DocumentDetail.dc.html'
+    }));
+    const sortBy = k => () => this.setState({ sort: k, dir: s.sort === k ? -s.dir : 1 });
+    const arr = k => s.sort === k ? (s.dir > 0 ? '↑' : '↓') : '';
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      q: s.q, onQ: e => this.setState({ q: e.target.value }),
+      typeChips: chips('type', ['pdf', 'dxf', 'xlsx', 'docx', 'csv', 'ifc', 'jpg'], d => d.type),
+      exChips: chips('ex', ['read', 'not read'], exOf),
+      prChips: chips('pr', ['governing', 'current', 'superseded', 'unknown'], d => d.pr),
+      anyF: s.type !== 'all' || s.ex !== 'all' || s.pr !== 'all' || !!q, clear: () => this.setState({ type: 'all', ex: 'all', pr: 'all', q: '' }),
+      rows, noRows: rows.length === 0, shown: rows.length, notRead: all.filter(d => d.ex !== 'read').length,
+      pagesShown: list.reduce((a, d) => a + (d.pages || 0), 0).toLocaleString('en-US'),
+      sRank: sortBy('rank'), sPath: sortBy('path'), sSize: sortBy('size'), sPages: sortBy('pages'),
+      aRank: arr('rank'), aPath: arr('path'), aSize: arr('size'), aPages: arr('pages')
+    };
+  }
+}
+</script>
+</body>
+</html>

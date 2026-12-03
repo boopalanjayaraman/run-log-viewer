@@ -13,7 +13,7 @@ async function route() {
   // Leaving a run's page: the next visit draws its tab again.
   if (parts[0] !== "run") { delete app.dataset.run; delete app.dataset.tab; }
   try {
-    if (parts[0] === "run") return await runPage(app, parts[1], parts[2] || "overview", parts[3], query);
+    if (parts[0] === "run") return await runPage(app, parts[1], parts[2] || "overview", parts.slice(3), query);
     if (parts[0] === "full") return await fullViewPage(app, parts[1], parts[2], parts[3]);
     if (parts[0] === "settings") return await settingsPage(app);
     if (parts[0] === "setup") return await setupPage(app);

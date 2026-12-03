@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.snap{font:inherit;text-align:left;flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer;position:relative}
+.snap:hover{background:var(--sk)}
+.snapOn,.snapOn:hover{border-color:var(--ac);background:var(--acs);box-shadow:inset 0 0 0 1px var(--ac)}
+.pr{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:52px 52px minmax(180px,1fr) 104px 34px 46px minmax(120px,.8fr) 44px 60px 58px;gap:10px;align-items:center;min-height:40px;padding:6px 12px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer}
+.pr:hover{background:var(--sk)}
+.prOn,.prOn:hover{background:var(--acs)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab tabOn" aria-current="page">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  
+
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+    <section aria-label="Plan snapshots" style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span class="lbl">Snapshots</span>
+        <span style="font-size: 12px; color: var(--fa)">the plan as stored at each point, oldest first</span>
+        <div style="flex: 1"></div>
+        <a href="PlanDiff.dc.html" class="btn">Compare with previous snapshot</a>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{snaps}}" as="sn" hint-placeholder-count="6">
+          <button class="{{sn.cls}}" onClick="{{sn.pick}}" aria-pressed="{{sn.on}}">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{sn.dot}}"></span><span style="font-weight: 600">{{sn.label}}</span></span>
+            <span class="m" style="font-size: 11px; color: var(--mu)">{{sn.when}}</span>
+            <span style="font-size: 11px; color: var(--fa)">{{sn.sum}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <sc-if value="{{checkOk}}" hint-placeholder-val="{{ true }}">
+      <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: var(--grs); color: var(--gr)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
+        <span style="font-weight: 600">Plan check passed</span>
+        <span style="font-size: 12px">7 of 7 checks · every deliverable part is served · approach recorded · no item without acceptance criteria</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{checkBad}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-radius: 8px; background: var(--rds); color: var(--rd)">
+        <span style="display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg><span style="font-weight: 600">Plan check failed</span><span style="font-size: 12px">{{problemCount}} problems · plan sent back to the model at call #3</span></span>
+        <sc-for list="{{problems}}" as="p" hint-placeholder-count="2"><span class="m" style="font-size: 12px; padding-left: 26px">· {{p}}</span></sc-for>
+      </div>
+    </sc-if>
+
+    <section aria-label="Approach" class="panel" style="padding: 12px 16px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 8px"><span class="lbl">Approach</span><div style="flex: 1"></div><button class="ib" aria-label="Copy approach" style="width: 24px; height: 24px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button></div>
+      <span style="font-size: 13px; line-height: 1.6; color: {{approachC}}; font-style: {{approachI}}">{{approach}}</span>
+    </section>
+
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start">
+      <section aria-label="Plan items" class="panel" style="flex: 3 1 760px; min-width: 0; overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+          <span style="font-weight: 600; margin-right: 6px">Checklist</span>
+          <sc-for list="{{statusChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for>
+          <span style="width: 1px; height: 18px; background: var(--ln2)"></span>
+          <sc-for list="{{kindChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for>
+          <div style="flex: 1"></div>
+          <button class="btn" style="height: 26px">Copy table</button>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="min-width: 900px">
+            <div class="pr" style="cursor: default; min-height: 30px; background: var(--bg)">
+              <span class="lbl">ID</span><span class="lbl">Kind</span><span class="lbl">Goal</span><span class="lbl">Status</span><span class="lbl">Pri</span><span class="lbl">Round</span><span class="lbl">Serves</span><span class="lbl" style="text-align: right">Calls</span><span class="lbl" style="text-align: right">Tokens</span><span class="lbl" style="text-align: right">Cost</span>
+            </div>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+              <button class="{{r.cls}}" onClick="{{r.pick}}" aria-pressed="{{r.on}}">
+                <span class="m" style="font-weight: 600">{{r.id}}</span>
+                <span class="{{r.kindCls}}">{{r.kind}}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span>{{r.goal}}</span><sc-if value="{{r.isFix}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: var(--or)">added by review round {{r.round}}</span></sc-if></span>
+                <span class="{{r.stCls}}">{{r.status}}</span>
+                <span class="m" style="color: var(--mu)">{{r.pri}}</span>
+                <span class="m" style="color: var(--mu)">{{r.round}}</span>
+                <span style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{r.serves}}" as="v"><span class="cp">{{v}}</span></sc-for></span>
+                <span class="m" style="text-align: right">{{r.calls}}</span>
+                <span class="m" style="text-align: right">{{r.tok}}</span>
+                <span class="m" style="text-align: right">{{r.cost}}</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; text-align: center; color: var(--mu)">No items match these filters.</div></sc-if>
+          </div>
+        </div>
+        <div style="display: flex; gap: 16px; padding: 8px 12px; font-size: 12px; color: var(--mu); background: var(--bg)">
+          <span>{{rowsN}} items</span><span>calls <span class="m">{{sumCalls}}</span> of 63 in the run</span><span>Σ <span class="m">{{sumCost}}</span></span>
+          <div style="flex: 1"></div><span>other calls: plan, summaries, reviews</span>
+        </div>
+      </section>
+
+      <aside aria-label="Item detail" class="panel" style="flex: 2 1 440px; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <span class="m" style="font-size: 16px; font-weight: 600">{{d.id}}</span>
+            <span class="{{d.kindCls}}">{{d.kind}}</span>
+            <span class="{{d.stCls}}">{{d.status}}</span>
+            <sc-if value="{{d.isFix}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--or)">added by review round {{d.round}}</span></sc-if>
+          </div>
+          <span style="font-size: 15px; font-weight: 500">{{d.goal}}</span>
+          <span style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center"><span style="font-size: 12px; color: var(--fa)">serves</span><sc-for list="{{d.serves}}" as="v"><span class="cp">{{v}}</span></sc-for></span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="lbl">Steps</span>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{d.steps}}" as="st" hint-placeholder-count="3">
+              <li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: baseline">
+                <span class="m" style="font-size: 12px; color: var(--fa); text-align: right">{{st.n}}</span>
+                <span style="display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap"><span class="{{st.toolCls}}">{{st.tool}}</span><span>{{st.text}}</span></span>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Inputs</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{d.inputs}}" as="v"><a href="MemoryDocuments.dc.html" class="cp">{{v}}</a></sc-for></span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="lbl">Outputs</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{d.outputs}}" as="v"><a href="Files.dc.html" class="cp">{{v}}</a></sc-for></span></div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="lbl">Depends on</span><sc-for list="{{d.deps}}" as="v"><button class="cp" onClick="{{v.pick}}" style="cursor: pointer; color: var(--ac)">{{v.id}}</button></sc-for><sc-if value="{{d.noDeps}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--fa)">nothing</span></sc-if></div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="lbl">Acceptance criteria</span>
+          <sc-for list="{{d.criteria}}" as="c" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 13px">
+              <sc-if value="{{c.met}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 16 16" role="img" aria-label="met"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="var(--gr)"></rect><path d="M4.5 8.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8"></path></svg></sc-if>
+              <sc-if value="{{c.open}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 16 16" role="img" aria-label="not met yet"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="var(--ln2)" stroke-width="1.5"></rect></svg></sc-if>
+              <span>{{c.text}}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px"><span class="lbl">Note</span><span style="font-size: 13px; color: var(--mu)">{{d.note}}</span></div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: baseline; gap: 8px"><span class="lbl">Model calls</span><span class="m" style="font-size: 12px; color: var(--mu)">{{d.calls}} · {{d.tok}} · {{d.cost}}</span></div>
+          <div style="display: flex; flex-direction: column; max-height: 190px; overflow-y: auto; border: 1px solid var(--ln); border-radius: 6px">
+            <sc-for list="{{d.callList}}" as="c" hint-placeholder-count="6">
+              <a href="Calls.dc.html" class="row" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 60px 56px; gap: 8px; align-items: center; height: 30px; padding: 0 10px; border-bottom: 1px solid var(--ln); color: var(--tx); text-decoration: none; font-size: 12px">
+                <span class="m" style="color: var(--ac)">#{{c.i}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.purpose}}</span><span class="m" style="text-align: right; color: var(--mu)">{{c.tok}}</span><span class="m" style="text-align: right">{{c.cost}}</span>
+              </a>
+            </sc-for>
+            <sc-if value="{{d.noCalls}}" hint-placeholder-val="{{ false }}"><span style="padding: 10px; font-size: 12px; color: var(--fa)">No calls yet at this snapshot.</span></sc-if>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { snap: 'end', sel: 'W03', status: 'all', kind: 'all', dark: null };
+  }
+  items() {
+    // Plan items (placeholder content). Per-snapshot status and numbers are applied in snapshots().
+    return {
+      W01: { kind: 'work', goal: 'Extract cover and pipe-class requirements', pri: 1, round: 0, serves: ['Report#Requirements'],
+        steps: [['search_docs', '"minimum cover" in Design Standard Rev 3'], ['read_document', 'pages 412–418 and Spec Section 33 05 00'], ['record', 'one requirement per rule, with page, clause and quote']],
+        inputs: ['Design Standard Rev 3', 'Spec Section 33 05 00'], outputs: ['R01–R08'], deps: [],
+        criteria: ['Every requirement has a source page and clause', 'Quote check passes for every requirement', 'Superseded documents not cited'],
+        note: 'Rev 2 is superseded by Rev 3 (precedence P01); cite Rev 3 only.', calls: [4, 5, 6, 7, 8, 9, 11, 12, 13, 15, 16, 17, 19, 21] },
+      W02: { kind: 'work', goal: 'Measure proposed main lengths from Site Plan C-101', pri: 1, round: 0, serves: ['Report#Quantities'],
+        steps: [['query_geometry', 'layer C-PIPE-PROP, lines and polylines'], ['measure_lengths.py', 'sum lengths by pipe size'], ['record', 'facts F01–F04'], ['write_file', 'quantities.csv']],
+        inputs: ['Site Plan C-101 (DXF)'], outputs: ['F01–F04', 'quantities.csv'], deps: [],
+        criteria: ['Lengths summed per pipe size', 'Units stated (ft)', 'Total matches drawing note within 1%'],
+        note: 'Drawing units are feet; scale 1"=40\'.', calls: [22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33] },
+      W03: { kind: 'work', goal: 'Price quantities and write the report', pri: 2, round: 0, serves: ['Report#Costs', 'final message'],
+        steps: [['read_table', 'Cost Data 2026.xlsx, sheet Rates'], ['price.py', 'quantities × unit rates, with sources'], ['write_file', 'costs.xlsx'], ['write_file', 'report.md'], ['final_message', 'summary with totals']],
+        inputs: ['Cost Data 2026.xlsx', 'quantities.csv'], outputs: ['costs.xlsx', 'report.md'], deps: ['W02', 'W01'],
+        criteria: ['Every cost line cites a rate row', 'Totals in report match costs.xlsx', 'Final message names the governing documents'],
+        note: 'Use 2026 rates; escalate nothing.', calls: [34, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 49, 51, 52, 53, 54, 55] },
+      W04: { kind: 'work', goal: 'Check units across sheets', pri: 3, round: 0, serves: ['Report#Quantities'],
+        steps: [['read_table', 'every sheet with a unit column'], ['record', 'finding per mismatch']], inputs: ['Cost Data 2026.xlsx'], outputs: ['findings'], deps: ['W02'],
+        criteria: ['Each sheet checked'], note: 'Merged into W02 by review round 1.', calls: [] },
+      F01: { kind: 'fix', goal: 'Re-check R03 quote against Design Standard p414', pri: 1, round: 1, serves: ['Report#Requirements'],
+        steps: [['read_document', 'Design Standard Rev 3 page 414'], ['record', 'new version of R03 with the exact quote']], inputs: ['Design Standard Rev 3'], outputs: ['R03 v3'], deps: ['W01'],
+        criteria: ['R03 quote check passes', 'Report section updated'], note: 'Review round 1: R03 quote not found on cited page.', calls: [57, 58, 59, 61] }
+    };
+  }
+  snapshots() {
+    // Snapshot id → label, when, check result, approach, item ids with status and share of final numbers
+    const A = 'Read the governing standard first and record every requirement with its page and quote. Measure quantities from the site plan by layer with a script, then price them from the 2026 cost data and write the report from recorded values only.';
+    return [
+      { id: 'plan', label: 'Plan step', when: 'call #2 · 14:22:31', ok: false, approach: null,
+        problems: ['No approach recorded', 'No item serves these deliverable parts: Report#Costs, final message'],
+        st: { W01: 'pending', W02: 'pending', W03: 'pending', W04: 'pending' }, w03serves: ['Report#Quantities'], share: 0 },
+      { id: 'sent', label: 'Sent back', when: 'call #3 · 14:22:58', ok: true, approach: A, st: { W01: 'pending', W02: 'pending', W03: 'pending', W04: 'pending' }, share: 0 },
+      { id: 'r0', label: 'Round 0', when: 'call #33 · 14:37:40', ok: true, approach: A, st: { W01: 'done', W02: 'done', W03: 'in progress', W04: 'blocked' }, share: 0.55 },
+      { id: 'r1', label: 'Round 1', when: 'call #50 · 14:46:12', ok: true, approach: A, st: { W01: 'done', W02: 'done', W03: 'done', F01: 'pending' }, share: 0.85 },
+      { id: 'r2', label: 'Round 2', when: 'call #60 · 14:51:30', ok: true, approach: A, st: { W01: 'done', W02: 'done', W03: 'done', F01: 'done' }, share: 0.97 },
+      { id: 'end', label: 'Run end', when: 'call #63 · 14:53:56', ok: true, approach: A, st: { W01: 'done', W02: 'done', W03: 'done', F01: 'done' }, share: 1 }
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const I = this.items(), snaps = this.snapshots();
+    const cur = snaps.find(x => x.id === s.snap);
+    const stCls = { pending: 'bdg b-mu', 'in progress': 'bdg b-ac', done: 'bdg b-gr', blocked: 'bdg b-rd' };
+    const kCls = { work: 'bdg b-te', fix: 'bdg b-or' };
+    // Per-call sample numbers (tokens, cost) keyed by call number
+    const callTok = i => 30000 + (i * 1871) % 70000, callCost = i => 0.04 + ((i * 37) % 11) / 100;
+    const kf = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1000) + 'k';
+    const ids = Object.keys(cur.st);
+    const view = ids.map(id => {
+      const it = I[id];
+      const calls = it.calls.slice(0, Math.round(it.calls.length * (cur.share >= 1 ? 1 : cur.share * (id === 'F01' ? 0.6 : 1.1))));
+      const tok = calls.reduce((a, i) => a + callTok(i), 0), cost = calls.reduce((a, i) => a + callCost(i), 0);
+      const serves = id === 'W03' && cur.w03serves ? cur.w03serves : it.serves;
+      return { id, ...it, serves, status: cur.st[id], callIds: calls, tok, costN: cost };
+    });
+    // Filters
+    const rowsData = view.filter(r => (s.status === 'all' || r.status === s.status) && (s.kind === 'all' || r.kind === s.kind));
+    const rows = rowsData.map(r => ({
+      id: r.id, kind: r.kind, kindCls: kCls[r.kind], goal: r.goal, status: r.status, stCls: stCls[r.status], pri: r.pri, round: r.round, isFix: r.kind === 'fix',
+      serves: r.serves, calls: r.callIds.length, tok: r.tok ? kf(r.tok) : '—', cost: r.costN ? '$' + r.costN.toFixed(2) : '—',
+      on: r.id === s.sel, cls: r.id === s.sel ? 'pr prOn' : 'pr', pick: () => this.setState({ sel: r.id })
+    }));
+    const chip = (key, val, label, n) => ({ label, n, cls: s[key] === val ? 'chip chipOn' : 'chip', pick: () => this.setState({ [key]: val }) });
+    const statusChips = [chip('status', 'all', 'All', view.length)].concat(['pending', 'in progress', 'done', 'blocked'].map(v => chip('status', v, v, view.filter(r => r.status === v).length)));
+    const kindChips = [chip('kind', 'all', 'All kinds', view.length), chip('kind', 'work', 'work', view.filter(r => r.kind === 'work').length), chip('kind', 'fix', 'fix', view.filter(r => r.kind === 'fix').length)];
+    // Detail: selected item if it exists in this snapshot, else the first
+    const di = view.find(r => r.id === s.sel) || view[0];
+    const W = ['price C03 alternatives', 'read spec section 4', 'compare vendor tables', 'compute totals', 'check units', 'search docs for rates', 'draft answer section', 'write results file'];
+    const d = {
+      id: di.id, kind: di.kind, kindCls: kCls[di.kind], status: di.status, stCls: stCls[di.status], goal: di.goal, serves: di.serves, isFix: di.kind === 'fix', round: di.round,
+      steps: di.steps.map(([tool, text], k) => ({ n: k + 1, tool, text, toolCls: tool.endsWith('.py') ? 'cp' : 'cp' })),
+      inputs: di.inputs, outputs: di.outputs,
+      deps: di.deps.map(id => ({ id, pick: () => this.setState({ sel: id }) })), noDeps: di.deps.length === 0,
+      criteria: di.criteria.map((text, k) => { const met = di.status === 'done' || (di.status === 'in progress' && k === 0); return { text, met, open: !met }; }),
+      note: di.note, calls: di.callIds.length + ' calls', tok: kf(di.tok || 0) + ' tok', cost: '$' + (di.costN || 0).toFixed(2),
+      callList: di.callIds.map(i => ({ i, purpose: di.id.toLowerCase() + ': ' + W[i % W.length], tok: kf(callTok(i)), cost: '$' + callCost(i).toFixed(3) })),
+      noCalls: di.callIds.length === 0
+    };
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      snaps: snaps.map(x => ({ label: x.label, when: x.when, sum: Object.keys(x.st).length + ' items · ' + Object.values(x.st).filter(v => v === 'done').length + ' done',
+        dot: x.ok ? 'var(--gr)' : 'var(--rd)', on: x.id === s.snap, cls: x.id === s.snap ? 'snap snapOn' : 'snap', pick: () => this.setState({ snap: x.id }) })),
+      checkOk: cur.ok, checkBad: !cur.ok, problems: cur.problems || [], problemCount: (cur.problems || []).length,
+      approach: cur.approach || 'No approach recorded in this snapshot.', approachC: cur.approach ? 'var(--tx)' : 'var(--fa)', approachI: cur.approach ? 'normal' : 'italic',
+      statusChips, kindChips, rows, noRows: rows.length === 0, rowsN: rows.length,
+      sumCalls: view.reduce((a, r) => a + r.callIds.length, 0), sumCost: '$' + view.reduce((a, r) => a + r.costN, 0).toFixed(2),
+      d
+    };
+  }
+}
+</script>
+</body>
+</html>

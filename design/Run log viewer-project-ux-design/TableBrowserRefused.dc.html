@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Table browser, write refused</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.g{display:grid;gap:0;align-items:stretch;border-bottom:1px solid var(--ln)}
+.g>*{padding:6px 10px;border-right:1px solid var(--ln);min-width:0;box-sizing:border-box}
+.g>*:last-child{border-right:0}
+.gr:hover{background:var(--sk)}
+.cl1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ff{font:inherit;font-size:12px;width:100%;height:24px;border:1px solid var(--ln2);border-radius:4px;background:var(--pn);padding:0 6px;box-sizing:border-box}
+.jb{font:inherit;font-family:"JetBrains Mono",monospace;font-size:11px;height:20px;padding:0 6px;border:1px solid var(--ln2);border-radius:4px;background:var(--pn);color:var(--ac);cursor:pointer;white-space:nowrap}
+.jb:hover{background:var(--acs)}
+.xb{font:inherit;font-size:11px;border:0;background:transparent;color:var(--ac);cursor:pointer;padding:0 2px}
+.pg{font:inherit;font-size:12px;min-width:28px;height:26px;border:1px solid var(--ln2);border-radius:5px;background:var(--pn);color:var(--tx);cursor:pointer}
+.pgOn{background:var(--tx);color:var(--pn);border-color:var(--tx)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2 tab2On" aria-current="page">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <a href="MemoryTables.dc.html" class="btn"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>Tables</a>
+      <label style="display: flex; align-items: center; gap: 6px"><span class="lbl">Table</span>
+        <select class="fld m" value="{{table}}" onChange="{{onTable}}" style="font-size: 13px; font-weight: 500"><option value="actions">actions</option><option value="records">records</option></select>
+      </label>
+      <span style="font-size: 12px; color: var(--mu)"><span class="m">{{total}}</span> rows · <span class="m">{{ncols}}</span> columns</span>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); width: 280px; color: var(--fa)">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+        <input aria-label="Search this table" placeholder="Search all text in this table" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      </label>
+      <button class="btn">Copy page</button>
+    </div>
+
+    <section aria-label="Read-only query" class="panel" style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span class="lbl">Query</span><span style="font-size: 12px; color: var(--fa)">read-only · SELECT and WITH … SELECT only</span>
+        <div style="flex: 1"></div>
+        <button class="chip">Recent queries</button>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: stretch">
+        <textarea aria-label="SQL query" class="m" rows="2" value="{{sql}}" onInput="{{onSql}}" style="flex: 1; min-width: 0; font-size: 12.5px; padding: 8px 10px; border: 1px solid {{sqlBorder}}; border-radius: 6px; background: var(--code); resize: vertical"></textarea>
+        <div style="display: flex; flex-direction: column; gap: 6px"><button class="btn btnp" onClick="{{run}}">Run <span class="kbd" style="background: transparent; color: inherit; border-color: currentColor">⌘↵</span></button><button class="btn" onClick="{{backToTable}}">Back to table</button></div>
+      </div>
+      <sc-if value="{{isRefused}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 6px; background: var(--rds); color: var(--rd)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Read-only: only SELECT is allowed.</span><span style="font-size: 12px">The statement starts with <span class="m" style="font-weight: 600">{{keyword}}</span>. Nothing was run and the database was not touched. The grid below still shows the last result.</span></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{isResult}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gr)"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>Query ran · <span class="m">{{resN}}</span> rows · <span class="m">4 ms</span><span style="color: var(--mu)">· showing the result below, not the table</span></div>
+      </sc-if>
+    </section>
+
+    <sc-if value="{{showResult}}" hint-placeholder-val="{{ false }}">
+      <section class="panel" style="overflow: hidden">
+        <div class="g lbl" style="grid-template-columns: 220px 120px 140px minmax(0, 1fr); background: var(--bg)"><span>tool</span><span style="text-align: right">n</span><span style="text-align: right">total_ms</span><span>share of time</span></div>
+        <sc-for list="{{res}}" as="r" hint-placeholder-count="6">
+          <div class="g gr" style="grid-template-columns: 220px 120px 140px minmax(0, 1fr); font-size: 12px"><span class="m">{{r.tool}}</span><span class="m" style="text-align: right">{{r.n}}</span><span class="m" style="text-align: right">{{r.ms}}</span><span style="display: flex; align-items: center"><span style="height: 6px; border-radius: 3px; background: var(--ac); width: {{r.w}}%"></span></span></div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Rows" class="panel" style="overflow: hidden">
+        <div style="overflow-x: auto">
+          <div style="min-width: {{minW}}px">
+            <div class="g" style="grid-template-columns: {{cols}}; background: var(--bg)">
+              <sc-for list="{{heads}}" as="h" hint-placeholder-count="8"><button class="th" onClick="{{h.sort}}" style="justify-content: {{h.just}}">{{h.name}} {{h.arr}}</button></sc-for>
+            </div>
+            <div class="g" style="grid-template-columns: {{cols}}; background: var(--bg)">
+              <sc-for list="{{heads}}" as="h" hint-placeholder-count="8"><input class="ff m" aria-label="{{h.fl}}" placeholder="filter" value="{{h.fv}}" onInput="{{h.onF}}"></sc-for>
+            </div>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+              <div class="g gr" style="grid-template-columns: {{cols}}; font-size: 12px">
+                <sc-for list="{{r.cells}}" as="c">
+                  <span style="display: flex; align-items: flex-start; gap: 6px; justify-content: {{c.just}}">
+                    <sc-if value="{{c.isJson}}" hint-placeholder-val="{{ false }}"><button class="jb" onClick="{{c.toggle}}" aria-expanded="{{c.open}}">{{c.jsonLabel}}</button><span class="m cl1" style="color: var(--fa)">{{c.jsonPeek}}</span></sc-if>
+                    <sc-if value="{{c.isText}}" hint-placeholder-val="{{ true }}"><span class="{{c.cls}}" style="color: {{c.color}}; white-space: {{c.ws}}">{{c.v}}</span></sc-if>
+                    <sc-if value="{{c.isBadge}}" hint-placeholder-val="{{ false }}"><span class="{{c.bcls}}">{{c.v}}</span></sc-if>
+                    <sc-if value="{{c.canExpand}}" hint-placeholder-val="{{ false }}"><button class="xb" onClick="{{c.expand}}">{{c.expandLabel}}</button></sc-if>
+                  </span>
+                </sc-for>
+              </div>
+              <sc-if value="{{r.hasJson}}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 8px 10px 10px 66px; border-bottom: 1px solid var(--ln); background: var(--bg)">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px"><span class="m" style="font-size: 11px; color: var(--mu)">{{r.jsonTitle}}</span><button class="btn" style="height: 22px; font-size: 11px">Copy JSON</button><button class="xb" onClick="{{r.closeJson}}">close</button></div>
+                  <div class="code" style="padding: 8px 12px; white-space: pre; overflow-x: auto; line-height: 1.55">{{r.json}}</div>
+                </div>
+              </sc-if>
+            </sc-for>
+            <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: var(--mu)">No rows match. <button class="chip" onClick="{{clear}}">Clear filters</button></div></sc-if>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--ln); background: var(--bg); font-size: 12px; color: var(--mu)">
+          <span>rows <span class="m">{{from}}–{{to}}</span> of <span class="m">{{matched}}</span><sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"> (filtered from <span class="m">{{total}}</span>)</sc-if></span>
+          <div style="flex: 1"></div>
+          <button class="pg" onClick="{{prevPage}}" aria-label="Previous page">‹</button>
+          <sc-for list="{{pages}}" as="p" hint-placeholder-count="4"><button class="{{p.cls}}" onClick="{{p.go}}">{{p.n}}</button></sc-for>
+          <button class="pg" onClick="{{nextPage}}" aria-label="Next page">›</button>
+          <span style="margin-left: 8px">50 per page</span>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"mode":{"editor":"enum","options":["grid","result","refused"],"default":"refused"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const mode = props.mode || 'grid';
+    // Mode: grid (browsing), result (query result shown), refused (write statement blocked)
+    this.state = {
+      mode, table: 'actions', q: '', sort: null, dir: 1, f: {}, page: 0, open: {}, json: null, dark: null,
+      sql: mode === 'refused' ? "DELETE FROM errors WHERE status = 'resolved'" : 'SELECT tool, COUNT(*) AS n, SUM(duration_ms) AS total_ms\nFROM actions GROUP BY tool ORDER BY n DESC'
+    };
+  }
+  data(name) {
+    // Placeholder rows; generated once per table
+    this._d = this._d || {};
+    if (this._d[name]) return this._d[name];
+    let cols, rows;
+    if (name === 'actions') {
+      const tools = ['search_docs', 'read_document', 'read_table', 'query_geometry', 'run_script', 'record', 'write_file'];
+      cols = [['id', 'n', 56], ['step', 'n', 56], ['tool', 't', 130], ['inputs', 'j', 260], ['outcome', 'b', 92], ['duration_ms', 'n', 104], ['result_path', 't', 190], ['message', 'L', 300]];
+      rows = Array.from({ length: 160 }, (_, k) => {
+        const tool = tools[(k * 5 + (k % 3)) % tools.length];
+        const inputs = tool === 'search_docs' ? { query: ['minimum cover', 'pipe class', 'C900 DR18', 'unit rates'][k % 4], doc: 'Design Standard Rev 3', limit: 20 }
+          : tool === 'read_document' ? { doc: ['Design Standard Rev 3', 'Spec Section 33 05 00', 'Geotech Report GT-04'][k % 3], pages: (400 + k % 30) + '-' + (402 + k % 30) }
+          : tool === 'read_table' ? { doc: 'Cost Data 2026.xlsx', sheet: 'Rates', rows: '2-140' }
+          : tool === 'query_geometry' ? { doc: 'Site Plan C-101 (DXF)', layer: 'C-PIPE-PROP', kinds: ['line', 'polyline'] }
+          : tool === 'run_script' ? { script: ['measure_lengths.py', 'price.py'][k % 2], args: ['--units', 'ft'] }
+          : tool === 'record' ? { kind: 'requirement', id: 'R0' + (1 + k % 8), fields: { value: 30, unit: 'in', applies_to: 'under roads' } }
+          : { path: 'outputs/quantities.csv', bytes: 4120 + k };
+        const outcome = k % 11 === 3 ? 'error' : k % 17 === 5 ? 'partial' : 'ok';
+        return {
+          id: k + 1, step: 4 + Math.floor(k * 59 / 160), tool, inputs, outcome, duration_ms: 120 + (k * 397) % 9000,
+          result_path: tool === 'write_file' ? 'outputs/quantities.csv' : ['read_document', 'search_docs', 'read_table'].includes(tool) ? 'results/a' + String(k + 1).padStart(4, '0') + '.json' : null,
+          message: outcome === 'error' ? 'read_document failed: page range 1690-1712 exceeds the 20-page limit for one call; split the range and retry. Partial text was not saved.' : outcome === 'partial' ? 'Returned 12,000 of 48,310 characters; the rest is in the saved result file.' : null
+        };
+      });
+    } else {
+      cols = [['id', 't', 60], ['kind', 'b', 110], ['wording', 'L', 300], ['work_item', 't', 90], ['source_doc', 't', 190], ['page', 't', 64], ['quote', 'L', 300], ['quote_check', 'b', 104], ['fields_json', 'j', 220], ['version', 'n', 72]];
+      const W = ['Minimum cover 30 in under roads', 'Minimum cover 36 in in open areas', 'Pipe class at least C900 DR18', 'Maximum velocity 10 ft/s in pressure pipe', 'Thrust blocks at every bend over 22.5°', 'Valves at most 800 ft apart', 'Tracer wire on all non-metallic pipe', 'Hydrants at most 500 ft apart'];
+      rows = Array.from({ length: 25 }, (_, k) => {
+        const kind = k < 8 ? 'requirement' : k < 13 ? 'fact' : k < 16 ? 'finding' : k < 18 ? 'decision' : k < 20 ? 'calculation' : k < 23 ? 'work_item' : 'precedence';
+        return { id: (kind === 'requirement' ? 'R0' + (k + 1) : kind[0].toUpperCase() + String(k + 1).padStart(2, '0')), kind,
+          wording: kind === 'requirement' ? W[k] : 'Placeholder ' + kind + ' ' + (k + 1) + ' recorded from the source below',
+          work_item: ['W01', 'W02', 'W03'][k % 3], source_doc: k % 4 === 1 ? 'Site Plan C-101 (DXF)' : 'Design Standard Rev 3', page: k % 4 === 1 ? 'model' : 'p' + (412 + k),
+          quote: 'Pipe shall be installed with a minimum cover of 30 inches measured from the top of pipe to finished grade under all roads and paved areas.',
+          quote_check: k === 2 ? 'failed' : 'passed', fields_json: { value: 30 + k, unit: 'in', applies_to: 'under roads', clause: '4.3.' + (k + 1) }, version: k === 2 ? 3 : 1 };
+      });
+    }
+    this._d[name] = { cols, rows };
+    return this._d[name];
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const { cols, rows: all } = this.data(s.table);
+    const str = v => v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    // Search + per-column filters (contains, AND), then sort, then page
+    const q = s.q.trim().toLowerCase();
+    let list = all.filter(r => (!q || cols.some(([c]) => str(r[c]).toLowerCase().includes(q))) && cols.every(([c]) => !s.f[c] || str(r[c]).toLowerCase().includes(s.f[c].toLowerCase())));
+    if (s.sort) list = list.slice().sort((a, b) => { const x = a[s.sort], y = b[s.sort]; return (typeof x === 'number' ? x - y : str(x).localeCompare(str(y))) * s.dir; });
+    const pages = Math.max(1, Math.ceil(list.length / 50));
+    const page = Math.min(s.page, pages - 1);
+    const slice = list.slice(page * 50, page * 50 + 50);
+    const bcls = { ok: 'bdg b-gr', error: 'bdg b-rd', partial: 'bdg b-or', passed: 'bdg b-gr', failed: 'bdg b-rd' };
+    const rows = slice.map(r => {
+      const rk = s.table + ':' + r.id;
+      const cells = cols.map(([c, t]) => {
+        const v = r[c];
+        const isNull = v === null || v === undefined;
+        const long = t === 'L' && !isNull && str(v).length > 50;
+        const opened = !!s.open[rk + ':' + c];
+        const isJ = t === 'j' && !isNull;
+        return {
+          isJson: isJ, isBadge: t === 'b' && !isNull, isText: !(isJ || (t === 'b' && !isNull)),
+          v: isNull ? 'NULL' : str(v), color: isNull ? 'var(--fa)' : 'var(--tx)', cls: (t === 'n' ? 'm' : t === 'L' ? '' : 'm') + (opened ? '' : ' cl1'), ws: opened ? 'normal' : 'nowrap',
+          just: t === 'n' ? 'flex-end' : 'flex-start', bcls: bcls[v] || (t === 'b' ? 'bdg b-mu' : ''),
+          canExpand: long, expandLabel: opened ? 'clip' : 'expand', expand: () => this.setState({ open: { ...s.open, [rk + ':' + c]: !opened } }),
+          jsonLabel: isJ ? '{ } ' + Object.keys(v).length + ' keys' : '', jsonPeek: isJ ? str(v) : '', open: s.json === rk + ':' + c,
+          toggle: () => this.setState({ json: s.json === rk + ':' + c ? null : rk + ':' + c })
+        };
+      });
+      const jc = s.json && s.json.startsWith(rk + ':') ? s.json.split(':')[2] : null;
+      return { cells, hasJson: !!jc, json: jc ? JSON.stringify(r[jc], null, 2) : '', jsonTitle: jc ? 'row ' + r.id + ' · ' + jc : '', closeJson: () => this.setState({ json: null }) };
+    });
+    const heads = cols.map(([c, t]) => ({
+      name: c, just: t === 'n' ? 'flex-end' : 'flex-start', arr: s.sort === c ? (s.dir > 0 ? '↑' : '↓') : '', fl: 'Filter ' + c, fv: s.f[c] || '',
+      sort: () => this.setState({ sort: c, dir: s.sort === c ? -s.dir : 1, page: 0 }),
+      onF: e => this.setState({ f: { ...s.f, [c]: e.target.value }, page: 0 })
+    }));
+    const colW = cols.map(([, t, w]) => t === 'L' || t === 'j' ? 'minmax(' + w + 'px, 1fr)' : w + 'px').join(' ');
+    // Query: only SELECT / WITH run; anything else is refused before reaching the database
+    const run = () => {
+      const kw = (s.sql.trim().match(/^[a-zA-Z]+/) || [''])[0].toUpperCase();
+      this.setState({ mode: kw === 'SELECT' || kw === 'WITH' ? 'result' : 'refused' });
+    };
+    const A = this.data('actions').rows;
+    const by = {};
+    A.forEach(r => { by[r.tool] = by[r.tool] || { n: 0, ms: 0 }; by[r.tool].n++; by[r.tool].ms += r.duration_ms; });
+    const maxMs = Math.max(...Object.values(by).map(x => x.ms));
+    const res = Object.entries(by).sort((a, b) => b[1].n - a[1].n).map(([tool, x]) => ({ tool, n: x.n, ms: x.ms.toLocaleString('en-US'), w: Math.round(x.ms / maxMs * 100) }));
+    const kw = (s.sql.trim().match(/^[a-zA-Z]+/) || ['?'])[0].toUpperCase();
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      table: s.table, onTable: e => this.setState({ table: e.target.value, sort: null, f: {}, page: 0, q: '', json: null, open: {}, mode: s.mode === 'result' ? 'grid' : s.mode }),
+      total: all.length.toLocaleString('en-US'), ncols: cols.length,
+      q: s.q, onQ: e => this.setState({ q: e.target.value, page: 0 }),
+      sql: s.sql, onSql: e => this.setState({ sql: e.target.value }), sqlBorder: s.mode === 'refused' ? 'var(--rd)' : 'var(--ln2)',
+      run, backToTable: () => this.setState({ mode: 'grid' }),
+      isRefused: s.mode === 'refused', isResult: s.mode === 'result', keyword: kw,
+      showResult: s.mode === 'result', showGrid: s.mode !== 'result', res, resN: res.length,
+      cols: colW, minW: cols.reduce((a, [, , w]) => a + w, 0), heads, rows, noRows: rows.length === 0,
+      from: list.length ? page * 50 + 1 : 0, to: Math.min(list.length, page * 50 + 50), matched: list.length.toLocaleString('en-US'), filtered: list.length !== all.length,
+      pages: Array.from({ length: pages }, (_, k) => ({ n: k + 1, cls: k === page ? 'pg pgOn' : 'pg', go: () => this.setState({ page: k }) })),
+      prevPage: () => this.setState({ page: Math.max(0, page - 1) }), nextPage: () => this.setState({ page: Math.min(pages - 1, page + 1) }),
+      clear: () => this.setState({ q: '', f: {} })
+    };
+  }
+}
+</script>
+</body>
+</html>

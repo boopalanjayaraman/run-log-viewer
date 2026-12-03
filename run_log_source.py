@@ -19,7 +19,9 @@ import tempfile
 from types import ModuleType
 from typing import Any
 
-from entities import Call, CostCheck, Grade, Run, RunHeader, ToolUse
+from entities import Call, CostCheck, Grade, PlanSnapshot, Run, RunHeader, ToolUse
+from messages import run_chars_per_token
+from plan_items import plan_item
 
 VIEWER_FOLDER = os.path.dirname(os.path.abspath(__file__))
 # Where the run log contract lives: the harness repo next to this one.
@@ -53,10 +55,11 @@ def is_run_log(name: str) -> bool:
 
 
 def read_run_log(path: str) -> Run:
-  """A run log file on disk, as a Run."""
+  """A run log file on disk, as a Run; its folder is where the run left its other files."""
   contents = load_reader().read_log(path)
   run = to_run(contents, path)
   run.files_read.append(path)
+  run.run_folder = os.path.dirname(os.path.abspath(path))
   return run
 
 
@@ -99,15 +102,16 @@ def to_run(contents: Any, path: str) -> Run:
     run.calls.append(to_call(record, cuts.get(record.call_id, "")))
     seq_by_call_id[record.call_id] = record.seq
 
-  # 3. The tool calls, linked to the model call that asked for them.
-  for record in contents.tools:
-    run.tools.append(to_tool_use(record, len(run.tools) + 1, seq_by_call_id.get(record.call_id)))
-
-  # 4. Content is there when the run start says so (version 2), or when any call lists its messages (version 1).
+  # 3. Content is there when the run start says so (version 2), or when any call lists its messages (version 1).
   if contents.start and version >= 2:
     header.content_logged = bool(contents.start.content_logged)
   else:
     header.content_logged = any(call.message_ids for call in run.calls)
+
+  # 4. The tool calls, linked to the model call that asked for them.
+  for record in contents.tools:
+    seq = seq_by_call_id.get(record.call_id)
+    run.tools.append(to_tool_use(record, len(run.tools) + 1, seq, header.content_logged))
 
   # 5. The grade, and the run's own cost report (the run_end totals) to check the viewer's total against.
   if contents.graded:
@@ -115,8 +119,12 @@ def to_run(contents: Any, path: str) -> Run:
   if contents.end and contents.end.cost_usd is not None:
     run.cost_report = CostCheck(report_usd=contents.end.cost_usd, source="run_end record")
 
-  # 6. What the log does not hold.
+  # 6. The plan records (format 3), as snapshots.
+  run.plans = [plan_snapshot(record) for record in getattr(contents, "plans", [])]
+
+  # 7. What the log does not hold, and this run's characters per token (for message sizes).
   run.missing += missing_from(contents, header, version)
+  run.chars_per_token = run_chars_per_token(run)
   return run
 
 
@@ -129,16 +137,36 @@ def to_call(record: Any, fold_note: str) -> Call:
       input_tokens=record.input_tokens or 0, cached_tokens=record.cached_tokens or 0,
       output_tokens=record.output_tokens or 0, thinking_tokens=record.thinking_tokens, cost_usd=record.cost_usd,
       retries=record.retries, outcome=record.outcome or "", fold_before=fold_note,
+      step_kind=getattr(record, "step_kind", "") or "", plan_item=getattr(record, "plan_item", "") or "",
+      round=getattr(record, "round", None) if version_has_stretch(record) else None,
       is_summary="fold" in label or "summary" in label,
       message_ids=list(record.message_ids) if record.message_ids else None, tools_id=record.tools_id or "",
       request_sha256=record.request_sha256 or "", reply=record.reply or None, raw_usage=record.raw_usage or None)
 
 
-def to_tool_use(record: Any, index: int, call_seq: int | None) -> ToolUse:
-  """One tool_call record as a ToolUse; files written are not in the format, so wrote_file stays None."""
+def version_has_stretch(record: Any) -> bool:
+  """Whether a model call names its stretch (format 3 writes step_kind on every call)."""
+  return bool(getattr(record, "step_kind", ""))
+
+
+def plan_snapshot(record: Any) -> PlanSnapshot:
+  """A plan record as a snapshot: the check, the approach and the items (dev runs), the counts (always)."""
+  problems = list(record.problems or [])
+  if not problems and record.problem_count:
+    problems = [f"{record.problem_count} problems (their wording is not logged in a run without content)"]
+  items = [plan_item(item) for item in record.items or []]
+  return PlanSnapshot(event=record.event or "", source="plan record", check_passed=record.check_passed,
+                      check_problems=problems, approach=record.approach or None, items=items,
+                      counts=dict(record.counts or {}))
+
+
+def to_tool_use(record: Any, index: int, call_seq: int | None, content_logged: bool) -> ToolUse:
+  """One tool_call record as a ToolUse; files written are not in the format, so wrote_file stays None.
+
+  Inputs are logged whenever content is (empty inputs, {}, included); without content they are not logged."""
   full, returned = record.result_chars, record.returned_chars
   return ToolUse(
-      index=index, name=record.tool or "", arguments=record.inputs or None, call_seq=call_seq,
+      index=index, name=record.tool or "", arguments=record.inputs if content_logged else None, call_seq=call_seq,
       duration_s=record.duration_s, outcome=record.outcome or "", result_chars=full, returned_chars=returned,
       clipped=(returned < full) if full is not None and returned is not None else None,
       message_id=record.returned_message_id or "", artifact_path=record.artifact_path or "")

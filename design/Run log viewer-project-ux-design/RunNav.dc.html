@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Run header with new tabs</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.sk{background:var(--sk);border-radius:6px}
+.tb{font:inherit;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--mu);font-weight:500;cursor:pointer}
+.tb:hover{color:var(--tx)}
+.tbOn{border-bottom-color:var(--ac);color:var(--tx)}
+.sb{font:inherit;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--mu);font-weight:500;font-size:12px;cursor:pointer}
+.sb:hover{background:var(--sk);color:var(--tx)}
+.sbOn,.sbOn:hover{background:var(--acs);color:var(--act)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <div style="flex: none; background: var(--pn); border-bottom: 1px solid var(--ln); padding: 12px 20px 0; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600">task-03 · price alternatives</h1>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--gr)"></span>Graded</span>
+      <span class="m" style="font-size: 12px; color: var(--mu)">Nov 30 · 14:22:05 → 14:53:56</span>
+      <div style="flex: 1"></div>
+      <a href="RunHeader.dc.html" class="btn">Run header</a>
+      <a href="Export.dc.html" class="btn">Export run</a>
+    </div>
+    <nav aria-label="Run sections" style="display: flex; gap: 20px; flex-wrap: wrap">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="8">
+        <sc-if value="{{t.sep}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span></sc-if>
+        <button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.label}}<sc-if value="{{t.hasN}}" hint-placeholder-val="{{ false }}"> <span class="cnt" style="background: {{t.nbg}}; color: {{t.nc}}">{{t.n}}</span></sc-if><sc-if value="{{t.caret}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></sc-if></button>
+      </sc-for>
+    </nav>
+  </div>
+  <sc-if value="{{isMemory}}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)">
+      <span class="lbl" style="margin-right: 8px">Memory</span>
+      <sc-for list="{{subs}}" as="t" hint-placeholder-count="4">
+        <button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.label}} <span class="m" style="font-weight: 400">{{t.n}}</span></button>
+      </sc-for>
+      <div style="flex: 1"></div>
+      <span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span>
+    </nav>
+  </sc-if>
+
+  <main style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 15px; font-weight: 600">{{pageName}}</span>
+      <a href="{{pageHref}}" style="font-size: 12px">Open this page →</a>
+    </div>
+    <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 8px">
+      <div class="sk" style="height: 44px"></div>
+      <div style="display: flex; gap: 12px"><div class="sk" style="flex: 3; height: 300px"></div><div class="sk" style="flex: 2; height: 300px"></div></div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'memory', sub: 'tables', dark: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    // Existing tabs, then the three new ones after a divider (run output, not model calls)
+    const T = [
+      ['overview', 'Overview', '', 'RunOverview.dc.html'], ['calls', 'Calls', '63', 'Calls.dc.html'], ['tools', 'Tool calls', '148', 'Tools.dc.html'],
+      ['flags', 'Flags', '9', 'Flags.dc.html'], ['compare', 'Compare', '', 'Compare.dc.html'],
+      ['plan', 'Plan', '4', 'Plan.dc.html'], ['memory', 'Memory', '', 'MemoryTables.dc.html'], ['files', 'Files', '', 'Files.dc.html']
+    ];
+    const S = [['tables', 'Tables', '15', 'MemoryTables.dc.html'], ['documents', 'Documents', '66', 'MemoryDocuments.dc.html'], ['records', 'Records', '25', 'MemoryRecords.dc.html'], ['activity', 'Activity', '204', 'MemoryActivity.dc.html']];
+    const tabs = T.map(([id, label, n]) => ({
+      label, n, hasN: !!n, sep: id === 'plan', caret: id === 'memory', on: s.tab === id,
+      nbg: id === 'flags' ? 'var(--ors)' : 'var(--sk)', nc: id === 'flags' ? 'var(--or)' : 'var(--mu)',
+      cls: s.tab === id ? 'tb tbOn' : 'tb', pick: () => this.setState({ tab: id })
+    }));
+    const subs = S.map(([id, label, n]) => ({ label, n, on: s.sub === id, cls: s.sub === id ? 'sb sbOn' : 'sb', pick: () => this.setState({ sub: id }) }));
+    const cur = s.tab === 'memory' ? S.find(x => x[0] === s.sub) : T.find(x => x[0] === s.tab);
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      tabs, subs, isMemory: s.tab === 'memory',
+      pageName: (s.tab === 'memory' ? 'Memory › ' : '') + cur[1], pageHref: cur[3]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -149,6 +149,156 @@
       "title": "15 · Settings",
       "expand": "fill",
       "is_interactive": true
+    },
+    {
+      "file": "RunNav.dc.html",
+      "x": 0,
+      "y": 10640,
+      "w": 1440,
+      "h": 640,
+      "title": "16 · Run header with Plan, Memory, Files tabs",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Plan.dc.html",
+      "x": 2020,
+      "y": 10640,
+      "w": 1440,
+      "h": 1300,
+      "title": "17 · Plan",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "PlanDiff.dc.html",
+      "x": 0,
+      "y": 12060,
+      "w": 1440,
+      "h": 1000,
+      "title": "18 · Plan: what changed",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MemoryTables.dc.html",
+      "x": 2020,
+      "y": 12060,
+      "w": 1440,
+      "h": 900,
+      "title": "19 · Memory: tables",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "TableBrowser.dc.html",
+      "x": 0,
+      "y": 13180,
+      "w": 1440,
+      "h": 1000,
+      "title": "20 · Table browser",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "TableBrowserRefused.dc.html",
+      "x": 2020,
+      "y": 13180,
+      "w": 1440,
+      "h": 1000,
+      "title": "20b · Table browser: write refused",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MemoryDocuments.dc.html",
+      "x": 0,
+      "y": 14300,
+      "w": 1440,
+      "h": 1100,
+      "title": "21 · Memory: documents",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DocumentDetail.dc.html",
+      "x": 2020,
+      "y": 14300,
+      "w": 1440,
+      "h": 1100,
+      "title": "22 · Document detail: pages, tables, records",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DocumentGeometry.dc.html",
+      "x": 0,
+      "y": 15520,
+      "w": 1440,
+      "h": 1000,
+      "title": "22b · Document detail: geometry (drawing)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MemoryRecords.dc.html",
+      "x": 2020,
+      "y": 15520,
+      "w": 1440,
+      "h": 1000,
+      "title": "23 · Memory: records",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RecordDetail.dc.html",
+      "x": 0,
+      "y": 16640,
+      "w": 1440,
+      "h": 1000,
+      "title": "24 · Record detail",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "RecordDetailQuoteFailed.dc.html",
+      "x": 2020,
+      "y": 16640,
+      "w": 1440,
+      "h": 1000,
+      "title": "24b · Record detail: quote check failed",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MemoryActivity.dc.html",
+      "x": 0,
+      "y": 17760,
+      "w": 1440,
+      "h": 1100,
+      "title": "25 · Memory: activity",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Files.dc.html",
+      "x": 2020,
+      "y": 17760,
+      "w": 1440,
+      "h": 960,
+      "title": "26 · Files",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MissingData.dc.html",
+      "x": 0,
+      "y": 18980,
+      "w": 1440,
+      "h": 1100,
+      "title": "27 · Missing data",
+      "expand": "fill",
+      "is_interactive": true
     }
   ],
   "annotations": [
@@ -213,6 +363,150 @@
       "w": 400,
       "text": "Where each page opens from\n\n7 Setup: first launch, or Change folder on Runs\n8 Open file: Open log file, a dropped file, or 'show' for unreadable files\n9 Older run: any run whose log is a kit trajectory\n10 Full view: 'Open in own tab' from a message\n11 Jump to: ⌘K anywhere\n12 Export: Export run / Export call\n13 Run header: Run header on Overview\n14 Pick calls: call ▾ on Compare\n15 Settings: gear in the top bar",
       "size": 24,
+      "fill": "gray"
+    },
+    {
+      "id": "n_RunNav",
+      "x": 1520,
+      "y": 10640,
+      "w": 420,
+      "text": "Run header: new tabs\n\nClick: Plan, Memory and Files sit after Compare, behind a divider (run output, not model calls). Memory opens a second row: Tables, Documents, Records, Activity; the last one used is remembered.\nCounts: plan items, table count, documents, records, actions + errors.\nEmpty: a tab whose data isn't in the run folder stays visible, greyed, with 'not in this run' on hover; clicking opens the Missing data state.\nLoading: counts show '…' until memory.db is opened; tabs stay clickable.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "title3",
+      "x": 0,
+      "y": 10340,
+      "w": 240,
+      "maxW": 3480,
+      "text": "Plan, memory and files",
+      "kind": "title1"
+    },
+    {
+      "id": "n_Plan",
+      "x": 3540,
+      "y": 10640,
+      "w": 420,
+      "text": "Plan\n\nClick a snapshot: the whole page shows the plan as it was then; the URL keeps it. ← → step between snapshots.\nClick a row: item detail fills the right panel; the table keeps its scroll.\nStatus / kind chips filter the table. A 'serves' chip highlights every item serving that part.\nCall links open Calls with that call selected. 'Compare with…' opens Plan: what changed.\nEmpty: 'No plan recorded in this run' with the step where it was expected.\nLoading: snapshot strip first, table rows as skeleton lines.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_PlanDiff",
+      "x": 1520,
+      "y": 12060,
+      "w": 420,
+      "text": "Plan: what changed\n\nPick the left and right snapshot; ⇄ swaps. Rows line up by item ID.\nAdded = green, removed = red with strike, changed field = yellow on both sides. Only changed fields are tinted.\n'Changed only' hides identical items (default on).\nClick an item ID: opens it on Plan at the right-hand snapshot.\nEmpty: same snapshot on both sides → 'No differences'.\nLoading: both columns load together; nothing shows half-compared.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_MemoryTables",
+      "x": 3540,
+      "y": 12060,
+      "w": 420,
+      "text": "Memory: tables\n\nTables and views listed with row counts and columns; views marked 'view'. Type to filter the list.\nClick a row: opens Table browser on that table. Hover a name: its CREATE statement.\nSort by name or rows.\nEmpty: 'memory.db has no tables' with the file's size and path.\nLoading: names first, counts fill in as each COUNT(*) finishes; a big table shows '…' rather than blocking the page.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_TableBrowser",
+      "x": 1520,
+      "y": 13180,
+      "w": 420,
+      "text": "Table browser\n\nSwitch table at top left. Click a header: sort (again: reverse). Filter fields under each header: contains-match, combined with AND.\nSearch: across all text columns of this table.\nLong text: clipped to one line; 'expand' grows the row. JSON cells: '{ } n keys' opens an indented view under the row.\nQuery box: Run (⌘Enter) shows the SELECT result in the same grid; 'Back to table' returns with paging, sort and filters kept.\nPaging: 50 rows; page number and range always shown.\nEmpty: 'No rows match' with Clear filters.\nLoading: header stays, rows as skeletons; long queries show elapsed time and Stop.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_TableBrowserRefused",
+      "x": 3540,
+      "y": 13180,
+      "w": 420,
+      "text": "Table browser: write refused\n\nAny statement other than SELECT or WITH … SELECT is refused before it reaches the database. Nothing runs; the grid keeps the last good result.\nThe refusal names the first keyword found (here DELETE).\nThe database is also opened read-only, so this is a second guard, not the only one.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_MemoryDocuments",
+      "x": 1520,
+      "y": 14300,
+      "w": 420,
+      "text": "Memory: documents\n\nFilters: type, extraction result, precedence; counts on each chip update as other filters change. Search covers path and title.\nSort by any column; default precedence rank.\nClick a row: Document detail. 'not read' rows show the reason inline.\nEmpty: 'No input documents recorded'.\nLoading: rows appear as read from memory.db; page counts for large files may lag with '…'.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_DocumentDetail",
+      "x": 3540,
+      "y": 14300,
+      "w": 420,
+      "text": "Document detail\n\nTabs: Pages, Tables, Geometry (drawings only; greyed otherwise), Records citing it.\nPages: find-in-document jumps between hits across pages; each page clipped to 6 lines, 'expand' shows it all, 'open full' opens Full view.\nPages list is virtualised: 1,712 pages scroll without loading every text.\nTables: cells with a formula carry a corner mark; hover shows the formula.\nOther document chips switch document, keeping the tab.\nEmpty: 'No text extracted' / 'No tables found' per tab.\nLoading: page headings first, text on scroll.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_DocumentGeometry",
+      "x": 1520,
+      "y": 15520,
+      "w": 420,
+      "text": "Document detail: geometry\n\nLayer toggles hide or show a layer in both plot and list; counts by kind beside each.\nPlot: scroll to zoom, drag to pan, Fit resets. Hover an entity: its layer, kind, coordinates and text in the readout. Click: selects it in the list below.\nList filter by layer and kind; sorted by entity id.\nThe plot draws lines, polylines and text positions only, never fills or blocks.\nEmpty: 'No geometry extracted' for drawings that failed to read.\nLoading: layer counts first, then plot.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_MemoryRecords",
+      "x": 3540,
+      "y": 15520,
+      "w": 420,
+      "text": "Memory: records\n\nTabs by kind with counts. Filters: work item, status, quote check. Search covers wording and quote.\nClick a row: Record detail. Click a source: Document detail at that page.\nQuote check is the stored result; failed rows sort first when 'failed first' is on.\nEmpty: 'No records of this kind'.\nLoading: rows from the view; quote check badges show '…' if not yet computed.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_RecordDetail",
+      "x": 1520,
+      "y": 16640,
+      "w": 420,
+      "text": "Record detail\n\nVersions: click one to see the record as it was; changed fields tinted.\nSource page: the page text with the quoted passage highlighted and scrolled into view; 'Open page in document' goes to Document detail.\nCopy buttons on wording, quote and the whole record (JSON).\nEmpty: no source recorded → 'This record has no source'.\nLoading: fields first, page text after.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_RecordDetailQuoteFailed",
+      "x": 3540,
+      "y": 16640,
+      "w": 420,
+      "text": "Record detail: quote check failed\n\nThe quote is not found on the cited page, so nothing is highlighted. A note says so and shows the closest line on the page by shared words, labelled as such, not as a match.\n'Search whole document' runs find-in-document for the quote.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_MemoryActivity",
+      "x": 1520,
+      "y": 17760,
+      "w": 420,
+      "text": "Memory: activity\n\nTabs: Actions, Errors. Filters: tool, outcome / status; search across inputs and messages.\nInputs clipped to one line; 'expand' shows the JSON indented.\nSaved-result link opens the file in Files. Step links open Calls at the call that made it.\nErrors: open first by default; 'resolved by' links to the step that fixed it.\nEmpty: 'No actions recorded' / 'No errors'.\nLoading: paged 50 at a time like the table browser.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_Files",
+      "x": 3540,
+      "y": 17760,
+      "w": 420,
+      "text": "Files\n\nTree: click a folder to open or close it; click a file to preview. The tree keeps its scroll and open folders.\nPreview by type: Markdown rendered with Source toggle; JSON, Python, text with line numbers; workbook with sheet tabs and Show formulas; zip lists members, each opens here with a breadcrumb back.\nOther types or files over 5 MB: name, size, type, Download.\n'Left out' lists files not copied into the run folder and why.\nEmpty folder: 'Nothing here'. Loading: tree first, preview on click.",
+      "size": 18,
+      "fill": "gray"
+    },
+    {
+      "id": "n_MissingData",
+      "x": 1520,
+      "y": 18980,
+      "w": 420,
+      "text": "Missing data\n\nShown when the run folder has no memory copy or scripts' folder (a submission build, or a run before this logging).\nEach new tab still opens and says what is missing, why, and what the page would show.\nThe rest of the viewer works as before. Nothing is estimated or filled in.",
+      "size": 18,
       "fill": "gray"
     }
   ],

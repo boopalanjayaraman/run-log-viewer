@@ -43,8 +43,10 @@ def read_trial(folder: str) -> Run:
   else:
     run = read_older_logs(folder, agent, counts)
 
-  # 2. The kit's record of the trial: task, times and model where the run's own log does not give them.
+  # 2. The kit's record of the trial: task, times and model where the run's own log does not give them. The trial
+  #    folder is the run folder (the Files page shows all of it).
   read_kit_result(run, folder)
+  run.run_folder = os.path.abspath(folder)
 
   # 3. The grade, when the run log has none.
   if run.grade is None:

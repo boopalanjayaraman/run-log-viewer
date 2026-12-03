@@ -1,6 +1,6 @@
 // The Calls tab: the call list (filter, sort, chips, size strip) beside one call's detail (numbers, request, reply,
 // tool calls, raw record). Selecting a call changes only the detail: the list is never redrawn or scrolled away.
-import { api, callColour, clipped, clock, compact, copy, copyButton, dur, enc, fill, h, icon, isNone, notLogged, num, pct, roleColours, setting, tokOf, tsv, usd } from "./common.js";
+import { api, callColour, clipped, clock, compact, copy, copyButton, dur, enc, fill, h, icon, isNone, notLogged, num, pct, roleColours, setting, tsv, usd } from "./common.js";
 import { strip } from "./charts.js";
 import { exportDialog } from "./export.js";
 
@@ -123,7 +123,9 @@ export function callsTab(run, id, seq) {
       h("div", { class: "row", style: { flexWrap: "nowrap" } }, nav(prev, "up", "Previous call (k)"), nav(next, "down", "Next call (j)"),
         h("h2", { style: { fontSize: "20px", margin: "0 4px" } }, `Call #${call.seq}`), h("span", { class: "mu" }, `of ${run.calls.length}`),
         h("span", { class: "tag", style: { background: "var(--acs)", color: "var(--act)" } }, call.role || "no role"),
-        call.is_summary ? h("span", { class: "tag or" }, "summary") : null),
+        call.is_summary ? h("span", { class: "tag or" }, "summary") : null,
+        call.step_kind ? h("a", { class: "tag te", href: call.plan_item ? `#/run/${enc(id)}/plan?item=${enc(call.plan_item)}` : `#/run/${enc(id)}/plan`, title: "the stretch this call belongs to" },
+          [call.step_kind, call.plan_item, isNone(call.round) ? null : `round ${call.round}`].filter(Boolean).join(" · ")) : null),
       h("div", { class: "row", style: { margin: "6px 0 12px" } }, h("span", { style: { fontSize: "15px", fontWeight: 500 } }, call.purpose || notLogged("purpose not logged")),
         h("span", { class: "m mu" }, `call id ${call.call_id || "not logged"}`),
         h("span", { class: "m mu" }, call.start_time ? `${clock(call.start_time)} → ${clock(call.end_time)}` : call.end_time ? `ended ${call.end_time}` : "times not logged"),
@@ -187,10 +189,11 @@ export function callsTab(run, id, seq) {
           : detail.request_matches_sent === false ? h("span", { class: "rd" }, "rebuilt request DIFFERS from what was sent") : h("span", { class: "fa" }, "no hash logged to check the rebuilt request")),
       h("div", { class: "make" }, parts.filter((p) => p[1] > 0).map(([, v, c]) => h("div", { style: { flex: v + " 1 0", background: c } }))),
       h("div", { class: "row", style: { gap: "14px", fontSize: "12px", marginTop: "6px" } },
-        parts.map(([k, v, c]) => h("span", { class: "row", style: { gap: "5px" } }, h("span", { class: "sq", style: { background: c } }), `${k} ≈${num(tokOf(v))} tok`))),
+        parts.map(([k, v, c]) => h("span", { class: "row", style: { gap: "5px" } }, h("span", { class: "sq", style: { background: c } }), `${k} ≈${num(v / size.chars_per_token)} tok`))),
       h("div", { class: "mu", style: { fontSize: "12px", marginTop: "6px" } },
-        `Message and tool sizes: ${num(size.chars)} chars ≈ ${num(approx)} tokens (chars ÷ 4) against ${num(logged)} tokens logged` + (diff === null ? "" : ` (${diff >= 0 ? "+" : ""}${(diff * 100).toFixed(1)}%)`) +
-        ". The logged count is the real one; the estimate only shows what each part weighs."));
+        `Message and tool sizes: ${num(size.chars)} chars ≈ ${num(approx)} tokens at this run's ${size.chars_per_token.toFixed(2)} chars per token, against ${num(logged)} tokens logged` +
+        (diff === null ? "" : ` (${diff >= 0 ? "+" : ""}${(diff * 100).toFixed(1)}%)`) + (size.thinking_chars ? ` · thinking sent back: ${num(size.thinking_chars)} chars` : "") +
+        ". The logged count is the real one; the estimate shows what each part weighs."));
 
     // 2. Controls, then the messages: instructions, tools, repeats folded into one line, then what is new.
     const fold = { on: setting("foldRepeats"), open: new Set() };
@@ -215,7 +218,7 @@ export function callsTab(run, id, seq) {
           const group = msgs.slice(i, j);
           const chars = group.reduce((s, x) => s + x.chars, 0);
           out.push(h("div", { class: "folded" }, icon("fold"), h("span", { class: "grow" }, `${group.length} message${group.length > 1 ? "s" : ""} same as call #${m.same_as_call} (${group.length > 1 ? `msgs ${group[0].index}–${group[group.length - 1].index}` : `msg ${group[0].index}`})`),
-            h("span", { class: "m" }, `≈${num(tokOf(chars))} tok`), h("a", { onclick: () => { group.forEach((g) => fold.open.add(g.index)); fold.on = false; drawMessages(); } }, "Show")));
+            h("span", { class: "m" }, `≈${num(chars / size.chars_per_token)} tok`), h("a", { onclick: () => { group.forEach((g) => fold.open.add(g.index)); fold.on = false; drawMessages(); } }, "Show")));
           i = j;
           continue;
         }
@@ -237,15 +240,18 @@ export function callsTab(run, id, seq) {
     if (!detail.tools_offered.length) return null;
     const text = JSON.stringify(detail.tools_offered, null, 2);
     return collapsible(h("span", { class: "role tools" }, "tools"), `${detail.tools_offered.length} tools offered`, null,
-      `${num(text.length)} ch · ≈${num(tokOf(text.length))} tok`, text, JSON.stringify(detail.tools_offered), href, false);
+      `${num(text.length)} ch · ≈${num(text.length / detail.size.chars_per_token)} tok`, text, JSON.stringify(detail.tools_offered), href, false);
   }
 
   function messageCard(m, href, open) {
     const badges = [m.same_as_call ? h("span", { class: "mu" }, `same as call #${m.same_as_call}`) : null,
       m.full_chars ? h("span", { class: "tag or" }, "clipped before the model saw it") : null];
     const sizeText = m.full_chars ? `sent ${num(m.chars)} ch · ≈${num(m.approx_tokens)} tok of full ${num(m.full_chars)} ch` : `${num(m.chars)} ch · ≈${num(m.approx_tokens)} tok`;
+    // Thinking text sent back with an assistant message is shown first, labelled, and counted in its size.
+    const shown = m.thinking ? `[thinking sent back, ${num(m.thinking.length)} chars]\n${m.thinking}\n\n[text]\n${m.text}` : m.text;
+    if (m.thinking) badges.push(h("span", { class: "tag pu" }, "thinking"));
     return collapsible([h("span", { class: "m fa" }, `msg ${m.index}`), h("span", { class: "role " + m.role }, m.role === "tool" ? "tool result" : m.role)],
-      m.title, badges, sizeText, m.text, JSON.stringify(m.original), href, open);
+      m.title, badges, sizeText, shown, JSON.stringify(m.original), href, open);
   }
 
   function collapsible(tag, title, badges, sizeText, text, original, href, open) {
@@ -342,7 +348,8 @@ export function callsTab(run, id, seq) {
   select(state.selected);
   return {
     el: h("div", { class: "callsplit" }, listPane, detailPane),
-    update: (s, query) => {
+    update: (rest, query) => {
+      const s = rest && rest[0];
       if (query && query.sort && query.sort in SORTS) { state.sort = query.sort; sortSelect.value = query.sort; drawList(); }
       if (s && Number(s) !== state.selected) select(s);
     },

@@ -36,3 +36,4 @@ class RunPage:
   flag_limits: dict[str, float]
   wall_seconds: float | None      # start to end (None: not logged)
   files_written_logged: bool = False
+  chars_per_token: float | None = None    # this run's characters per logged input token (None: no content logged)

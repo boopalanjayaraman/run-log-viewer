@@ -87,6 +87,13 @@ export function compact(n) {
   if (a >= 1e3) return (n / 1e3).toFixed(1) + "k";
   return String(Math.round(n));
 }
+export function bytes(n) {
+  // 31 MB, 164 KB, 228 B.
+  if (isNone(n)) return NOT_LOGGED;
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + " MB";
+  if (n >= 1e3) return Math.round(n / 1e3) + " KB";
+  return n + " B";
+}
 export function usd(n, digits = 2) { return isNone(n) ? NOT_LOGGED : "$" + Number(n).toFixed(digits); }
 export function pct(n) { return isNone(n) ? NOT_LOGGED : Math.round(100 * n) + "%"; }
 export function dur(s) {

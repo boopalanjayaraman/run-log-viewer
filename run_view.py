@@ -36,7 +36,7 @@ def run_page(run: Run, limits: dict[str, float]) -> RunPage:
                  holdings=log_holdings(run), series=series(run), folds=fold_rows(run), calls=calls,
                  tools=tools, documents=documents_read(run), flags=find_flags(run, flag_limits),
                  flag_limits=flag_limits, wall_seconds=wall_seconds(run),
-                 files_written_logged=files_written_logged(run.tools))
+                 files_written_logged=files_written_logged(run.tools), chars_per_token=run.chars_per_token)
 
 
 def files_written_logged(tools: list[ToolUse]) -> bool:

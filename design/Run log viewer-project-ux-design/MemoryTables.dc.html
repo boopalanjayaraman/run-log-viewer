@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory: tables</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.tr{display:grid;grid-template-columns:minmax(150px,200px) 64px 90px 70px minmax(0,1fr) 80px;gap:12px;align-items:center;min-height:38px;padding:4px 16px;border-bottom:1px solid var(--ln);color:var(--tx)!important;text-decoration:none!important}
+a.tr:hover{background:var(--sk)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2 tab2On" aria-current="page">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <div style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 16px 20px 40px; display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+    <section aria-label="Tables and views" class="panel" style="flex: 999 1 760px; min-width: 0; overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+        <h1 style="margin: 0; font-size: 16px; font-weight: 600">Tables and views</h1>
+        <span style="font-size: 12px; color: var(--mu)"><span class="m">{{nTables}}</span> tables · <span class="m">{{nViews}}</span> views</span>
+        <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--bg); width: 240px; color: var(--fa)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+          <input aria-label="Filter tables" placeholder="Filter by table or column name" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+        </label>
+        <div style="flex: 1"></div>
+        <button class="{{kAll}}" onClick="{{showAll}}">All</button><button class="{{kT}}" onClick="{{showT}}">Tables</button><button class="{{kV}}" onClick="{{showV}}">Views</button>
+      </div>
+      <div class="tr" style="min-height: 32px; background: var(--bg)">
+        <button class="th" onClick="{{sortName}}">Name {{arrName}}</button><span class="lbl">Type</span><button class="th" onClick="{{sortRows}}" style="justify-content: flex-end">Rows {{arrRows}}</button><span class="lbl" style="text-align: right">Cols</span><span class="lbl">Columns</span><span class="lbl" style="text-align: right">Size</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="15">
+        <a href="TableBrowser.dc.html" class="tr" title="{{r.ddl}}">
+          <span class="m" style="font-weight: 500">{{r.name}}</span>
+          <span class="{{r.typeCls}}">{{r.type}}</span>
+          <span class="m" style="text-align: right">{{r.rows}}</span>
+          <span class="m" style="text-align: right; color: var(--mu)">{{r.ncols}}</span>
+          <span class="m" style="font-size: 12px; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.cols}}</span>
+          <span class="m" style="text-align: right; font-size: 12px; color: var(--mu)">{{r.size}}</span>
+        </a>
+      </sc-for>
+      <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 24px; text-align: center; color: var(--mu)">No table or column matches “{{q}}”.</div></sc-if>
+    </section>
+
+    <aside aria-label="Database" style="flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 12px">
+      <section class="panel" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Database</span>
+        <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: 12px">
+          <span style="color: var(--mu)">File</span><span class="m" style="word-break: break-all">run_7f3a91c2/memory/memory.db</span>
+          <span style="color: var(--mu)">Size</span><span class="m">61.4 MB</span>
+          <span style="color: var(--mu)">Copied</span><span class="m">at run end · 14:53:58</span>
+          <span style="color: var(--mu)">Opened</span><span>read-only</span>
+          <span style="color: var(--mu)">Integrity</span><span style="color: var(--gr)">ok</span>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap"><a href="Files.dc.html" class="btn">Show in Files</a><a href="TableBrowser.dc.html" class="btn">Query…</a></div>
+      </section>
+      <section class="panel" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Views read from records</span>
+        <span style="font-size: 12px; color: var(--mu)">Each view is a filter on <span class="m">records</span> by kind, so view rows add up to the records table.</span>
+        <sc-for list="{{viewSum}}" as="v" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; font-size: 12px"><span class="m">{{v.name}}</span><span class="m">{{v.rows}}</span></div></sc-for>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid var(--ln); padding-top: 6px"><span>records, all kinds</span><span class="m" style="font-weight: 600">25</span></div>
+      </section>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', kind: 'all', sort: 'none', dir: 1, dark: null };
+  }
+  tables() {
+    // memory.db contents (placeholder counts from the brief)
+    const T = (name, rows, cols, size) => ({ name, type: 'table', rows, cols, size });
+    const V = (name, rows, kind) => ({ name, type: 'view', rows, cols: ['id', 'wording', 'work_item', 'status', 'source_doc', 'page', 'clause', 'quote', 'quote_check', 'version'], size: '—', kind });
+    return [
+      T('documents', 66, ['id', 'path', 'type', 'size_bytes', 'pages', 'title', 'extract_result', 'version_flag', 'precedence', 'rank'], '0.1 MB'),
+      T('pages', 2400, ['id', 'doc_id', 'loc', 'heading', 'text', 'chars'], '38.2 MB'),
+      T('doc_tables', 140, ['id', 'doc_id', 'loc', 'name', 'n_rows', 'n_cols', 'rows_json'], '6.9 MB'),
+      T('geometry', 5000, ['id', 'doc_id', 'layer', 'kind', 'coords', 'text'], '12.8 MB'),
+      T('records', 25, ['id', 'kind', 'wording', 'work_item', 'status', 'source_doc', 'page', 'clause', 'quote', 'quote_check', 'fields_json', 'version'], '0.1 MB'),
+      T('plan_items', 4, ['id', 'kind', 'goal', 'status', 'priority', 'round', 'serves', 'steps', 'criteria', 'depends', 'note'], '0.02 MB'),
+      T('actions', 160, ['id', 'step', 'tool', 'inputs', 'outcome', 'duration_ms', 'result_path'], '2.9 MB'),
+      T('errors', 44, ['id', 'step', 'tool', 'message', 'status', 'resolution'], '0.1 MB'),
+      T('deliverables', 1, ['id', 'path', 'parts', 'written_at'], '0.01 MB'),
+      V('requirements', 8, 'requirement'), V('facts', 5, 'fact'), V('findings', 3, 'finding'), V('decisions', 2, 'decision'), V('calculations', 2, 'calculation'), V('work_items', 3, 'work_item')
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const all = this.tables();
+    const q = s.q.trim().toLowerCase();
+    let list = all.filter(t => (s.kind === 'all' || t.type === s.kind) && (!q || t.name.includes(q) || t.cols.some(c => c.includes(q))));
+    if (s.sort === 'name') list = list.slice().sort((a, b) => a.name.localeCompare(b.name) * s.dir);
+    if (s.sort === 'rows') list = list.slice().sort((a, b) => (b.rows - a.rows) * s.dir);
+    const sortBy = k => () => this.setState({ sort: k, dir: s.sort === k ? -s.dir : 1 });
+    const arr = k => s.sort === k ? (s.dir > 0 ? '↓' : '↑') : '';
+    const rows = list.map(t => ({
+      name: t.name, type: t.type, typeCls: t.type === 'view' ? 'bdg b-pu' : 'bdg b-mu', rows: t.rows.toLocaleString('en-US'), ncols: t.cols.length,
+      cols: t.cols.join(', '), size: t.size,
+      ddl: t.type === 'view' ? 'CREATE VIEW ' + t.name + " AS SELECT … FROM records WHERE kind = '" + t.kind + "'" : 'CREATE TABLE ' + t.name + ' (' + t.cols.join(', ') + ')'
+    }));
+    const chip = k => s.kind === k ? 'chip chipOn' : 'chip';
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      q: s.q, onQ: e => this.setState({ q: e.target.value }),
+      kAll: chip('all'), kT: chip('table'), kV: chip('view'),
+      showAll: () => this.setState({ kind: 'all' }), showT: () => this.setState({ kind: 'table' }), showV: () => this.setState({ kind: 'view' }),
+      sortName: sortBy('name'), sortRows: sortBy('rows'), arrName: arr('name'), arrRows: arr('rows'),
+      rows, noRows: rows.length === 0,
+      nTables: all.filter(t => t.type === 'table').length, nViews: all.filter(t => t.type === 'view').length,
+      viewSum: all.filter(t => t.type === 'view').map(v => ({ name: v.name, rows: v.rows })).concat([{ name: 'precedence (no view)', rows: 2 }])
+    };
+  }
+}
+</script>
+</body>
+</html>

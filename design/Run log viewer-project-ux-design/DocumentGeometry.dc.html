@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Document detail, drawing</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.st2{font:inherit;font-weight:500;color:var(--mu);background:transparent;border:0;border-bottom:2px solid transparent;height:38px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.st2:hover{color:var(--tx)}
+.st2On{color:var(--tx);border-bottom-color:var(--tx)}
+.st2Off,.st2Off:hover{color:var(--fa);cursor:not-allowed}
+.hit{background:var(--hl);border-radius:2px}
+.hitOn{background:var(--or);color:#fff;border-radius:2px}
+.tg{display:grid;border-top:1px solid var(--ln);border-left:1px solid var(--ln)}
+.tg>span{padding:5px 8px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);font-size:12px;position:relative;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx::after{content:"";position:absolute;top:0;right:0;border-top:7px solid var(--ac);border-left:7px solid transparent}
+.seg{position:absolute;height:1.6px;transform-origin:0 50%;cursor:pointer}
+.seg:hover{height:3px}
+.pt{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:1px;cursor:pointer}
+.ly{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:16px 12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--tx);cursor:pointer}
+.ly:hover{background:var(--sk)}
+.er{display:grid;grid-template-columns:70px 120px 76px minmax(0,1fr) minmax(0,.7fr);gap:10px;align-items:center;height:28px;padding:0 12px;border-bottom:1px solid var(--ln);font-size:12px}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2 tab2On" aria-current="page">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+    <section class="panel" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <a href="MemoryDocuments.dc.html" class="btn"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>Documents</a>
+        <h1 style="margin: 0; font-size: 18px; font-weight: 600">{{doc.title}}</h1>
+        <span class="{{doc.prCls}}">{{doc.pr}}</span>
+        <span class="m" style="font-size: 12px; color: var(--mu)">rank {{doc.rank}} of 66</span>
+        <div style="flex: 1"></div>
+        <span class="lbl">Other documents</span>
+        <sc-for list="{{docChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--mu)">
+        <span class="m">{{doc.path}}</span><span>{{doc.type}}</span><span class="m">{{doc.size}}</span><span class="m">{{doc.extent}}</span><span style="color: var(--gr)">read</span>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-radius: 6px; background: var(--bg); border: 1px solid var(--ln)">
+        <span class="lbl" style="flex: none; padding-top: 2px">Precedence settled by</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; min-width: 0">
+          <span><a href="DocumentDetail.dc.html" class="m">{{doc.byDoc}}</a> · <span class="m">{{doc.byClause}}</span> · record <a href="RecordDetail.dc.html" class="m">{{doc.byRec}}</a></span>
+          <span style="color: var(--mu)">“{{doc.byQuote}}”</span>
+        </span>
+      </div>
+      <div style="display: flex; gap: 20px; border-top: 1px solid var(--ln); margin: 0 -16px -14px; padding: 0 16px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" onClick="{{t.pick}}" aria-disabled="{{t.off}}" title="{{t.tip}}">{{t.label}} <span class="cnt">{{t.n}}</span></button></sc-for>
+      </div>
+    </section>
+
+    <sc-if value="{{tabPages}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+        <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); width: 300px; color: var(--fa)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+          <input aria-label="Find in document" placeholder="Find in document" value="{{fq}}" onInput="{{onFq}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+        </label>
+        <span class="m" style="font-size: 12px; color: var(--mu)">{{findText}}</span>
+        <button class="ib" aria-label="Previous match"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10l4-4 4 4"></path></svg></button>
+        <button class="ib" aria-label="Next match"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button>
+        <div style="flex: 1"></div>
+        <span style="font-size: 12px; color: var(--mu)">{{pageWindow}}</span>
+        <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)">Go to <input class="fld m" placeholder="p412" style="width: 72px; height: 28px; font-size: 12px"></label>
+      </div>
+      <sc-for list="{{pages}}" as="p" hint-placeholder-count="5">
+        <article class="panel" style="display: flex; flex-direction: column">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+            <span class="m" style="font-weight: 600; min-width: 64px">{{p.loc}}</span>
+            <span style="font-weight: 500">{{p.heading}}</span>
+            <sc-if value="{{p.hasHits}}" hint-placeholder-val="{{ false }}"><span class="bdg" style="background: var(--hl); color: var(--tx)">{{p.hits}} found</span></sc-if>
+            <div style="flex: 1"></div>
+            <span class="m" style="font-size: 12px; color: var(--mu)">{{p.chars}}</span>
+            <button class="ib" aria-label="Copy page text" style="width: 24px; height: 24px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+          </div>
+          <div style="padding: 10px 14px; font-size: 13px; line-height: 1.6; white-space: pre-wrap">
+            <sc-for list="{{p.lines}}" as="l"><div><sc-for list="{{l.parts}}" as="x"><span class="{{x.cls}}">{{x.t}}</span></sc-for></div></sc-for>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; padding: 6px 12px; border-top: 1px solid var(--ln); font-size: 12px">
+            <span style="color: var(--fa)">{{p.shown}}</span>
+            <sc-if value="{{p.clipped}}" hint-placeholder-val="{{ true }}"><button class="chip" onClick="{{p.toggle}}">{{p.toggleLabel}}</button></sc-if>
+            <a href="FullView.dc.html" class="chip" style="text-decoration: none">Open full</a>
+          </div>
+        </article>
+      </sc-for>
+    </sc-if>
+
+    <sc-if value="{{tabTables}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start">
+        <aside class="panel" style="flex: 1 1 240px; max-width: 280px; padding: 6px; display: flex; flex-direction: column">
+          <sc-for list="{{tblList}}" as="t" hint-placeholder-count="5">
+            <button class="ly" onClick="{{t.pick}}" style="grid-template-columns: minmax(0, 1fr) auto; background: {{t.bg}}"><span style="display: flex; flex-direction: column"><span style="font-weight: 500">{{t.name}}</span><span class="m" style="font-size: 11px; color: var(--mu)">{{t.loc}}</span></span><span class="m" style="font-size: 11px; color: var(--mu)">{{t.dims}}</span></button>
+          </sc-for>
+        </aside>
+        <section class="panel" style="flex: 999 1 640px; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="font-weight: 600">{{tbl.name}}</span><span class="m" style="font-size: 12px; color: var(--mu)">{{tbl.loc}} · {{tbl.dims}}</span><div style="flex: 1"></div>
+            <sc-if value="{{tbl.hasFx}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)"><span style="width: 0; height: 0; border-top: 7px solid var(--ac); border-left: 7px solid transparent"></span>held a formula · hover to see it</span></sc-if>
+            <button class="btn" style="height: 26px">Copy as TSV</button></div>
+          <div style="overflow-x: auto"><div class="tg" style="grid-template-columns: {{tbl.cols}}; min-width: 640px">
+            <sc-for list="{{tbl.cells}}" as="c" hint-placeholder-count="30"><span class="{{c.cls}}" title="{{c.tip}}" style="text-align: {{c.al}}; font-weight: {{c.fw}}; background: {{c.bg}}">{{c.v}}</span></sc-for>
+          </div></div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tabGeo}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start">
+        <aside class="panel" style="flex: 1 1 260px; max-width: 300px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; justify-content: space-between; padding: 0 8px 6px"><span class="lbl">Layers</span><span class="m" style="font-size: 11px; color: var(--mu)">lines · poly · text</span></div>
+          <sc-for list="{{layers}}" as="l" hint-placeholder-count="6">
+            <button class="ly" onClick="{{l.toggle}}" aria-pressed="{{l.on}}">
+              <span style="width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--ln2); background: {{l.box}}"></span>
+              <span style="width: 12px; height: 3px; border-radius: 2px; background: {{l.c}}"></span>
+              <span class="m" style="font-size: 12px; opacity: {{l.op}}">{{l.name}}</span>
+              <span class="m" style="font-size: 11px; color: var(--mu)">{{l.counts}}</span>
+            </button>
+          </sc-for>
+          <div style="display: flex; justify-content: space-between; padding: 8px 8px 0; border-top: 1px solid var(--ln); font-size: 12px"><span>all layers</span><span class="m">5,000 entities</span></div>
+        </aside>
+        <section class="panel" style="flex: 999 1 640px; min-width: 0; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="font-weight: 600">Plot</span><span style="font-size: 12px; color: var(--mu)">lines, polylines and text positions · drawing units ft</span>
+            <div style="flex: 1"></div>
+            <button class="ib" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg></button>
+            <button class="ib" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10"></path></svg></button>
+            <button class="btn" style="height: 26px">Fit</button>
+          </div>
+          <div style="position: relative; height: 440px; border: 1px solid var(--ln); border-radius: 6px; background: var(--code); overflow: hidden" aria-label="Drawing plot" role="img">
+            <div style="position: absolute; left: 20px; top: 20px; width: 820px; height: 400px">
+              <sc-for list="{{segs}}" as="g"><span class="seg" onMouseEnter="{{g.hover}}" onClick="{{g.pick}}" style="left: {{g.x}}px; top: {{g.y}}px; width: {{g.w}}px; transform: rotate({{g.a}}deg); background: {{g.c}}; opacity: {{g.op}}"></span></sc-for>
+              <sc-for list="{{pts}}" as="g"><span class="pt" onMouseEnter="{{g.hover}}" onClick="{{g.pick}}" style="left: {{g.x}}px; top: {{g.y}}px; background: {{g.c}}"></span></sc-for>
+            </div>
+            <div class="m" style="position: absolute; right: 10px; bottom: 10px; max-width: 420px; padding: 6px 10px; border-radius: 6px; background: var(--pn); border: 1px solid var(--ln); font-size: 11.5px; color: {{hovC}}; white-space: pre-wrap">{{hovText}}</div>
+          </div>
+        </section>
+      </div>
+      <section class="panel" style="overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--ln)">
+          <span style="font-weight: 600">Entities</span>
+          <sc-for list="{{kindChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+          <div style="flex: 1"></div><span class="m" style="font-size: 12px; color: var(--mu)">{{entInfo}}</span>
+        </div>
+        <div class="er lbl" style="background: var(--bg)"><span>id</span><span>layer</span><span>kind</span><span>coordinates</span><span>text</span></div>
+        <sc-for list="{{ents}}" as="e" hint-placeholder-count="10">
+          <div class="er" style="background: {{e.bg}}"><span class="m">{{e.id}}</span><span class="m">{{e.layer}}</span><span class="m" style="color: var(--mu)">{{e.kind}}</span><span class="m" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.coords}}</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.text}}</span></div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{tabRecs}}" hint-placeholder-val="{{ false }}">
+      <section class="panel" style="overflow: hidden">
+        <div class="er lbl" style="grid-template-columns: 60px 110px minmax(0, 1fr) 80px 90px; background: var(--bg)"><span>ID</span><span>Kind</span><span>Wording</span><span>Page</span><span>Quote check</span></div>
+        <sc-for list="{{recs}}" as="r" hint-placeholder-count="6">
+          <a href="RecordDetail.dc.html" class="er row" style="grid-template-columns: 60px 110px minmax(0, 1fr) 80px 90px; height: 34px; color: var(--tx); text-decoration: none"><span class="m" style="color: var(--ac)">{{r.id}}</span><span>{{r.kind}}</span><span>{{r.wording}}</span><span class="m">{{r.page}}</span><span class="{{r.qc}}">{{r.q}}</span></a>
+        </sc-for>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"doc":{"editor":"enum","options":["standard","drawing","workbook"],"default":"drawing"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const doc = props.doc || 'standard';
+    this.state = { doc, tab: doc === 'drawing' ? 'geo' : 'pages', fq: 'cover', open: {}, tbl: 0, off: {}, hov: null, sel: null, kind: 'all', dark: null };
+  }
+  docs() {
+    // Three placeholder documents with their precedence and what settled it
+    return {
+      standard: { title: 'Design Standard Rev 3', path: 'standards/Design Standard Rev 3.pdf', type: 'pdf', size: '48.2 MB', extent: '1,712 pages', pr: 'governing', rank: 1,
+        byDoc: 'Addendum 2', byClause: '§1.3', byRec: 'P01', byQuote: 'Design Standard Rev 3 supersedes Rev 2 in its entirety for all work under this contract.', nPages: 1712, nTables: 38, nRecs: 9 },
+      drawing: { title: 'Site Plan C-101 (DXF)', path: 'drawings/Site Plan C-101.dxf', type: 'dxf', size: '9.8 MB', extent: '1 model space · 5,000 entities', pr: 'current', rank: 4,
+        byDoc: 'Drawing Index G-001', byClause: 'sheet list', byRec: 'P02', byQuote: 'C-101 Rev C, issued for construction, replaces all earlier issues.', nPages: 1, nTables: 0, nRecs: 5 },
+      workbook: { title: 'Cost Data 2026', path: 'cost/Cost Data 2026.xlsx', type: 'xlsx', size: '1.4 MB', extent: '6 sheets', pr: 'current', rank: 5,
+        byDoc: 'Spec Section 33 05 00', byClause: '§1.6 B', byRec: 'P02', byQuote: 'Price the work from the owner’s 2026 unit cost data.', nPages: 6, nTables: 6, nRecs: 4 }
+    };
+  }
+  pageText(doc, k) {
+    // Placeholder page text with a heading per page
+    if (doc === 'workbook') {
+      const sh = ['Rates', 'Labor', 'Equipment', 'Materials', 'Escalation', 'Notes'][k];
+      return { loc: 'sheet ' + sh, heading: sh, lines: ['Item | Description | Unit | Rate', 'P-08 | 8 in PVC C900 DR18, installed | LF | 74.50', 'P-12 | 12 in PVC C900 DR18, installed | LF | 118.20', 'V-08 | 8 in gate valve with box | EA | 2,860.00', 'H-01 | Fire hydrant assembly | EA | 7,450.00', 'T-01 | Trench, 0–5 ft deep, per LF | LF | 21.40', 'S-01 | Select backfill under roads | CY | 48.00', 'R-01 | Asphalt patch, full depth | SY | 92.00'] };
+    }
+    if (doc === 'drawing') return { loc: 'model', heading: 'Model space text (140 text entities on C-PIPE-PROP shown first)', lines: ['8" PVC C900 DR18 · 1,240 LF', '12" PVC C900 DR18 · 610 LF', 'EX 6" CI TO BE ABANDONED', 'STA 10+00', 'STA 12+50 · 22.5° BEND · THRUST BLOCK', 'MIN COVER 30" UNDER ROAD (SEE STD 4.3)', 'GV 8" · HYD ASSY', 'MATCHLINE SEE C-102', 'PROPERTY LINE', 'ROAD A · 24 FT PAVED'] };
+    const p = 405 + k;
+    const H = { 405: '4.1 Scope', 406: '4.1 Scope (cont.)', 407: '4.2 Materials', 408: '4.2.3 Pipe class', 409: '4.2.4 Fittings', 410: '4.2.5 Joints', 411: '4.3 Installation', 412: '4.3.1 Cover over pipe', 413: '4.3.2 Cover in open areas', 414: '4.3.3 Measurement of cover', 415: '4.4 Thrust restraint' };
+    const body = {
+      412: ['4.3.1 Pipe shall be installed with a minimum cover of 30 inches measured from the top of pipe to finished grade under all roads and paved areas.', 'Where 30 inches of cover cannot be provided, the Engineer shall approve an alternative such as ductile iron pipe or a concrete cap.', 'Cover shall be checked at every fitting and at intervals not exceeding 100 feet.', 'Table 4.3-1 lists the minimum cover by location and pipe size.', 'Temporary cover during construction is covered in 4.6.', 'See Figure 4-7 for the trench section under roads.', 'Note: depths are to the top of pipe, not the trench bottom.', 'End of 4.3.1.'],
+      413: ['4.3.2 In open areas, landscaped areas and easements, minimum cover shall be 36 inches unless frost depth requires more.', 'Frost depth for the project area is given in the geotechnical report.', 'Where cover exceeds 8 feet, the pipe class shall be checked for the added load.', 'Cover over services shall match the main.'],
+      414: ['4.3.3 Cover is measured vertically from the top of the pipe barrel to the finished surface.', 'Under roads, the finished surface is the top of the pavement.', 'Where a road is to be built later, cover is measured to the design road grade shown on the drawings.', 'Survey records of cover shall be kept for each 100 ft of main.']
+    }[p] || ['Section text for ' + (H[p] || 'this page') + ' in Design Standard Rev 3.', 'Requirements on this page relate to materials, installation and testing of water mains.', 'Where a value differs from Rev 2, the Rev 3 value applies (see Addendum 2).', 'References: AWWA C900, AWWA C600, local road authority standards.', 'Further detail on the following page.', 'Figure references are to the figures at the end of Section 4.', 'Text continues.'];
+    return { loc: 'p' + p, heading: H[p] || 'Section 4', lines: body };
+  }
+  tables(doc) {
+    // Extracted tables; formula cells carry the formula
+    if (doc === 'drawing') return [];
+    if (doc === 'workbook') {
+      const rows = [['Item', 'Unit', 'Qty', 'Rate', 'Amount'], ['P-08', 'LF', '1,240', '74.50', '92,380.00', '=C2*D2'], ['P-12', 'LF', '610', '118.20', '72,102.00', '=C3*D3'], ['V-08', 'EA', '6', '2,860.00', '17,160.00', '=C4*D4'], ['H-01', 'EA', '4', '7,450.00', '29,800.00', '=C5*D5'], ['T-01', 'LF', '1,850', '21.40', '39,590.00', '=C6*D6'], ['Total', '', '', '', '251,032.00', '=SUM(E2:E6)']];
+      return [{ name: 'Rates', loc: 'sheet Rates', rows }, { name: 'Labor', loc: 'sheet Labor', rows: rows.slice(0, 3) }, { name: 'Equipment', loc: 'sheet Equipment', rows: rows.slice(0, 4) }];
+    }
+    const rows = [['Location', '≤ 12 in pipe', '> 12 in pipe', 'Note'], ['Under roads and paved areas', '30 in', '36 in', 'to top of pavement'], ['Open areas', '36 in', '36 in', 'or frost depth'], ['Easements', '36 in', '42 in', ''], ['Railway crossings', '60 in', '60 in', 'casing required']];
+    return [{ name: 'Table 4.3-1 Minimum cover', loc: 'p412', rows }, { name: 'Table 4.2-2 Pipe classes', loc: 'p408', rows: [['Size', 'Class', 'Standard'], ['4–12 in', 'DR18', 'AWWA C900'], ['14–24 in', 'DR18', 'AWWA C905']] }, { name: 'Table 4.4-1 Thrust block areas', loc: 'p415', rows: [['Fitting', '8 in', '12 in'], ['90° bend', '6.2 sf', '13.9 sf'], ['45° bend', '3.4 sf', '7.5 sf'], ['22.5° bend', '1.7 sf', '3.8 sf']] }];
+  }
+  geometry() {
+    // Placeholder drawing entities in feet; drawn sample of the 5,000
+    if (this._g) return this._g;
+    const E = []; let id = 1;
+    const add = (layer, kind, pts, text) => E.push({ id: 'E' + String(id++).padStart(4, '0'), layer, kind, pts, text: text || '' });
+    for (let x = 0; x < 2400; x += 200) { add('C-ROAD', 'line', [[x, 570], [x + 200, 570]]); add('C-ROAD', 'line', [[x, 630], [x + 200, 630]]); }
+    for (let y = 0; y < 1300; y += 200) { add('C-ROAD', 'line', [[870, y], [870, Math.min(1300, y + 200)]]); add('C-ROAD', 'line', [[930, y], [930, Math.min(1300, y + 200)]]); }
+    add('C-PIPE-PROP', 'polyline', [[100, 650], [600, 650], [700, 662], [1300, 662], [1400, 650], [2300, 650]], '8" PVC C900 DR18');
+    add('C-PIPE-PROP', 'polyline', [[950, 662], [950, 900], [962, 1000], [962, 1250]], '12" PVC C900 DR18');
+    add('C-PIPE-EXIST', 'polyline', [[0, 540], [900, 540], [1000, 530], [2400, 530]], 'EX 6" CI');
+    for (let i = 0; i < 6; i++) { const x = 120 + i * 360; add('C-PROP-LINE', 'polyline', [[x, 700], [x + 300, 700], [x + 300, 1200], [x, 1200], [x, 700]]); add('C-PROP-LINE', 'polyline', [[x, 80], [x + 300, 80], [x + 300, 480], [x, 480], [x, 80]]); }
+    for (let c = 0; c < 6; c++) { const pts = []; for (let x = 0; x <= 2400; x += 120) pts.push([x, 120 + c * 210 + Math.round(40 * Math.sin((x + c * 300) / 260))]); add('C-TOPO', 'polyline', pts, 'EL ' + (412 + c * 2)); }
+    [[300, 670, 'STA 10+00'], [700, 680, 'STA 12+50 · 22.5° BEND'], [1100, 690, '8" PVC C900 DR18'], [1500, 680, 'GV 8"'], [2000, 670, 'HYD ASSY'], [980, 1100, '12" PVC'], [500, 520, 'EX 6" CI'], [1600, 600, 'ROAD A'], [960, 300, 'ROAD B'], [2200, 760, 'MATCHLINE SEE C-102']].forEach(([x, y, t]) => add('C-ANNO', 'text', [[x, y]], t));
+    this._g = E;
+    return E;
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const D = this.docs(), doc = D[s.doc];
+    const prCls = { governing: 'bdg b-ac', current: 'bdg b-gr', superseded: 'bdg b-or', unknown: 'bdg b-mu' };
+    const isDrawing = s.doc === 'drawing';
+    const tabDefs = [['pages', 'Pages', doc.nPages.toLocaleString('en-US'), false], ['tables', 'Tables', doc.nTables, false], ['geo', 'Geometry', isDrawing ? '5,000' : '—', !isDrawing], ['recs', 'Records citing it', doc.nRecs, false]];
+    const tabs = tabDefs.map(([id, label, n, off]) => ({ label, n, off, tip: off ? 'Drawings only' : '', cls: off ? 'st2 st2Off' : s.tab === id ? 'st2 st2On' : 'st2', pick: () => { if (!off) this.setState({ tab: id }); } }));
+    const docChips = Object.keys(D).filter(k => k !== s.doc).map(k => ({ label: D[k].title, cls: 'chip', pick: () => this.setState({ doc: k, tab: k === 'drawing' ? 'geo' : (s.tab === 'geo' ? 'pages' : s.tab), tbl: 0 }) }));
+    // Pages with find-in-document highlights; each page clipped to 6 lines until expanded
+    const fq = s.fq.trim().toLowerCase();
+    let total = 0;
+    const nWin = s.doc === 'standard' ? 11 : s.doc === 'workbook' ? 6 : 1;
+    const pages = Array.from({ length: nWin }, (_, k) => {
+      const pg = this.pageText(s.doc, k);
+      const open = !!s.open[s.doc + k];
+      let hits = 0;
+      const split = t => { if (!fq) return [{ t, cls: '' }]; const out = []; const low = t.toLowerCase(); let from = 0, at; while ((at = low.indexOf(fq, from)) >= 0) { if (at > from) out.push({ t: t.slice(from, at), cls: '' }); out.push({ t: t.slice(at, at + fq.length), cls: total + hits === 0 ? 'hitOn' : 'hit' }); hits++; from = at + fq.length; } if (from < t.length) out.push({ t: t.slice(from), cls: '' }); return out; };
+      const lines = (open ? pg.lines : pg.lines.slice(0, 6)).map(t => ({ parts: split(t) }));
+      pg.lines.slice(lines.length).forEach(t => { const low = t.toLowerCase(); if (fq) hits += low.split(fq).length - 1; });
+      total += hits;
+      const chars = pg.lines.join('\n').length;
+      return { loc: pg.loc, heading: pg.heading, lines, hits, hasHits: hits > 0, chars: chars.toLocaleString('en-US') + ' ch', clipped: pg.lines.length > 6,
+        shown: open || pg.lines.length <= 6 ? pg.lines.length + ' lines' : '6 of ' + pg.lines.length + ' lines', toggleLabel: open ? 'Clip' : 'Expand',
+        toggle: () => this.setState({ open: { ...s.open, [s.doc + k]: !open } }) };
+    });
+    // Tables
+    const T = this.tables(s.doc);
+    const ti = Math.min(s.tbl, Math.max(0, T.length - 1));
+    const t = T[ti];
+    const tbl = t ? (() => {
+      const ncol = t.rows[0].length;
+      const cells = [];
+      t.rows.forEach((r, ri) => { for (let c = 0; c < ncol; c++) { const fx = c === ncol - 1 && r.length > ncol ? r[ncol] : ''; cells.push({ v: r[c], tip: fx ? 'formula ' + fx : '', cls: fx ? 'fx' : '', al: /^[\d,.\-–]+( in| sf)?$/.test(r[c]) && ri > 0 ? 'right' : 'left', fw: ri === 0 ? 600 : 400, bg: ri === 0 ? 'var(--bg)' : 'transparent' }); } });
+      return { name: t.name, loc: t.loc, dims: (t.rows.length - 1) + ' rows × ' + ncol + ' cols', cols: 'repeat(' + ncol + ', minmax(110px, 1fr))', cells, hasFx: t.rows.some(r => r.length > ncol) };
+    })() : { name: 'No tables found', loc: '', dims: '', cols: '1fr', cells: [], hasFx: false };
+    const tblList = T.map((x, k) => ({ name: x.name, loc: x.loc, dims: (x.rows.length - 1) + '×' + x.rows[0].length, bg: k === ti ? 'var(--acs)' : 'transparent', pick: () => this.setState({ tbl: k }) }));
+    // Geometry: layers, plot (sample) and entity list
+    const G = this.geometry();
+    const LC = { 'C-PIPE-PROP': 'var(--ac)', 'C-PIPE-EXIST': 'var(--mu)', 'C-ROAD': 'var(--fa)', 'C-PROP-LINE': 'var(--pu)', 'C-TOPO': 'var(--te)', 'C-ANNO': 'var(--or)' };
+    const counts = { 'C-PIPE-PROP': [420, 96, 140], 'C-PIPE-EXIST': [610, 120, 88], 'C-ROAD': [1240, 210, 64], 'C-PROP-LINE': [380, 44, 22], 'C-TOPO': [0, 1210, 96], 'C-ANNO': [0, 0, 460] };
+    const layers = Object.keys(LC).map(name => { const on = !s.off[name]; return { name, c: LC[name], on, op: on ? 1 : 0.45, box: on ? LC[name] : 'transparent', counts: counts[name].map(n => n.toLocaleString('en-US')).join(' · '), toggle: () => this.setState({ off: { ...s.off, [name]: on } }) }; });
+    const sc = Math.min(820 / 2400, 400 / 1300);
+    const X = x => x * sc, Y = y => 400 - y * sc;
+    const segs = [], pts = [];
+    G.filter(e => !s.off[e.layer]).forEach(e => {
+      const hover = () => this.setState({ hov: e.id }), pick = () => this.setState({ sel: e.id });
+      const op = s.sel && s.sel !== e.id ? 0.55 : 1;
+      if (e.kind === 'text') pts.push({ x: X(e.pts[0][0]).toFixed(1), y: Y(e.pts[0][1]).toFixed(1), c: LC[e.layer], hover, pick });
+      else for (let i = 0; i < e.pts.length - 1; i++) { const [x1, y1] = e.pts[i], [x2, y2] = e.pts[i + 1]; const dx = X(x2) - X(x1), dy = Y(y2) - Y(y1); segs.push({ x: X(x1).toFixed(1), y: Y(y1).toFixed(1), w: Math.hypot(dx, dy).toFixed(1), a: (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2), c: e.id === s.sel ? 'var(--rd)' : LC[e.layer], op, hover, pick }); }
+    });
+    const fmtPt = p => '(' + p[0].toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ', ' + p[1].toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ')';
+    const coords = e => e.kind === 'line' ? fmtPt(e.pts[0]) + ' → ' + fmtPt(e.pts[1]) : e.kind === 'text' ? 'at ' + fmtPt(e.pts[0]) : e.pts.length + ' vertices · ' + fmtPt(e.pts[0]) + ' → ' + fmtPt(e.pts[e.pts.length - 1]);
+    const h = G.find(e => e.id === (s.hov || s.sel));
+    const entAll = G.filter(e => !s.off[e.layer] && (s.kind === 'all' || e.kind === s.kind));
+    const ents = entAll.slice(0, 12).map(e => ({ id: e.id, layer: e.layer, kind: e.kind, coords: coords(e), text: e.text || '—', bg: e.id === s.sel ? 'var(--acs)' : 'transparent' }));
+    const kindChips = ['all', 'line', 'polyline', 'text'].map(k => ({ label: k === 'all' ? 'All kinds' : k, cls: s.kind === k ? 'chip chipOn' : 'chip', pick: () => this.setState({ kind: k }) }));
+    // Records citing this document
+    const R = { standard: [['R01', 'requirement', 'Minimum cover 30 in under roads', 'p412', true], ['R02', 'requirement', 'Minimum cover 36 in in open areas', 'p413', true], ['R03', 'requirement', 'Pipe class at least C900 DR18', 'p408', true], ['R05', 'requirement', 'Thrust blocks at every bend over 22.5°', 'p415', true], ['P01', 'precedence', 'Rev 3 governs over Rev 2', 'p1', true]],
+      drawing: [['F01', 'fact', '8 in proposed main 1,240 LF', 'model', true], ['F02', 'fact', '12 in proposed main 610 LF', 'model', true], ['F03', 'fact', 'Three 22.5° bends on proposed main', 'model', true]],
+      workbook: [['F05', 'fact', 'Rate P-08 is $74.50 per LF', 'sheet Rates', true], ['C01', 'calculation', 'Pipe cost 8 in = 1,240 × 74.50', 'sheet Rates', true]] }[s.doc];
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      doc: { ...doc, prCls: prCls[doc.pr] }, docChips, tabs,
+      tabPages: s.tab === 'pages', tabTables: s.tab === 'tables', tabGeo: s.tab === 'geo', tabRecs: s.tab === 'recs',
+      fq: s.fq, onFq: e => this.setState({ fq: e.target.value }),
+      findText: fq ? (total ? '1 of ' + total + (s.doc === 'standard' ? ' on these pages · 214 in document' : '') : 'no matches') : '',
+      pageWindow: s.doc === 'standard' ? 'showing p405–p415 of 1,712 · scroll loads more' : nWin + ' of ' + doc.nPages,
+      pages, tbl, tblList, layers, segs, pts, kindChips, ents,
+      entInfo: '1–' + ents.length + ' of ' + (s.kind === 'all' ? '5,000' : entAll.length + ' drawn') + ' · layers on: ' + layers.filter(l => l.on).length + ' of 6',
+      hovText: h ? h.id + ' · ' + h.layer + ' · ' + h.kind + '\n' + coords(h) + (h.text ? '\n“' + h.text + '”' : '') : 'Hover an entity for its coordinates and text',
+      hovC: h ? 'var(--tx)' : 'var(--fa)',
+      recs: R.map(([id, kind, wording, page, ok]) => ({ id, kind, wording, page, q: ok ? 'passed' : 'failed', qc: ok ? 'bdg b-gr' : 'bdg b-rd' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

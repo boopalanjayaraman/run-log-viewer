@@ -13,7 +13,8 @@ import os
 import re
 
 from entities import Call, CallComparison, CallNumbers, DiffLine, MessagePair, Run, TextDiff
-from messages import approx_tokens, message_text, message_titles, request_messages, request_text
+from messages import (approx_tokens, message_text, message_thinking, message_titles, request_messages,
+                      request_text)
 
 WORD = re.compile(r"\w+|\s+|[^\w\s]")
 WORD_DIFF_MAX_TOKENS = 4000
@@ -89,6 +90,13 @@ def add_piece(pieces: list[list], changed: bool, text: str) -> None:
     pieces.append([changed, text])
 
 
+def comparable_text(message: dict) -> str:
+  """A message's text, with the thinking it carries back first, so a change in either shows."""
+  thinking = message_thinking(message)
+  text = message_text(message)
+  return f"[thinking]\n{thinking}\n[text]\n{text}" if thinking else text
+
+
 def numbers_of(run: Run, call: Call) -> CallNumbers:
   share = call.cached_tokens / call.input_tokens if call.input_tokens else None
   return CallNumbers(run_id=run.header.run_id, seq=call.seq, purpose=call.purpose, input_tokens=call.input_tokens,
@@ -108,7 +116,7 @@ def compare_calls(run_a: Run, call_a: Call, run_b: Run, call_b: Call) -> CallCom
     return result
   shared = len(os.path.commonprefix([request_text(messages_a), request_text(messages_b)]))
   result.shared_opening_chars = shared
-  result.shared_opening_tokens_approx = approx_tokens(shared)
+  result.shared_opening_tokens_approx = approx_tokens(shared, run_b.chars_per_token)
   result.tools_same = run_a.tool_lists.get(call_a.tools_id) == run_b.tool_lists.get(call_b.tools_id)
 
   # 3. Messages one to one: identical ones marked same, the others diffed.
@@ -116,7 +124,7 @@ def compare_calls(run_a: Run, call_a: Call, run_b: Run, call_b: Call) -> CallCom
   for n in range(max(len(messages_a), len(messages_b))):
     left = messages_a[n] if n < len(messages_a) else None
     right = messages_b[n] if n < len(messages_b) else None
-    text_a, text_b = message_text(left or {}), message_text(right or {})
+    text_a, text_b = comparable_text(left or {}), comparable_text(right or {})
     pair = MessagePair(index=n + 1, state="same", role_a=(left or {}).get("role"), role_b=(right or {}).get("role"),
                        title_a=titles_a[n] if left else "", title_b=titles_b[n] if right else "",
                        chars=max(len(text_a), len(text_b)), diff=None)

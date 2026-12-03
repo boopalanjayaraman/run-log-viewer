@@ -129,7 +129,10 @@ def call_markdown(run: Run, call: Call) -> str:
     out += [f"## Request: {len(detail.messages)} messages{checked}", ""]
     for m in detail.messages:
       full = f", full result {m.full_chars:,} chars" if m.full_chars else ""
-      out += [f"### {m.index} · {m.title} · {m.chars:,} chars (≈{m.approx_tokens:,} tokens{full})", "", block(m.text), ""]
+      out += [f"### {m.index} · {m.title} · {m.chars:,} chars (≈{m.approx_tokens:,} tokens{full})", ""]
+      if m.thinking:
+        out += ["Thinking sent back:", "", block(m.thinking), "", "Text:", ""]
+      out += [block(m.text), ""]
     if detail.tools_offered:
       out += [f"### Tools offered ({len(detail.tools_offered)})", "", block(json.dumps(detail.tools_offered, indent=2)), ""]
 

@@ -10,6 +10,7 @@ Decisions:
 import dataclasses
 import json
 import os
+import re
 import urllib.parse
 from http.server import BaseHTTPRequestHandler
 from typing import Any, Callable
@@ -19,6 +20,13 @@ from compare import compare_calls, diff_texts
 from export import export_call, export_run
 from flags import DEFAULTS
 from log_file import log_file_info
+from memory_db import browse, list_tables, run_query
+from memory_documents import citing_records, document_detail, document_tables, documents, find_in_document, geometry
+from memory_documents import pages
+from memory_records import record_detail, records
+from plan_view import plan_data
+from run_data import memory_path, run_data_info
+from run_files import file_tree, preview, read_bytes
 from run_finder import RunFinder
 from run_view import run_page
 
@@ -47,7 +55,14 @@ class Handler(BaseHTTPRequestHandler):
     routes: dict[str, Callable] = {
         "/api/runs": self.runs, "/api/run": self.run, "/api/call": self.call, "/api/text": self.text,
         "/api/search": self.search, "/api/compare-calls": self.compare, "/api/log-file": self.log_file,
-        "/api/export": self.export}
+        "/api/export": self.export, "/api/run-data": self.run_data, "/api/plan": self.plan,
+        "/api/memory/tables": self.memory_tables, "/api/memory/table": self.memory_table,
+        "/api/memory/documents": self.memory_documents, "/api/memory/document": self.memory_document,
+        "/api/memory/pages": self.memory_pages, "/api/memory/find": self.memory_find,
+        "/api/memory/doc-tables": self.memory_doc_tables, "/api/memory/geometry": self.memory_geometry,
+        "/api/memory/citing": self.memory_citing, "/api/memory/records": self.memory_records,
+        "/api/memory/record": self.memory_record, "/api/files": self.files, "/api/file": self.file,
+        "/api/file-raw": self.file_raw}
     if url.path in routes:
       self.answer(routes[url.path], query)
     else:
@@ -57,7 +72,8 @@ class Handler(BaseHTTPRequestHandler):
     url = urllib.parse.urlparse(self.path)
     query = {k: v[0] for k, v in urllib.parse.parse_qs(url.query).items()}
     body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
-    routes: dict[str, Callable] = {"/api/diff": self.diff, "/api/open": self.open_file, "/api/folder": self.folder}
+    routes: dict[str, Callable] = {"/api/diff": self.diff, "/api/open": self.open_file, "/api/folder": self.folder,
+                                   "/api/memory/query": self.memory_query}
     if url.path in routes:
       self.answer(lambda q: routes[url.path](q, body), query)
     else:
@@ -127,7 +143,80 @@ class Handler(BaseHTTPRequestHandler):
             "preview": file.text[:PREVIEW_CHARS], "clipped": len(file.text) > PREVIEW_CHARS,
             "matches_sent": file.matches_sent}
 
+  # ------------------------------------------------------------------------------------------ run data
+  def run_data(self, query):
+    return run_data_info(self.get_run(query))
+
+  def plan(self, query):
+    run = self.get_run(query)
+    return plan_data(run, memory_path(run))
+
+  def memory_tables(self, query):
+    return list_tables(self.get_memory(query))
+
+  def memory_table(self, query):
+    """A page of a table: sort, column filters ("f.<column>"), search."""
+    filters = {k[2:]: v for k, v in query.items() if k.startswith("f.")}
+    return browse(self.get_memory(query), query["table"], int(query.get("offset", 0)), int(query.get("limit", 50)),
+                  query.get("sort", ""), query.get("desc") == "1", filters, query.get("search", ""))
+
+  def memory_query(self, query, body):
+    asked = json.loads(body)
+    return run_query(self.get_memory(query), asked.get("sql", ""), int(asked.get("offset", 0)),
+                     int(asked.get("limit", 50)))
+
+  def memory_documents(self, query):
+    return documents(self.get_memory(query))
+
+  def memory_document(self, query):
+    return document_detail(self.get_memory(query), int(query["doc"]))
+
+  def memory_pages(self, query):
+    return pages(self.get_memory(query), int(query["doc"]), int(query.get("offset", 0)), int(query.get("limit", 20)))
+
+  def memory_find(self, query):
+    return find_in_document(self.get_memory(query), int(query["doc"]), query.get("q", ""))
+
+  def memory_doc_tables(self, query):
+    return document_tables(self.get_memory(query), int(query["doc"]))
+
+  def memory_geometry(self, query):
+    return geometry(self.get_memory(query), int(query["doc"]))
+
+  def memory_citing(self, query):
+    return citing_records(self.get_memory(query), query["path"])
+
+  def memory_records(self, query):
+    return records(self.get_memory(query))
+
+  def memory_record(self, query):
+    version = int(query["v"]) if query.get("v") else None
+    return record_detail(self.get_memory(query), query["rid"], version)
+
+  def files(self, query):
+    return file_tree(self.get_folder(query))
+
+  def file(self, query):
+    return preview(self.get_folder(query), query["path"])
+
+  def file_raw(self, query):
+    """A file of the run folder, byte for byte."""
+    name = query["path"].rsplit("!", 1)[-1].rsplit("/", 1)[-1]
+    return self.download_bytes(read_bytes(self.get_folder(query), query["path"]), name)
+
   # ------------------------------------------------------------------------------------------ helpers
+  def get_memory(self, query):
+    path = memory_path(self.get_run(query))
+    if not path:
+      raise KeyError("this run has no memory copy next to its log")
+    return path
+
+  def get_folder(self, query):
+    folder = self.get_run(query).run_folder
+    if not folder:
+      raise KeyError("this run has no folder (a file opened on its own)")
+    return folder
+
   def get_run(self, query):
     run = self.finder.run(query["id"])
     if run is None:
@@ -145,10 +234,14 @@ class Handler(BaseHTTPRequestHandler):
     return self.reply(200, json.dumps(plain(data), default=plain), "application/json")
 
   def download(self, text, name):
-    body = text.encode("utf-8", "surrogatepass")
+    return self.download_bytes(text.encode("utf-8", "surrogatepass"), name)
+
+  def download_bytes(self, body, name):
+    # The file name in the header: letters, digits, dots and dashes only (headers carry Latin-1 only).
+    safe_name = re.sub(r"[^\w.\-]+", "_", name, flags=re.ASCII) or "download"
     self.send_response(200)
     self.send_header("Content-Type", "application/octet-stream")
-    self.send_header("Content-Disposition", f'attachment; filename="{name}"')
+    self.send_header("Content-Disposition", f'attachment; filename="{safe_name}"')
     self.send_header("Content-Length", str(len(body)))
     self.end_headers()
     self.wfile.write(body)

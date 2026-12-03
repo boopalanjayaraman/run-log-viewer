@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory: activity</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.kt{font:inherit;font-weight:500;color:var(--mu);background:transparent;border:0;border-bottom:2px solid transparent;height:38px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.kt:hover{color:var(--tx)}
+.ktOn{color:var(--tx);border-bottom-color:var(--tx)}
+.ar{display:grid;grid-template-columns:50px 60px 130px minmax(260px,1fr) 84px 84px minmax(180px,.5fr);gap:12px;align-items:start;padding:7px 14px;border-bottom:1px solid var(--ln);font-size:12px}
+.er{display:grid;grid-template-columns:60px 130px minmax(280px,1.2fr) 96px minmax(240px,1fr);gap:12px;align-items:start;padding:8px 14px;border-bottom:1px solid var(--ln);font-size:12px}
+.ar:hover,.er:hover{background:var(--sk)}
+.xb{font:inherit;font-size:11px;border:0;background:transparent;color:var(--ac);cursor:pointer;padding:0}
+.pg{font:inherit;font-size:12px;min-width:28px;height:26px;border:1px solid var(--ln2);border-radius:5px;background:var(--pn);color:var(--tx);cursor:pointer}
+.pgOn{background:var(--tx);color:var(--pn);border-color:var(--tx)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2 tab2On" aria-current="page">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+    <section class="panel" style="padding: 0 16px; display: flex; align-items: center; gap: 20px">
+      <button class="{{tA}}" onClick="{{goA}}">Actions <span class="cnt">160</span></button>
+      <button class="{{tE}}" onClick="{{goE}}">Errors <span class="cnt" style="background: var(--rds); color: var(--rd)">{{openN}} open</span> <span class="cnt">44</span></button>
+      <div style="flex: 1"></div>
+      <span style="font-size: 12px; color: var(--mu)">from tables <span class="m">actions</span> and <span class="m">errors</span> · <a href="TableBrowser.dc.html">open as table</a></span>
+    </section>
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+      <span class="lbl" style="margin-right: 4px">Tool</span>
+      <sc-for list="{{toolChips}}" as="c" hint-placeholder-count="8"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for>
+      <span style="width: 1px; height: 18px; background: var(--ln2); margin: 0 4px"></span>
+      <span class="lbl" style="margin-right: 4px">{{stLabel}}</span>
+      <sc-for list="{{stChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); width: 260px; color: var(--fa)">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+        <input aria-label="Search inputs and messages" placeholder="Search inputs and messages" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      </label>
+    </div>
+
+    <sc-if value="{{isA}}" hint-placeholder-val="{{ true }}">
+      <section class="panel" style="overflow: hidden">
+        <div style="overflow-x: auto"><div style="min-width: 1100px">
+          <div class="ar lbl" style="background: var(--bg)"><span>#</span><span>Step</span><span>Tool</span><span>Inputs</span><span>Outcome</span><span style="text-align: right">Duration</span><span>Saved result</span></div>
+          <sc-for list="{{acts}}" as="a" hint-placeholder-count="14">
+            <div class="ar">
+              <span class="m" style="color: var(--fa)">{{a.id}}</span>
+              <a href="Calls.dc.html" class="m">#{{a.step}}</a>
+              <span class="m" style="font-weight: 500">{{a.tool}}</span>
+              <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <span style="display: flex; gap: 8px; align-items: baseline; min-width: 0"><span class="m" style="color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.peek}}</span><button class="xb" onClick="{{a.toggle}}">{{a.tl}}</button></span>
+                <sc-if value="{{a.open}}" hint-placeholder-val="{{ false }}"><div class="code" style="padding: 6px 10px; white-space: pre; overflow-x: auto; line-height: 1.5">{{a.json}}</div></sc-if>
+              </span>
+              <span class="{{a.oc}}" style="width: fit-content">{{a.outcome}}</span>
+              <span class="m" style="text-align: right">{{a.dur}}</span>
+              <span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-if value="{{a.hasRes}}" hint-placeholder-val="{{ true }}"><a href="Files.dc.html" class="m">{{a.res}}</a></sc-if><sc-if value="{{a.noRes}}" hint-placeholder-val="{{ false }}"><span style="color: var(--fa)">—</span></sc-if></span>
+            </div>
+          </sc-for>
+          <sc-if value="{{noA}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: var(--mu)">No actions match.</div></sc-if>
+        </div></div>
+        <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--ln); background: var(--bg); font-size: 12px; color: var(--mu)">
+          <span>rows <span class="m">{{from}}–{{to}}</span> of <span class="m">{{matched}}</span> · total time <span class="m">{{totalTime}}</span></span><div style="flex: 1"></div>
+          <sc-for list="{{pages}}" as="p" hint-placeholder-count="4"><button class="{{p.cls}}" onClick="{{p.go}}">{{p.n}}</button></sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isE}}" hint-placeholder-val="{{ false }}">
+      <section class="panel" style="overflow: hidden">
+        <div style="overflow-x: auto"><div style="min-width: 1000px">
+          <div class="er lbl" style="background: var(--bg)"><span>Step</span><span>Tool</span><span>Message</span><span>Status</span><span>How it was resolved</span></div>
+          <sc-for list="{{errs}}" as="e" hint-placeholder-count="12">
+            <div class="er" style="background: {{e.bg}}">
+              <a href="Calls.dc.html" class="m">#{{e.step}}</a>
+              <span class="m" style="font-weight: 500">{{e.tool}}</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="white-space: {{e.ws}}; overflow: hidden; text-overflow: ellipsis">{{e.msg}}</span><button class="xb" onClick="{{e.toggle}}" style="width: fit-content">{{e.tl}}</button></span>
+              <span class="{{e.sc}}" style="width: fit-content">{{e.status}}</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; color: {{e.rc}}"><span>{{e.res}}</span><sc-if value="{{e.hasFix}}" hint-placeholder-val="{{ false }}"><a href="Calls.dc.html" class="m" style="font-size: 11px">resolved at step #{{e.fixStep}}</a></sc-if></span>
+            </div>
+          </sc-for>
+          <sc-if value="{{noE}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: var(--mu)">No errors match.</div></sc-if>
+        </div></div>
+        <div style="display: flex; gap: 16px; padding: 8px 12px; border-top: 1px solid var(--ln); background: var(--bg); font-size: 12px; color: var(--mu)"><span><span class="m">{{eShown}}</span> of <span class="m">44</span> · open first</span></div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'actions', tool: 'all', st: 'all', q: '', open: {}, page: 0, dark: null };
+  }
+  actions() {
+    // Same placeholder actions as the table browser
+    if (this._a) return this._a;
+    const tools = ['search_docs', 'read_document', 'read_table', 'query_geometry', 'run_script', 'record', 'write_file'];
+    this._a = Array.from({ length: 160 }, (_, k) => {
+      const tool = tools[(k * 5 + (k % 3)) % tools.length];
+      const inputs = tool === 'search_docs' ? { query: ['minimum cover', 'pipe class', 'C900 DR18', 'unit rates'][k % 4], doc: 'Design Standard Rev 3', limit: 20 }
+        : tool === 'read_document' ? { doc: ['Design Standard Rev 3', 'Spec Section 33 05 00', 'Geotech Report GT-04'][k % 3], pages: (400 + k % 30) + '-' + (402 + k % 30) }
+        : tool === 'read_table' ? { doc: 'Cost Data 2026.xlsx', sheet: 'Rates', rows: '2-140' }
+        : tool === 'query_geometry' ? { doc: 'Site Plan C-101 (DXF)', layer: 'C-PIPE-PROP', kinds: ['line', 'polyline'] }
+        : tool === 'run_script' ? { script: ['measure_lengths.py', 'price.py'][k % 2], args: ['--units', 'ft'] }
+        : tool === 'record' ? { kind: 'requirement', id: 'R0' + (1 + k % 8), fields: { value: 30, unit: 'in', applies_to: 'under roads' } }
+        : { path: 'outputs/quantities.csv', bytes: 4120 + k };
+      const outcome = k % 11 === 3 ? 'error' : k % 17 === 5 ? 'partial' : 'ok';
+      return { id: k + 1, step: 4 + Math.floor(k * 59 / 160), tool, inputs, outcome, ms: 120 + (k * 397) % 9000,
+        res: tool === 'write_file' ? 'outputs/quantities.csv' : ['read_document', 'search_docs', 'read_table'].includes(tool) ? 'results/a' + String(k + 1).padStart(4, '0') + '.json' : null };
+    });
+    return this._a;
+  }
+  errors() {
+    // 44 placeholder errors; 6 still open at run end
+    const M = [
+      ['read_document', 'Page range 1690-1712 exceeds the 20-page limit for one call.', 'Split into two reads of 20 and 3 pages.'],
+      ['run_script', 'measure_lengths.py: KeyError \'C-PIPE-PROP\' (layer name has a trailing space in the DXF).', 'Script strips layer names before matching.'],
+      ['read_table', 'Sheet "Rates " not found; sheets are Rates, Labor, Equipment, Materials, Escalation, Notes.', 'Read sheet "Rates".'],
+      ['record', 'Quote check failed: quote not found on p414.', 'New version cites p408 (fix item F01).'],
+      ['query_geometry', 'Timed out after 30 s on layer C-TOPO (1,306 entities).', 'Query limited to C-PIPE-PROP.'],
+      ['read_document', 'Model B-200.ifc: no converter for .ifc.', null],
+      ['write_file', 'outputs/costs.xlsx is open in another process.', 'Retried after 2 s.'],
+      ['search_docs', 'No results for "C900 DR 18"; nearest term "C900 DR18".', 'Searched again with "C900 DR18".']
+    ];
+    return Array.from({ length: 44 }, (_, k) => {
+      const [tool, msg, fix] = M[k % M.length];
+      const open = fix === null || k >= 38;
+      return { step: 5 + Math.floor(k * 57 / 44), tool, msg, open, res: open ? (fix === null ? 'No converter available; recorded as finding N03.' : 'Not resolved before the run ended.') : fix, fixStep: open ? null : 6 + Math.floor(k * 57 / 44) };
+    }).sort((a, b) => (b.open - a.open) || a.step - b.step);
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const A = this.actions(), E = this.errors();
+    const isA = s.tab === 'actions';
+    const q = s.q.trim().toLowerCase();
+    const src = isA ? A : E;
+    const stOf = x => isA ? x.outcome : (x.open ? 'open' : 'resolved');
+    const pass = (x, skip) => (skip === 'tool' || s.tool === 'all' || x.tool === s.tool) && (skip === 'st' || s.st === 'all' || stOf(x) === s.st) && (!q || (isA ? JSON.stringify(x.inputs) : x.msg + ' ' + x.res).toLowerCase().includes(q));
+    const chip = (key, v, label, n) => ({ label, n, cls: s[key] === v ? 'chip chipOn' : 'chip', pick: () => this.setState({ [key]: v, page: 0 }) });
+    const tools = ['all', 'search_docs', 'read_document', 'read_table', 'query_geometry', 'run_script', 'record', 'write_file'];
+    const toolChips = tools.map(t => chip('tool', t, t === 'all' ? 'All' : t, src.filter(x => pass(x, 'tool') && (t === 'all' || x.tool === t)).length));
+    const sts = isA ? ['all', 'ok', 'partial', 'error'] : ['all', 'open', 'resolved'];
+    const stChips = sts.map(v => chip('st', v, v === 'all' ? 'All' : v, src.filter(x => pass(x, 'st') && (v === 'all' || stOf(x) === v)).length));
+    const list = src.filter(x => pass(x));
+    const pages = Math.max(1, Math.ceil(list.length / 50)), page = Math.min(s.page, pages - 1);
+    const oc = { ok: 'bdg b-gr', partial: 'bdg b-or', error: 'bdg b-rd' };
+    const acts = isA ? list.slice(page * 50, page * 50 + 50).map(a => {
+      const open = !!s.open['a' + a.id];
+      return { id: a.id, step: a.step, tool: a.tool, peek: JSON.stringify(a.inputs), json: JSON.stringify(a.inputs, null, 2), open, tl: open ? 'clip' : 'expand',
+        toggle: () => this.setState({ open: { ...s.open, ['a' + a.id]: !open } }), outcome: a.outcome, oc: oc[a.outcome],
+        dur: (a.ms / 1000).toFixed(2) + 's', res: a.res || '', hasRes: !!a.res, noRes: !a.res };
+    }) : [];
+    const errs = !isA ? list.map((e, k) => {
+      const open = !!s.open['e' + k];
+      return { step: e.step, tool: e.tool, msg: e.msg, ws: open ? 'normal' : 'nowrap', tl: e.msg.length > 70 ? (open ? 'clip' : 'expand') : '', toggle: () => this.setState({ open: { ...s.open, ['e' + k]: !open } }),
+        status: e.open ? 'open' : 'resolved', sc: e.open ? 'bdg b-rd' : 'bdg b-gr', bg: e.open ? 'var(--rds)' : 'transparent', res: e.res, rc: e.open ? 'var(--rd)' : 'var(--mu)', hasFix: !!e.fixStep, fixStep: e.fixStep };
+    }) : [];
+    const kt = k => s.tab === k ? 'kt ktOn' : 'kt';
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      tA: kt('actions'), tE: kt('errors'), goA: () => this.setState({ tab: 'actions', st: 'all', page: 0 }), goE: () => this.setState({ tab: 'errors', st: 'all', page: 0 }),
+      isA, isE: !isA, openN: E.filter(e => e.open).length,
+      toolChips, stChips, stLabel: isA ? 'Outcome' : 'Status',
+      q: s.q, onQ: e => this.setState({ q: e.target.value, page: 0 }),
+      acts, noA: isA && acts.length === 0, errs, noE: !isA && errs.length === 0, eShown: errs.length,
+      from: list.length ? page * 50 + 1 : 0, to: Math.min(list.length, page * 50 + 50), matched: list.length,
+      totalTime: (list.reduce((a, x) => a + (x.ms || 0), 0) / 60000).toFixed(1) + ' min',
+      pages: Array.from({ length: pages }, (_, k) => ({ n: k + 1, cls: k === page ? 'pg pgOn' : 'pg', go: () => this.setState({ page: k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

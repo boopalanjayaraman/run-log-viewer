@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory: records</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.kt{font:inherit;font-weight:500;color:var(--mu);background:transparent;border:0;border-bottom:2px solid transparent;height:38px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.kt:hover{color:var(--tx)}
+.ktOn{color:var(--tx);border-bottom-color:var(--tx)}
+.rr{display:grid;grid-template-columns:56px minmax(200px,1.1fr) 70px 92px minmax(200px,.9fr) minmax(220px,1.1fr) 96px;gap:12px;align-items:start;padding:9px 14px;border-bottom:1px solid var(--ln);font-size:12.5px}
+.rr:hover{background:var(--sk)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2 tab2On" aria-current="page">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+    <section class="panel" style="padding: 0 16px">
+      <div style="display: flex; gap: 20px; flex-wrap: wrap">
+        <sc-for list="{{kinds}}" as="k" hint-placeholder-count="7"><button class="{{k.cls}}" onClick="{{k.pick}}" aria-pressed="{{k.on}}">{{k.label}} <span class="cnt" style="background: {{k.nbg}}; color: {{k.nc}}">{{k.n}}</span></button></sc-for>
+      </div>
+    </section>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+      <span class="lbl">Work item</span>
+      <sc-for list="{{wiChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+      <span style="width: 1px; height: 18px; background: var(--ln2)"></span>
+      <span class="lbl">Quote check</span>
+      <sc-for list="{{qcChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" onClick="{{c.pick}}">{{c.label}} <span class="m">{{c.n}}</span></button></sc-for>
+      <span style="width: 1px; height: 18px; background: var(--ln2)"></span>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)">Status
+        <select class="fld" value="{{status}}" onChange="{{onStatus}}" style="font-size: 12px; height: 28px"><option value="all">All</option><option value="current">current</option><option value="revised">revised</option><option value="withdrawn">withdrawn</option></select>
+      </label>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--pn); width: 260px; color: var(--fa)">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+        <input aria-label="Search wording and quote" placeholder="Search wording and quote" value="{{q}}" onInput="{{onQ}}" style="border: 0; outline: none; background: transparent; flex: 1; min-width: 0">
+      </label>
+    </div>
+
+    <section class="panel" style="overflow: hidden">
+      <div style="overflow-x: auto"><div style="min-width: 1180px">
+        <div class="rr" style="background: var(--bg); padding-top: 7px; padding-bottom: 7px">
+          <span class="lbl">ID</span><span class="lbl">Wording</span><span class="lbl">Work item</span><span class="lbl">Status</span><span class="lbl">Source</span><span class="lbl">Quote</span><span class="lbl">Quote check</span>
+        </div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+          <div class="rr">
+            <a href="RecordDetail.dc.html" class="m" style="font-weight: 600">{{r.id}}</a>
+            <a href="RecordDetail.dc.html" style="color: var(--tx)">{{r.wording}}</a>
+            <a href="Plan.dc.html" class="cp" style="width: fit-content">{{r.wi}}</a>
+            <span class="{{r.stCls}}" style="width: fit-content">{{r.status}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><a href="{{r.docHref}}" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.doc}}</a><span class="m" style="font-size: 11px; color: var(--mu)">{{r.page}} · {{r.clause}}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="color: var(--mu); white-space: {{r.ws}}; overflow: hidden; text-overflow: ellipsis">“{{r.quote}}”</span>
+              <button onClick="{{r.toggle}}" style="font: inherit; font-size: 11px; color: var(--ac); background: transparent; border: 0; padding: 0; width: fit-content; cursor: pointer">{{r.tl}}</button>
+            </span>
+            <span class="{{r.qcCls}}" style="width: fit-content">{{r.qc}}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: var(--mu)">No {{kindLabel}} match these filters.</div></sc-if>
+      </div></div>
+      <div style="display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--ln); background: var(--bg); font-size: 12px; color: var(--mu)">
+        <span><span class="m">{{shown}}</span> of <span class="m">{{inKind}}</span> {{kindLabel}}</span><span>25 records in all</span><div style="flex: 1"></div><button class="btn" style="height: 24px">Copy table</button>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kind: 'requirement', wi: 'all', qc: 'all', status: 'all', q: '', open: {}, dark: null };
+  }
+  records() {
+    // 25 placeholder records across kinds
+    const DS = 'Design Standard Rev 3', SP = 'Site Plan C-101 (DXF)', CD = 'Cost Data 2026.xlsx', GT = 'Geotech Report GT-04', AD = 'Addendum 2';
+    const r = (id, kind, wording, wi, status, doc, page, clause, quote, ok) => ({ id, kind, wording, wi, status, doc, page, clause, quote, ok });
+    return [
+      r('R01', 'requirement', 'Minimum cover 30 in under roads', 'W01', 'current', DS, 'p412', '4.3.1', 'Pipe shall be installed with a minimum cover of 30 inches measured from the top of pipe to finished grade under all roads and paved areas.', true),
+      r('R02', 'requirement', 'Minimum cover 36 in in open areas', 'W01', 'current', DS, 'p413', '4.3.2', 'In open areas, landscaped areas and easements, minimum cover shall be 36 inches unless frost depth requires more.', true),
+      r('R03', 'requirement', 'Pipe class at least C900 DR18', 'W01', 'revised', DS, 'p408', '4.2.3', 'All PVC water main shall be AWWA C900 DR18 or heavier.', true),
+      r('R04', 'requirement', 'Maximum velocity 10 ft/s in pressure pipe', 'W01', 'current', DS, 'p431', '5.1.4', 'Design velocity shall not exceed 10 feet per second at peak flow.', true),
+      r('R05', 'requirement', 'Thrust blocks at every bend over 22.5°', 'W01', 'current', DS, 'p415', '4.4.1', 'Concrete thrust blocks shall be provided at all bends greater than 22.5 degrees, tees and dead ends.', true),
+      r('R06', 'requirement', 'Valves at most 800 ft apart', 'W01', 'current', DS, 'p440', '5.3.2', 'Main line valves shall be spaced at no more than 800 feet.', true),
+      r('R07', 'requirement', 'Tracer wire on all non-metallic pipe', 'W01', 'current', 'Spec Section 33 05 00', 'p12', '2.4 A', 'Install tracer wire on all non-metallic pipe, continuous between valve boxes.', false),
+      r('R08', 'requirement', 'Hydrants at most 500 ft apart', 'W01', 'withdrawn', DS, 'p446', '5.5.1', 'Fire hydrants shall be spaced at intervals not exceeding 500 feet.', true),
+      r('F01', 'fact', '8 in proposed main: 1,240 LF', 'W02', 'current', SP, 'model', 'C-PIPE-PROP', '8" PVC C900 DR18 · 1,240 LF', true),
+      r('F02', 'fact', '12 in proposed main: 610 LF', 'W02', 'current', SP, 'model', 'C-PIPE-PROP', '12" PVC C900 DR18 · 610 LF', true),
+      r('F03', 'fact', 'Three 22.5° bends on the proposed main', 'W02', 'current', SP, 'model', 'C-ANNO', 'STA 12+50 · 22.5° BEND · THRUST BLOCK', true),
+      r('F04', 'fact', 'Frost depth 42 in', 'W02', 'current', GT, 'p38', '6.2', 'The design frost depth for the site is 42 inches.', true),
+      r('F05', 'fact', 'Rate P-08 is $74.50 per LF', 'W03', 'current', CD, 'sheet Rates', 'row 2', 'P-08 | 8 in PVC C900 DR18, installed | LF | 74.50', true),
+      r('N01', 'finding', 'Cover under Road A shown as 28 in at STA 12+50', 'W02', 'current', SP, 'model', 'C-ANNO', 'COVER 28" AT STA 12+50', true),
+      r('N02', 'finding', 'Rev 2 cover value (24 in) differs from Rev 3', 'W01', 'current', AD, 'p2', '1.3', 'Design Standard Rev 3 supersedes Rev 2 in its entirety.', true),
+      r('N03', 'finding', 'Model B-200.ifc could not be read', 'W02', 'current', 'Model B-200.ifc', '—', '—', '', false),
+      r('D01', 'decision', 'Use frost depth 42 in for open-area cover', 'W01', 'current', GT, 'p38', '6.2', 'The design frost depth for the site is 42 inches.', true),
+      r('D02', 'decision', 'Price 12 in main from P-12', 'W03', 'current', CD, 'sheet Rates', 'row 3', 'P-12 | 12 in PVC C900 DR18, installed | LF | 118.20', true),
+      r('C01', 'calculation', 'Pipe cost 8 in = 1,240 × 74.50 = 92,380.00', 'W03', 'current', CD, 'sheet Rates', 'E2', '=C2*D2 → 92,380.00', true),
+      r('C02', 'calculation', 'Pipe cost 12 in = 610 × 118.20 = 72,102.00', 'W03', 'current', CD, 'sheet Rates', 'E3', '=C3*D3 → 72,102.00', true),
+      r('W01', 'work_item', 'Extract cover and pipe-class requirements', 'W01', 'current', 'plan', 'Run end', '—', '', true),
+      r('W02', 'work_item', 'Measure proposed main lengths', 'W02', 'current', 'plan', 'Run end', '—', '', true),
+      r('W03', 'work_item', 'Price quantities and write the report', 'W03', 'current', 'plan', 'Run end', '—', '', true),
+      r('P01', 'precedence', 'Design Standard Rev 3 governs over Rev 2', 'W01', 'current', AD, 'p2', '1.3', 'Design Standard Rev 3 supersedes Rev 2 in its entirety for all work under this contract.', true),
+      r('P02', 'precedence', 'Cost Data 2026 governs over 2025', 'W03', 'current', 'Spec Section 33 05 00', 'p3', '1.6 B', 'Price the work from the owner’s 2026 unit cost data.', true)
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const all = this.records();
+    const K = [['requirement', 'Requirements'], ['fact', 'Facts'], ['finding', 'Findings'], ['decision', 'Decisions'], ['calculation', 'Calculations'], ['work_item', 'Work items'], ['precedence', 'Precedence']];
+    const kinds = K.map(([id, label]) => { const xs = all.filter(r => r.kind === id); const bad = xs.filter(r => !r.ok && r.quote).length; return { label, n: xs.length, on: s.kind === id, cls: s.kind === id ? 'kt ktOn' : 'kt', nbg: bad ? 'var(--rds)' : 'var(--sk)', nc: bad ? 'var(--rd)' : 'var(--mu)', pick: () => this.setState({ kind: id }) }; });
+    const inKind = all.filter(r => r.kind === s.kind);
+    const q = s.q.trim().toLowerCase();
+    const qcOf = r => !r.quote ? 'no quote' : r.ok ? 'passed' : 'failed';
+    const pass = (r, skip) => (skip === 'wi' || s.wi === 'all' || r.wi === s.wi) && (skip === 'qc' || s.qc === 'all' || qcOf(r) === s.qc) && (s.status === 'all' || r.status === s.status) && (!q || (r.wording + ' ' + r.quote).toLowerCase().includes(q));
+    const list = inKind.filter(r => pass(r));
+    const stCls = { current: 'bdg b-gr', revised: 'bdg b-ac', withdrawn: 'bdg b-mu' };
+    const rows = list.map(r => {
+      const open = !!s.open[r.id];
+      return { id: r.id, wording: r.wording, wi: r.wi, status: r.status, stCls: stCls[r.status], doc: r.doc, page: r.page, clause: r.clause,
+        docHref: r.doc.includes('DXF') ? 'DocumentGeometry.dc.html' : 'DocumentDetail.dc.html',
+        quote: r.quote || 'no quote recorded', ws: open ? 'normal' : 'nowrap', tl: r.quote && r.quote.length > 44 ? (open ? 'clip' : 'expand') : '',
+        toggle: () => this.setState({ open: { ...s.open, [r.id]: !open } }),
+        qc: qcOf(r), qcCls: !r.quote ? 'bdg b-mu' : r.ok ? 'bdg b-gr' : 'bdg b-rd' };
+    });
+    const chip = (key, v, label, n) => ({ label, n, cls: s[key] === v ? 'chip chipOn' : 'chip', pick: () => this.setState({ [key]: v }) });
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      kinds, rows, noRows: rows.length === 0, shown: rows.length, inKind: inKind.length, kindLabel: K.find(k => k[0] === s.kind)[1].toLowerCase(),
+      wiChips: ['all', 'W01', 'W02', 'W03'].map(v => chip('wi', v, v === 'all' ? 'All' : v)),
+      qcChips: ['all', 'passed', 'failed'].map(v => chip('qc', v, v === 'all' ? 'All' : v, inKind.filter(r => pass(r, 'qc') && (v === 'all' || qcOf(r) === v)).length)),
+      status: s.status, onStatus: e => this.setState({ status: e.target.value }),
+      q: s.q, onQ: e => this.setState({ q: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

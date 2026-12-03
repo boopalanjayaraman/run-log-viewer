@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Missing data</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.mc{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px dashed var(--ln2);border-radius:10px;background:var(--pn)}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.5}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <span class="m" style="font-size: 12px; color: var(--mu)">d91c…3a70</span><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6 · submission build</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="RunOverview.dc.html" class="tab">Overview</a>
+    <a href="Calls.dc.html" class="tab">Calls <span class="cnt">58</span></a>
+    <a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">131</span></a>
+    <a href="Flags.dc.html" class="tab">Flags <span class="cnt">6</span></a>
+    <a href="Compare.dc.html" class="tab">Compare</a>
+    <span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" onClick="{{t.pick}}" title="not in this run" style="font: inherit; background: transparent; border-top: 0; border-left: 0; border-right: 0; cursor: pointer">{{t.label}} <span class="cnt">{{t.n}}</span></button></sc-for>
+  </nav>
+
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 18px 20px 40px; display: flex; flex-direction: column; gap: 16px">
+    <div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: 8px; background: var(--acs)">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="var(--ac)" stroke-width="1.5" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 7.2v4M8 4.8v.2"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-weight: 600">This run folder has no memory copy and no scripts’ folder</span>
+        <span style="font-size: 12px; color: var(--mu)">It is a submission build, where copying task content is switched off. Older runs from before this logging look the same. The run log is here, so Overview, Calls, Tool calls, Flags and Compare work as usual. Nothing below is estimated or filled in.</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px"><span class="lbl">What each new page shows for this run</span><span style="flex: 1; height: 1px; background: var(--ln)"></span><span style="font-size: 12px; color: var(--mu)">click a card or a tab to see it full size</span></div>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 14px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+        <article class="mc" style="border-color: {{c.bc}}; box-shadow: {{c.sh}}">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="font-weight: 600; font-size: 14px">{{c.title}}</span>
+            <span class="{{c.bcls}}">{{c.badge}}</span>
+            <div style="flex: 1"></div>
+            <button class="chip" onClick="{{c.pick}}">Focus</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div class="kv"><span class="lbl" style="padding-top: 2px">Missing</span><span>{{c.missing}}</span></div>
+            <div class="kv"><span class="lbl" style="padding-top: 2px">Why</span><span style="color: var(--mu)">{{c.why}}</span></div>
+            <div class="kv"><span class="lbl" style="padding-top: 2px">Would show</span><span style="color: var(--mu)">{{c.would}}</span></div>
+          </div>
+          <sc-if value="{{c.hasList}}" hint-placeholder-val="{{ false }}">
+            <div class="code" style="padding: 8px 10px; display: flex; flex-direction: column; gap: 2px">
+              <sc-for list="{{c.list}}" as="l"><span style="display: flex; justify-content: space-between; gap: 12px; color: {{l.c}}"><span>{{l.name}}</span><span>{{l.note}}</span></span></sc-for>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { focus: 'plan', dark: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const NM = 'memory/memory.db is not in the run folder';
+    const cards = [
+      { id: 'plan', title: 'Plan', badge: 'partly available', bcls: 'bdg b-or', missing: 'Plan items, statuses, approach and check results stored in memory.db.', why: NM + '. The plan step’s model call is in the run log, so its reply can still be read on Calls.', would: 'Snapshots, the plan check, the checklist and item detail.', list: [{ name: 'call #2 · plan step reply', note: 'open in Calls', c: 'var(--ac)' }] },
+      { id: 'tables', title: 'Memory › Tables', badge: 'not available', bcls: 'bdg b-mu', missing: 'The memory database copy.', why: NM + '. Submission builds never write it.', would: 'Every table and view with row counts, and the table browser.' },
+      { id: 'documents', title: 'Memory › Documents', badge: 'not available', bcls: 'bdg b-mu', missing: 'The list of input documents, extraction results and precedence.', why: NM + '.', would: 'Input files with type, pages, extraction result and precedence.' },
+      { id: 'records', title: 'Memory › Records', badge: 'not available', bcls: 'bdg b-mu', missing: 'Requirements, facts, findings, decisions, calculations and their quote checks.', why: NM + '.', would: 'Records by kind with source and quote check.' },
+      { id: 'activity', title: 'Memory › Activity', badge: 'partly available', bcls: 'bdg b-or', missing: 'The actions and errors tables.', why: NM + '. Tool calls are still in the run log.', would: 'Actions with outcomes and saved results; errors and how they were resolved.', list: [{ name: '131 tool calls in the run log', note: 'open Tool calls', c: 'var(--ac)' }] },
+      { id: 'files', title: 'Files', badge: 'partly available', bcls: 'bdg b-or', missing: 'memory/ and scripts/ folders.', why: 'Copying task content is switched off in submission builds.', would: 'The full run folder tree with previews.', list: [
+        { name: 'run.jsonl · 388 MB', note: 'present', c: 'var(--tx)' }, { name: 'deliverables/submission.zip · 58 KB', note: 'present', c: 'var(--tx)' }, { name: 'grader/score.json · 2 KB', note: 'present', c: 'var(--tx)' },
+        { name: 'memory/', note: 'not in this run', c: 'var(--fa)' }, { name: 'scripts/', note: 'not in this run', c: 'var(--fa)' }] }
+    ].map(c => ({ ...c, hasList: !!c.list, list: c.list || [], bc: s.focus === c.id ? 'var(--ac)' : 'var(--ln2)', sh: s.focus === c.id ? '0 0 0 1px var(--ac)' : 'none', pick: () => this.setState({ focus: c.id }) }));
+    const tabFocus = { plan: 'plan', memory: 'tables', files: 'files' };
+    const tabs = [['plan', 'Plan'], ['memory', 'Memory'], ['files', 'Files']].map(([id, label]) => {
+      const on = s.focus === tabFocus[id] || (id === 'memory' && ['tables', 'documents', 'records', 'activity'].includes(s.focus));
+      return { label, n: '—', cls: on ? 'tab tabOn' : 'tab', pick: () => this.setState({ focus: tabFocus[id] }) };
+    });
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      cards, tabs
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 """What a run's log holds: each kind of data the viewer can show, and how much of it this log has."""
 
 from entities import LogHolding, Run
+from messages import message_thinking
 
 
 def log_holdings(run: Run) -> list[LogHolding]:
@@ -14,7 +15,11 @@ def log_holdings(run: Run) -> list[LogHolding]:
                            len(calls), "calls"))
   holdings.append(count_of("Replies and tool calls requested", sum(c.reply is not None for c in calls),
                            len(calls), "calls"))
-  holdings.append(LogHolding("Thinking text", "count only, text not logged", False))
+  sent_back = sum(1 for m in run.messages.values() if message_thinking(m))
+  if sent_back:
+    holdings.append(LogHolding("Thinking text", f"sent back in {sent_back:,} assistant messages", True))
+  else:
+    holdings.append(LogHolding("Thinking text", "count only, text not logged", False))
 
   # 2. Tool calls.
   holdings.append(count_of("Tool calls with inputs", sum(t.arguments is not None for t in tools), len(tools),

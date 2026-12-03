@@ -3,7 +3,9 @@
 import json
 from typing import Any
 
-CHARS_PER_TOKEN = 4   # an approximation, always shown with "≈"; the logged token counts are the real numbers
+# Characters per token when a run gives no ratio of its own (no content logged). Sizes are always shown with "≈";
+# the logged token counts are the real numbers.
+CHARS_PER_TOKEN = 4
 
 
 def message_text(message: dict[str, Any]) -> str:
@@ -53,8 +55,35 @@ def message_titles(messages: list[dict[str, Any]]) -> list[str]:
   return titles
 
 
-def approx_tokens(chars: int) -> int:
-  return round(chars / CHARS_PER_TOKEN)
+def message_thinking(message: dict[str, Any]) -> str:
+  """The model's thinking text an assistant message carries back to the model ("" when it has none)."""
+  return message.get("reasoning_content") or ""
+
+
+def approx_tokens(chars: int, chars_per_token: float | None = None) -> int:
+  return round(chars / (chars_per_token or CHARS_PER_TOKEN))
+
+
+def run_chars_per_token(run: Any) -> float | None:
+  """This run's characters per logged input token, over the calls whose request was logged.
+
+  Decision: tokenizers differ by model (Gemini on this gateway packs about 3 characters per token, not 4), so the
+  run's own ratio is used to show each message's size. Characters counted: message text, the thinking text sent back
+  (it is billed as input), and the tool list offered. None when no request was logged."""
+  # 1. Characters and logged tokens over the calls with a logged request.
+  chars, tokens = 0, 0
+  for call in run.calls:
+    if call.message_ids is None or not call.input_tokens:
+      continue
+    for message_id in call.message_ids:
+      message = run.messages.get(message_id, {})
+      chars += len(message_text(message)) + len(message_thinking(message))
+    tools = run.tool_lists.get(call.tools_id)
+    chars += len(json.dumps(tools)) if tools else 0
+    tokens += call.input_tokens
+
+  # 2. Their ratio.
+  return chars / tokens if tokens else None
 
 
 def request_messages(run: Any, call: Any) -> list[dict[str, Any]] | None:

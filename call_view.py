@@ -8,7 +8,8 @@ import hashlib
 import json
 
 from entities import Call, CallDetail, MessageView, Run, SizeCheck, TextPart
-from messages import approx_tokens, message_text, message_titles, request_messages, request_text
+from messages import (CHARS_PER_TOKEN, approx_tokens, message_text, message_thinking, message_titles, request_messages,
+                      request_text)
 
 
 def find_call(run: Run, seq: int) -> Call:
@@ -51,16 +52,17 @@ def call_detail(run: Run, seq: int) -> CallDetail:
   titles = message_titles(messages)
   detail.messages = []
   for n, (message_id, message) in enumerate(zip(call.message_ids, messages), 1):
-    text = message_text(message)
+    text, thinking = message_text(message), message_thinking(message)
     full = full_size.get(message_id)
+    chars = len(text) + len(thinking)
     detail.messages.append(MessageView(
         index=n, message_id=message_id, role=message.get("role", ""), title=titles[n - 1], text=text,
-        original=message, chars=len(text), approx_tokens=approx_tokens(len(text)),
+        original=message, thinking=thinking, chars=chars, approx_tokens=approx_tokens(chars, run.chars_per_token),
         same_as_call=previous.seq if message_id in repeated else None,
         full_chars=full if full is not None and full > len(text) else None))
 
   # 4. What the request is made of, and its size against the logged input tokens.
-  detail.size = size_check(call, detail.messages, detail.tools_offered, previous)
+  detail.size = size_check(call, detail.messages, detail.tools_offered, previous, run.chars_per_token)
   return detail
 
 
@@ -69,14 +71,18 @@ def full_sizes(run: Run) -> dict[str, int]:
   return {t.message_id: t.result_chars for t in run.tools if t.message_id and t.result_chars is not None}
 
 
-def size_check(call: Call, messages: list[MessageView], tools: list, previous: Call | None) -> SizeCheck:
-  """Instructions, tools offered, history unchanged from the previous call, and what is new; in characters."""
+def size_check(call: Call, messages: list[MessageView], tools: list, previous: Call | None,
+               chars_per_token: float | None) -> SizeCheck:
+  """Instructions, tools offered, history unchanged from the previous call, and what is new; in characters (thinking
+  text sent back included), and in tokens at the run's own characters per token."""
   instructions = sum(m.chars for m in messages if m.role == "system")
   unchanged = sum(m.chars for m in messages if m.role != "system" and m.same_as_call is not None)
   new = sum(m.chars for m in messages if m.role != "system" and m.same_as_call is None)
   tools_chars = len(json.dumps(tools)) if tools else 0
   chars = instructions + unchanged + new + tools_chars
-  return SizeCheck(chars=chars, approx_tokens=approx_tokens(chars), logged_input_tokens=call.input_tokens,
+  ratio = chars_per_token or CHARS_PER_TOKEN
+  return SizeCheck(chars=chars, approx_tokens=approx_tokens(chars, ratio), chars_per_token=ratio,
+                   thinking_chars=sum(len(m.thinking) for m in messages), logged_input_tokens=call.input_tokens,
                    instructions_chars=instructions, tools_chars=tools_chars, unchanged_chars=unchanged,
                    new_chars=new, previous_seq=previous.seq if previous else None)
 

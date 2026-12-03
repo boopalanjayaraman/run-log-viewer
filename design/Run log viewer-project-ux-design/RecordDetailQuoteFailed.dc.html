@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Record detail, quote check failed</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr) 26px;gap:10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.kvc{background:var(--hl);border-radius:3px;padding:0 3px;margin:0 -3px}
+.vr{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.vr:hover{background:var(--sk)}
+.vrOn,.vrOn:hover{border-color:var(--ac);background:var(--acs)}
+mark{background:var(--hl);color:inherit;border-radius:2px;padding:1px 0;box-shadow:0 0 0 2px var(--hl)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab tabOn" aria-current="page">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  <nav aria-label="Memory sections" style="flex: none; display: flex; align-items: center; gap: 4px; padding: 6px 20px; background: var(--bg); border-bottom: 1px solid var(--ln)"><span class="lbl" style="margin-right: 8px">Memory</span><a href="MemoryTables.dc.html" class="tab2">Tables <span class="m" style="font-weight: 400">15</span></a><a href="MemoryDocuments.dc.html" class="tab2">Documents <span class="m" style="font-weight: 400">66</span></a><a href="MemoryRecords.dc.html" class="tab2 tab2On" aria-current="page">Records <span class="m" style="font-weight: 400">25</span></a><a href="MemoryActivity.dc.html" class="tab2">Activity <span class="m" style="font-weight: 400">204</span></a><div style="flex: 1"></div><span class="m" style="font-size: 11px; color: var(--fa)">memory.db · copy taken at run end · 61.4 MB · read-only</span></nav>
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 14px 20px 32px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <a href="MemoryRecords.dc.html" class="btn"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>Records</a>
+      <span class="m" style="font-size: 18px; font-weight: 600">R03</span>
+      <span class="bdg b-mu">requirement</span>
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600">{{v.wording}}</h1>
+      <span class="{{v.qcCls}}">quote check {{v.qc}}</span>
+      <div style="flex: 1"></div>
+      <span style="font-size: 12px; color: var(--mu)">viewing version <span class="m">{{v.n}}</span> of 3{{latestNote}}</span>
+      <button class="btn">Copy record (JSON)</button>
+    </div>
+
+    <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start">
+      <div style="flex: 1 1 460px; max-width: 560px; display: flex; flex-direction: column; gap: 12px">
+        <section class="panel" style="padding: 8px 16px 12px">
+          <sc-for list="{{fields}}" as="f" hint-placeholder-count="10">
+            <div class="kv">
+              <span class="lbl" style="padding-top: 2px">{{f.k}}</span>
+              <span class="{{f.cls}}" style="min-width: 0; word-break: break-word"><span class="{{f.hl}}">{{f.v}}</span></span>
+              <button class="ib" aria-label="{{f.copy}}" style="width: 24px; height: 24px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"></rect><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"></path></svg></button>
+            </div>
+          </sc-for>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px">
+            <span class="lbl">fields_json</span>
+            <div class="code" style="padding: 8px 12px; white-space: pre; line-height: 1.55">{{v.json}}</div>
+          </div>
+        </section>
+        <section class="panel" style="padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: baseline; gap: 8px"><span class="lbl">Versions</span><span style="font-size: 12px; color: var(--fa)">newest last · changed fields tinted</span></div>
+          <sc-for list="{{versions}}" as="x" hint-placeholder-count="3">
+            <button class="{{x.cls}}" onClick="{{x.pick}}" aria-pressed="{{x.on}}">
+              <span class="m" style="font-weight: 600">v{{x.n}}</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                <span style="font-size: 12.5px">{{x.what}}</span>
+                <span class="m" style="font-size: 11px; color: var(--mu)">{{x.when}}</span>
+              </span>
+              <span class="{{x.qcCls}}">{{x.qc}}</span>
+            </button>
+          </sc-for>
+        </section>
+      </div>
+
+      <section class="panel" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+          <span class="lbl">Source page</span>
+          <a href="DocumentDetail.dc.html" style="font-weight: 500">Design Standard Rev 3</a>
+          <span class="m" style="font-size: 12px; color: var(--mu)">{{v.page}} · {{v.heading}}</span>
+          <div style="flex: 1"></div>
+          <a href="DocumentDetail.dc.html" class="btn">Open page in document</a>
+        </div>
+        <sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="margin: 12px 16px 0; padding: 10px 12px; border-radius: 6px; background: var(--rds); color: var(--rd); display: flex; flex-direction: column; gap: 6px">
+            <span style="font-weight: 600">Quote not found on this page.</span>
+            <span style="font-size: 12px">The recorded quote does not appear on {{v.page}}, so nothing is highlighted. Compared as exact text after joining line breaks.</span>
+            <span style="font-size: 12px; color: var(--tx)">Closest line on this page by shared words (not a match): <span class="m" style="background: var(--pn); padding: 1px 4px; border-radius: 3px">“{{closest}}”</span></span>
+            <div style="display: flex; gap: 8px"><a href="DocumentDetail.dc.html" class="btn" style="height: 26px">Search whole document for the quote</a><span style="font-size: 12px; align-self: center; color: var(--mu)">found once, on p408</span></div>
+          </div>
+        </sc-if>
+        <div style="padding: 14px 16px 18px; font-size: 13.5px; line-height: 1.75; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{lines}}" as="l" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px"><span class="m" style="font-size: 11px; color: var(--fa); text-align: right; padding-top: 3px">{{l.n}}</span><span><span>{{l.a}}</span><sc-if value="{{l.hit}}" hint-placeholder-val="{{ false }}"><mark>{{l.b}}</mark></sc-if><span>{{l.c}}</span></span></div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--ln); font-size: 12px; color: var(--mu); background: var(--bg)">
+          <span>Quote: <span class="m" style="color: var(--tx)">{{v.quoteLen}}</span> chars</span><span>{{matchNote}}</span><div style="flex: 1"></div><button class="btn" style="height: 24px">Copy quote</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"quote":{"editor":"enum","options":["passed","failed"],"default":"failed"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // passed: show the latest version (quote found); failed: show version 2 (quote not on the cited page)
+    this.state = { ver: (props.quote || 'passed') === 'failed' ? 2 : 3, dark: null };
+  }
+  versions() {
+    const Q = 'All PVC water main shall be AWWA C900 DR18 or heavier.';
+    return [
+      { n: 1, wording: 'Pipe class at least C900', page: 'p414', clause: '4.3.3', quote: 'All PVC pipe shall be C900.', ok: false, when: 'call #12 · W01 · 14:27:40', what: 'Created', changed: [], value: 'C900', dr: null },
+      { n: 2, wording: 'Pipe class at least C900 DR18', page: 'p414', clause: '4.3.3', quote: Q, ok: false, when: 'call #19 · W01 · 14:31:02', what: 'Wording, quote and fields changed', changed: ['wording', 'quote', 'fields_json'], value: 'C900', dr: 18 },
+      { n: 3, wording: 'Pipe class at least C900 DR18', page: 'p408', clause: '4.2.3', quote: Q, ok: true, when: 'call #59 · F01 (review round 1) · 14:51:02', what: 'Page and clause changed', changed: ['source', 'clause'], value: 'C900', dr: 18 }
+    ];
+  }
+  page(p) {
+    // Placeholder page text for the cited pages
+    if (p === 'p408') return { heading: '4.2.3 Pipe class', lines: ['4.2.3 Pipe class', 'Pipe class shall be selected for the working pressure plus surge and for the depth of cover.', 'All PVC water main shall be AWWA C900 DR18 or heavier.', 'Ductile iron pipe, where approved, shall be pressure class 350.', 'Pipe class shall be marked on every length of pipe delivered to site.', 'Table 4.2-2 lists the classes by size.', 'Fittings are covered in 4.2.4.'] };
+    return { heading: '4.3.3 Measurement of cover', lines: ['4.3.3 Measurement of cover', 'Cover is measured vertically from the top of the pipe barrel to the finished surface.', 'Under roads, the finished surface is the top of the pavement.', 'Where a road is to be built later, cover is measured to the design road grade shown on the drawings.', 'Survey records of cover shall be kept for each 100 ft of main.', 'PVC pipe laid at cover over 8 ft shall be checked for the added load.', 'See 4.2.3 for pipe class.'] };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const V = this.versions();
+    const v = V.find(x => x.n === s.ver);
+    const pg = this.page(v.page);
+    // Highlight the quote only when it is found verbatim on the cited page
+    let found = false;
+    const lines = pg.lines.map((t, k) => {
+      const at = t.indexOf(v.quote);
+      if (at >= 0) { found = true; return { n: k + 1, a: t.slice(0, at), b: v.quote, c: t.slice(at + v.quote.length), hit: true }; }
+      return { n: k + 1, a: t, b: '', c: '', hit: false };
+    });
+    const ch = k => v.changed.includes(k) ? 'kvc' : '';
+    const fields = [
+      ['wording', v.wording, '', ch('wording')], ['work item', 'W01', 'm', ''], ['status', v.n === 3 ? 'current' : 'superseded by v' + (v.n + 1), '', ''],
+      ['source', 'Design Standard Rev 3 · ' + v.page, '', ch('source')], ['clause', v.clause, 'm', ch('clause')], ['quote', '“' + v.quote + '”', '', ch('quote')],
+      ['quote check', v.ok ? 'passed' : 'failed: not found on ' + v.page, '', ''], ['recorded', v.when, 'm', '']
+    ].map(([k, val, cls, hl]) => ({ k, v: val, cls, hl, copy: 'Copy ' + k }));
+    const versions = V.map(x => ({ n: x.n, what: x.what, when: x.when, qc: x.ok ? 'passed' : 'failed', qcCls: x.ok ? 'bdg b-gr' : 'bdg b-rd', on: x.n === s.ver, cls: x.n === s.ver ? 'vr vrOn' : 'vr', pick: () => this.setState({ ver: x.n }) }));
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      v: { ...v, heading: pg.heading, qc: v.ok ? 'passed' : 'failed', qcCls: v.ok ? 'bdg b-gr' : 'bdg b-rd', quoteLen: v.quote.length,
+        json: JSON.stringify({ value: v.value, dr: v.dr, applies_to: 'PVC water main', standard: 'AWWA C900' }, null, 2) },
+      latestNote: v.n === 3 ? ' (latest)' : ' · latest is v3',
+      fields, versions, lines, failed: !found,
+      closest: 'PVC pipe laid at cover over 8 ft shall be checked for the added load.',
+      matchNote: found ? 'found once on this page, line ' + (lines.findIndex(l => l.hit) + 1) : 'not found on this page'
+    };
+  }
+}
+</script>
+</body>
+</html>

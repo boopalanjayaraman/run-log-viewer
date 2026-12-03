@@ -23,6 +23,7 @@ from compare import compare_calls, diff_texts
 from export import export_call
 from flags import find_flags
 from kit_reader import read_trial
+from plan_view import plan_data
 from run_finder import RunFinder, row_of
 from run_log_source import load_reader, read_run_log
 from server import Handler
@@ -60,7 +61,8 @@ def write_run_log(folder: str, content: bool = True, end: bool = True) -> str:
       await log.context_build(records.ContextBuild(call_id=f"c{n}", size_tokens=inp, limit_tokens=100000, cuts=cuts))
       reply = {"text": f"answer {n}", "finish_reason": "tool_calls",
                "tool_calls": [{"id": f"t{n}", "name": "read_document", "arguments": {"doc": "docs/spec.pdf", "pages": "1-40"}}]}
-      call = records.ModelCall(call_id=f"c{n}", seq=0, role="work", purpose=f"work step {n}",
+      call = records.ModelCall(call_id=f"c{n}", seq=0, role="work", purpose=f"work step {n}", step_kind="work",
+                               plan_item="plan-1" if n < 3 else "plan-2", round=0,
                                start_time=f"2026-11-30T10:0{n}:00+00:00", end_time=f"2026-11-30T10:0{n}:05+00:00",
                                duration_s=5.0, input_tokens=inp, cached_tokens=cached, output_tokens=out,
                                thinking_tokens=10, cost_usd=cost, retries=0, outcome="ok", reply=reply)
@@ -73,6 +75,12 @@ def write_run_log(folder: str, content: bool = True, end: bool = True) -> str:
                                            duration_s=0.5, inputs={"doc": "docs/spec.pdf", "pages": "1-40"}),
                           returned_message=result)
       convo = convo + [assistant, result]
+    item = {"item_id": "plan-1", "text": "Settle precedence", "status": "done", "kind": "work", "steps": [{"tool": "search"}],
+            "serves": ["Report#Requirements"], "criteria": ["every document marked"], "round": 0}
+    await log.plan(records.PlanRecord(event="plan step", check_passed=False, problem_count=1, counts={"work pending": 1},
+                                      problems=["No approach recorded"], approach="", items=[{**item, "status": "pending"}]))
+    await log.plan(records.PlanRecord(event="run end", check_passed=True, problem_count=0, counts={"work done": 1},
+                                      approach="Record first, then build.", items=[item]))
     if end:
       await log.end(records.RunEnd(time="2026-11-30T10:04:00+00:00", outcome="finished", calls=0, input_tokens=0,
                                    cached_tokens=0, output_tokens=0, thinking_tokens=0, cost_usd=0.0))
@@ -142,7 +150,8 @@ class RunLogTest(unittest.TestCase):
     self.assertEqual(round(check.report_usd, 2), round(0.0031 + 0.3012 + 0.0046, 2))
 
   def test_the_header_grade_and_cuts_are_read(self):
-    self.assertEqual((self.run.header.task, self.run.header.source, self.run.header.content_logged), ("demo", "run log v2", True))
+    self.assertEqual((self.run.header.task, self.run.header.source, self.run.header.content_logged),
+                     ("demo", f"run log v{writer.FORMAT_VERSION}", True))
     self.assertEqual((self.run.grade.score, self.run.grade.parts), (0.72, {"part 1": 0.8}))
     self.assertIn("over the size limit", self.run.calls[2].fold_before)
     self.assertEqual([t.call_seq for t in self.run.tools], [1, 2, 3])
@@ -179,6 +188,15 @@ class RunLogTest(unittest.TestCase):
     self.assertTrue(chat.matches_sent)
     self.assertEqual(json.loads(chat.text)["request"]["messages"][1]["content"], "Price item C03.")
     self.assertIn("Price item C03.", export_call(self.run, 2, "md").text)
+
+  def test_the_plan_records_and_each_items_calls(self):
+    plan = plan_data(self.run, "")
+    self.assertEqual([s.event for s in plan.snapshots], ["plan step", "run end"])
+    self.assertEqual((plan.snapshots[0].check_passed, plan.snapshots[0].check_problems), (False, ["No approach recorded"]))
+    item = plan.snapshots[1].items[0]
+    self.assertEqual((item.id, item.status, item.steps, plan.snapshots[1].approach), ("plan-1", "done", ['{"tool": "search"}'], "Record first, then build."))
+    self.assertEqual(plan.item_calls, {"plan-1": [1, 2], "plan-2": [3]})
+    self.assertEqual((self.run.calls[2].step_kind, self.run.calls[2].plan_item, self.run.calls[2].round), ("work", "plan-2", 0))
 
   def test_a_tool_result_opens_in_full(self):
     part = text_part(self.run, None, "tool:2")
@@ -240,8 +258,8 @@ class ServerTest(unittest.TestCase):
     try:
       # 2. The list, a call, a run page, and the run exported as is.
       listing = json.load(urllib.request.urlopen(base + "/api/runs"))
-      self.assertEqual(sorted(r["source"] for r in listing["rows"]), ["kit folder", "run log v2"])
-      run_id = next(r["run_id"] for r in listing["rows"] if r["source"] == "run log v2")
+      self.assertEqual(sorted(r["source"] for r in listing["rows"]), ["kit folder", f"run log v{writer.FORMAT_VERSION}"])
+      run_id = next(r["run_id"] for r in listing["rows"] if r["source"].startswith("run log"))
       call = json.load(urllib.request.urlopen(f"{base}/api/call?id={run_id}&seq=3"))
       self.assertTrue(call["request_matches_sent"])
       page = json.load(urllib.request.urlopen(f"{base}/api/run?id={run_id}&big_call_tokens=1500"))

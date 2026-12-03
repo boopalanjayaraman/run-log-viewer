@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan: what changed</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.lt{--bg:#F6F6F4;--pn:#FFFFFF;--sk:#EFEFEC;--ln:#E2E2DE;--ln2:#CFCFCA;--tx:#16171B;--mu:#555962;--fa:#62666F;--ac:#2453D6;--acs:#E7EDFC;--act:#1A3FA8;--or:#A84B06;--ors:#FBEEE2;--gr:#1C7246;--grs:#E3F2E9;--rd:#B0241A;--rds:#FBE8E6;--pu:#6A3FC4;--pus:#EFE9FB;--te:#0B6F75;--tes:#E0F2F2;--hl:#FFE79A;--code:#FAFAF8;--scrim:rgba(22,23,27,.38)}
+.dk{--bg:#0E1014;--pn:#15181E;--sk:#1D2129;--ln:#262B34;--ln2:#353C47;--tx:#E6E8EC;--mu:#A4AAB5;--fa:#949BA7;--ac:#86A6FF;--acs:#1A2545;--act:#B3C6FF;--or:#F2A465;--ors:#36230F;--gr:#66CF96;--grs:#12301F;--rd:#FF8D84;--rds:#3A1917;--pu:#B79BFF;--pus:#271D45;--te:#5ED2D8;--tes:#0F2D2F;--hl:#5A4A0C;--code:#111419;--scrim:rgba(0,0,0,.6)}
+.app{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.app a{color:var(--ac);text-decoration:none}.app a:hover{color:var(--act);text-decoration:underline}
+.btn{font:inherit;font-size:12px;color:var(--tx)!important;background:var(--pn);border:1px solid var(--ln2);border-radius:6px;height:30px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;text-decoration:none!important;box-sizing:border-box}
+.btn:hover{background:var(--sk)}
+.btnp{background:var(--ac);border-color:var(--ac);color:#fff!important}.dk .btnp{color:#0E1014!important}.btnp:hover{background:var(--act)}
+.btn:disabled{opacity:.45;cursor:default}
+.ib{font:inherit;color:var(--mu);background:transparent;border:0;border-radius:6px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--sk);color:var(--tx)}
+.chip{font:inherit;font-size:12px;color:var(--mu);background:transparent;border:1px solid var(--ln2);border-radius:999px;height:26px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--sk)}
+.chipOn{background:var(--acs);border-color:var(--ac);color:var(--act)}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;border-bottom:2px solid transparent;color:var(--mu)!important;font-weight:500}
+.tab:hover{color:var(--tx)!important;text-decoration:none!important}
+.tabOn{border-bottom-color:var(--ac);color:var(--tx)!important}
+.tabOff,.tabOff:hover{color:var(--fa)!important;cursor:default}
+.cnt{font-family:"JetBrains Mono",monospace;font-size:11px;padding:0 5px;border-radius:4px;background:var(--sk);color:var(--mu)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa)}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mu);background:var(--pn)}
+.opt{font:inherit;width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--ln2);border-radius:8px;background:var(--pn);color:var(--tx);cursor:pointer}
+.opt:hover{background:var(--sk)}
+.optOn,.optOn:hover{border-color:var(--ac);background:var(--acs)}
+.row:hover{background:var(--sk)}
+.seg{font:inherit;font-size:12px;font-weight:500;color:var(--mu);background:transparent;border:0;height:28px;padding:0 12px;cursor:pointer}
+.seg:hover{color:var(--tx);background:var(--sk)}
+.segOn,.segOn:hover{background:var(--tx);color:var(--pn)}
+.fld{height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:6px;background:var(--pn);box-sizing:border-box}
+input,select,textarea{font:inherit;color:var(--tx)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.tab2{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:6px;color:var(--mu)!important;font-weight:500;font-size:12px}
+.tab2:hover{background:var(--sk);color:var(--tx)!important;text-decoration:none!important}
+.tab2On,.tab2On:hover{background:var(--acs);color:var(--act)!important}
+.bdg{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-gr{background:var(--grs);color:var(--gr)}.b-or{background:var(--ors);color:var(--or)}.b-rd{background:var(--rds);color:var(--rd)}.b-ac{background:var(--acs);color:var(--act)}.b-mu{background:var(--sk);color:var(--mu)}.b-pu{background:var(--pus);color:var(--pu)}.b-te{background:var(--tes);color:var(--te)}
+.cp{font-family:"JetBrains Mono",monospace;font-size:11px;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--ln2);color:var(--mu);background:var(--pn);white-space:nowrap}
+a.cp{color:var(--ac)!important}a.cp:hover{background:var(--acs);text-decoration:none!important}
+.th{font:inherit;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fa);background:transparent;border:0;padding:0;text-align:left;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.th:hover{color:var(--tx)}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:8px}
+.code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--code);border:1px solid var(--ln);border-radius:6px}
+.dr{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--ln)}
+.dc{padding:10px 14px;border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:6px;min-width:0}
+.fl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:baseline;font-size:12px;padding:1px 4px;border-radius:4px}
+.chg{background:var(--hl)}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--pn); border-bottom: 1px solid var(--ln)">
+    <a href="Main.dc.html" aria-label="Run log viewer, all runs" style="display: flex"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1" fill="var(--ac)"></rect><rect x="2" y="8.5" width="11" height="3" rx="1" fill="var(--tx)"></rect><rect x="2" y="14" width="7" height="3" rx="1" fill="var(--or)"></rect></svg></a>
+    <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap">
+      <a href="Main.dc.html" style="color: var(--mu)">Runs</a><span style="color: var(--fa)">/</span>
+      <a href="RunOverview.dc.html" class="m" style="font-size: 12px; color: var(--mu)">7f3a…c21e</a><span style="color: var(--fa)">/</span>
+      <span style="font-weight: 500">task-03 · price alternatives</span>
+      <span class="m" style="font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--sk); color: var(--mu)">v6-dev</span>
+    </nav>
+    <div style="flex: 1"></div>
+    <a href="Palette.dc.html" class="btn" style="width: 260px; justify-content: space-between; color: var(--fa)!important"><span>Jump to…</span><span class="kbd">⌘K</span></a>
+    <a href="Settings.dc.html" class="ib" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"></path></svg></a>
+    <button class="ib" aria-label="Toggle dark theme" onClick="{{toggleTheme}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z"></path></svg></button>
+  </header>
+  <nav aria-label="Run sections" style="flex: none; display: flex; gap: 20px; padding: 0 20px; background: var(--pn); border-bottom: 1px solid var(--ln); flex-wrap: wrap">
+    <a href="RunOverview.dc.html" class="tab">Overview</a><a href="Calls.dc.html" class="tab">Calls <span class="cnt">63</span></a><a href="Tools.dc.html" class="tab">Tool calls <span class="cnt">148</span></a><a href="Flags.dc.html" class="tab">Flags <span class="cnt" style="background: var(--ors); color: var(--or)">9</span></a><a href="Compare.dc.html" class="tab">Compare</a><span aria-hidden="true" style="width: 1px; height: 18px; background: var(--ln2); align-self: center"></span><a href="Plan.dc.html" class="tab tabOn" aria-current="page">Plan <span class="cnt">4</span></a><a href="MemoryTables.dc.html" class="tab">Memory</a><a href="Files.dc.html" class="tab">Files</a>
+  </nav>
+  
+  <main style="width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <a href="Plan.dc.html" class="btn"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg>Plan</a>
+      <h1 style="margin: 0; font-size: 18px; font-weight: 600">What changed</h1>
+      <div style="flex: 1"></div>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)">Left
+        <select class="fld" value="{{left}}" onChange="{{onLeft}}" style="font-size: 12px"><option value="plan">Plan step · call #2</option><option value="sent">Sent back · call #3</option><option value="r0">Round 0 · call #33</option><option value="r1">Round 1 · call #50</option><option value="r2">Round 2 · call #60</option><option value="end">Run end · call #63</option></select>
+      </label>
+      <button class="ib" aria-label="Swap snapshots" onClick="{{swap}}"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h10l-3-3M13 11H3l3 3"></path></svg></button>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mu)">Right
+        <select class="fld" value="{{right}}" onChange="{{onRight}}" style="font-size: 12px"><option value="plan">Plan step · call #2</option><option value="sent">Sent back · call #3</option><option value="r0">Round 0 · call #33</option><option value="r1">Round 1 · call #50</option><option value="r2">Round 2 · call #60</option><option value="end">Run end · call #63</option></select>
+      </label>
+      <button class="{{onlyCls}}" onClick="{{toggleOnly}}" aria-pressed="{{only}}">Changed only</button>
+    </div>
+
+    <section style="display: flex; gap: 10px; flex-wrap: wrap">
+      <span class="bdg b-gr" style="height: 26px; padding: 0 10px">+{{nAdd}} added</span>
+      <span class="bdg b-rd" style="height: 26px; padding: 0 10px">−{{nDel}} removed</span>
+      <span class="bdg" style="height: 26px; padding: 0 10px; background: var(--hl); color: var(--tx)">{{nChg}} changed</span>
+      <span class="bdg b-mu" style="height: 26px; padding: 0 10px">{{nSame}} unchanged</span>
+      <div style="flex: 1"></div>
+      <span style="font-size: 12px; color: var(--mu)">Check: <span style="color: {{chkLc}}">{{chkL}}</span> → <span style="color: {{chkRc}}">{{chkR}}</span> · Approach: {{apr}}</span>
+    </section>
+
+    <section class="panel" style="overflow: hidden">
+      <div class="dr lbl" style="background: var(--bg)">
+        <span style="padding: 8px 14px">Item</span>
+        <span class="dc" style="padding: 8px 14px">{{leftLabel}}</span>
+        <span class="dc" style="padding: 8px 14px">{{rightLabel}}</span>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div class="dr">
+          <span style="padding: 10px 14px; display: flex; flex-direction: column; gap: 4px">
+            <a href="Plan.dc.html" class="m" style="font-weight: 600">{{r.id}}</a>
+            <span class="{{r.tagCls}}">{{r.tag}}</span>
+          </span>
+          <div class="dc" style="background: {{r.lbg}}">
+            <sc-if value="{{r.hasL}}" hint-placeholder-val="{{ true }}">
+              <span style="font-weight: 500; text-decoration: {{r.lStrike}}">{{r.L.goal}}</span>
+              <sc-for list="{{r.L.fields}}" as="f"><div class="{{f.cls}}"><span style="color: var(--fa)">{{f.k}}</span><span class="m">{{f.v}}</span></div></sc-for>
+            </sc-if>
+            <sc-if value="{{r.noL}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--fa)">not in this snapshot</span></sc-if>
+          </div>
+          <div class="dc" style="background: {{r.rbg}}">
+            <sc-if value="{{r.hasR}}" hint-placeholder-val="{{ true }}">
+              <span style="font-weight: 500">{{r.R.goal}}</span>
+              <sc-for list="{{r.R.fields}}" as="f"><div class="{{f.cls}}"><span style="color: var(--fa)">{{f.k}}</span><span class="m">{{f.v}}</span></div></sc-for>
+            </sc-if>
+            <sc-if value="{{r.noR}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: var(--fa)">not in this snapshot</span></sc-if>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{noDiff}}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: var(--mu)">No differences between these two snapshots.</div></sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { left: 'r0', right: 'r1', only: false, dark: null };
+  }
+  data() {
+    // Same placeholder plan as the Plan page: item → snapshot → fields
+    const base = {
+      W01: { goal: 'Extract cover and pipe-class requirements', pri: 1, serves: 'Report#Requirements', deps: '—' },
+      W02: { goal: 'Measure proposed main lengths from Site Plan C-101', pri: 1, serves: 'Report#Quantities', deps: '—' },
+      W03: { goal: 'Price quantities and write the report', pri: 2, serves: 'Report#Costs, final message', deps: 'W02, W01' },
+      W04: { goal: 'Check units across sheets', pri: 3, serves: 'Report#Quantities', deps: 'W02' },
+      F01: { goal: 'Re-check R03 quote against Design Standard p414', pri: 1, serves: 'Report#Requirements', deps: 'W01' }
+    };
+    const snaps = {
+      plan: { label: 'Plan step · call #2', ok: false, approach: false, st: { W01: 'pending', W02: 'pending', W03: 'pending', W04: 'pending' }, over: { W03: { serves: 'Report#Quantities', deps: 'W02' } } },
+      sent: { label: 'Sent back · call #3', ok: true, approach: true, st: { W01: 'pending', W02: 'pending', W03: 'pending', W04: 'pending' } },
+      r0: { label: 'Round 0 · call #33', ok: true, approach: true, st: { W01: 'done', W02: 'done', W03: 'in progress', W04: 'blocked' } },
+      r1: { label: 'Round 1 · call #50', ok: true, approach: true, st: { W01: 'done', W02: 'done', W03: 'done', F01: 'pending' }, over: { W02: { serves: 'Report#Quantities, units' } } },
+      r2: { label: 'Round 2 · call #60', ok: true, approach: true, st: { W01: 'done', W02: 'done', W03: 'done', F01: 'done' }, over: { W02: { serves: 'Report#Quantities, units' } } },
+      end: { label: 'Run end · call #63', ok: true, approach: true, st: { W01: 'done', W02: 'done', W03: 'done', F01: 'done' }, over: { W02: { serves: 'Report#Quantities, units' } } }
+    };
+    return { base, snaps };
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark === null ? !!this.props.dark : s.dark;
+    const { base, snaps } = this.data();
+    const get = (snapId, id) => {
+      const sn = snaps[snapId];
+      if (!(id in sn.st)) return null;
+      return { ...base[id], ...((sn.over || {})[id] || {}), status: sn.st[id] };
+    };
+    const L = snaps[s.left], R = snaps[s.right];
+    const ids = ['W01', 'W02', 'W03', 'W04', 'F01'].filter(id => id in L.st || id in R.st);
+    const keys = [['status', 'status'], ['pri', 'priority'], ['serves', 'serves'], ['deps', 'depends']];
+    let nAdd = 0, nDel = 0, nChg = 0, nSame = 0;
+    const all = ids.map(id => {
+      const a = get(s.left, id), b = get(s.right, id);
+      const changed = a && b ? keys.filter(([k]) => String(a[k]) !== String(b[k])).map(([k]) => k).concat(a.goal !== b.goal ? ['goal'] : []) : [];
+      let tag, tagCls, lbg = 'transparent', rbg = 'transparent';
+      if (!a) { tag = 'added'; tagCls = 'bdg b-gr'; rbg = 'var(--grs)'; nAdd++; }
+      else if (!b) { tag = 'removed'; tagCls = 'bdg b-rd'; lbg = 'var(--rds)'; nDel++; }
+      else if (changed.length) { tag = 'changed'; tagCls = 'bdg'; nChg++; }
+      else { tag = 'same'; tagCls = 'bdg b-mu'; nSame++; }
+      const side = x => x ? { goal: x.goal, fields: keys.map(([k, label]) => ({ k: label, v: String(x[k]), cls: changed.includes(k) ? 'fl chg' : 'fl' })) } : { goal: '', fields: [] };
+      return { id, tag, tagCls: tag === 'changed' ? 'bdg' : tagCls, lbg, rbg, hasL: !!a, noL: !a, hasR: !!b, noR: !b, L: side(a), R: side(b), lStrike: !b ? 'line-through' : 'none', same: tag === 'same' };
+    });
+    const rows = s.only ? all.filter(r => !r.same) : all;
+    const opts = Object.keys(snaps).map(id => ({ id, label: snaps[id].label }));
+    return {
+      themeCls: dark ? 'app dk' : 'app lt',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      opts, left: s.left, right: s.right,
+      onLeft: e => this.setState({ left: e.target.value }), onRight: e => this.setState({ right: e.target.value }),
+      swap: () => this.setState({ left: s.right, right: s.left }),
+      only: s.only, onlyCls: s.only ? 'chip chipOn' : 'chip', toggleOnly: () => this.setState({ only: !s.only }),
+      nAdd, nDel, nChg, nSame,
+      chkL: L.ok ? 'passed' : 'failed', chkR: R.ok ? 'passed' : 'failed', chkLc: L.ok ? 'var(--gr)' : 'var(--rd)', chkRc: R.ok ? 'var(--gr)' : 'var(--rd)',
+      apr: L.approach === R.approach ? (R.approach ? 'unchanged' : 'none in either') : (R.approach ? 'added' : 'removed'),
+      leftLabel: L.label, rightLabel: R.label,
+      rows, noDiff: s.left === s.right || rows.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
